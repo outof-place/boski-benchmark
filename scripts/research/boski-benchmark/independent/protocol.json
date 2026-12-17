@@ -204,7 +204,80 @@
     "time": "Same limits as the agents (3 minutes for INCLUDE), measured from sending the request to the end of the stream; a request still open at the limit is cut and graded with no answer.",
     "errors": "Transport failures (HTTP 429/5xx, dropped stream) are retried up to 3 times with backoff and recorded; they are not runs. A refusal or a cut-off answer is a run, graded as it stands."
   },
-  "amendments": [],
+  "amendments": [
+    {
+      "id": "a1-agents-browsing-only",
+      "date": "2026-12-17T21:15Z",
+      "before": "the search and no-tools baselines; the browser agents' runs were under way (Boski's complete, Muse's and Grok Bot's partly done)",
+      "text": "INCLUDE is dropped for the browser agents from now on: a four-option exam question answered from knowledge measures the model, not the agent around it. The point of this study is what an agent's harness adds over its own engine. INCLUDE runs the agents already logged stay in the raw logs and are reported only as a side note; the agents' headline accuracy is on BrowseComp and BrowseComp-ZH. The bare-model INCLUDE reference (runs-bare.jsonl) stays as run."
+    },
+    {
+      "id": "a2-search-baseline",
+      "date": "2026-12-17T21:15Z",
+      "before": "any search-baseline call",
+      "why": "Boski's privacy policy says its conversations run on Anthropic's Claude, and its founder said the free plan runs Sonnet. The same models with Anthropic's own web tools through the API show what Boski's harness adds over its engine.",
+      "agents": [
+        {
+          "id": "claude-sonnet-5.5+search",
+          "gateway": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "claude-opus-5.5+search",
+          "gateway": "anthropic/claude-opus-5.5"
+        }
+      ],
+      "benchmarks": ["browsecomp", "browsecomp-zh"],
+      "items": "Every BrowseComp and BrowseComp-ZH item in the sample, in items.jsonl order, the two models alternating; one run per item and model.",
+      "prompt": "The item's prompt from items.jsonl, exactly as the agents got it, as the only user message. No system prompt; the model is not told the date.",
+      "tools": [
+        {
+          "type": "web_search_20260209",
+          "name": "web_search",
+          "max_uses": 15
+        },
+        {
+          "type": "web_fetch_20260209",
+          "name": "web_fetch",
+          "max_uses": 10
+        }
+      ],
+      "toolVersions": "Anthropic's current versions are web_search_20260318 and web_fetch_20260318 (platform.claude.com docs, read 2026-12-17). Probed on 2026-12-17 with non-benchmark questions, the Vercel AI Gateway's /v1/messages passes web_search_20250305, web_fetch_20250910, web_search_20260209 and web_fetch_20260209 to Anthropic, but silently drops web_search_20260318, web_fetch_20260318 and web_fetch_20260309: the request succeeds and the model says it has no tools. So the baseline uses the newest versions the gateway passes, the 20260209 pair, which already have dynamic filtering (Claude filters results in code execution before they reach its context). Every run records how many searches and fetches it made, so a run without tools would show.",
+      "request": "Vercel AI Gateway, Anthropic Messages API, streamed; defaults otherwise: no temperature, thinking, effort or fallbacks parameter; max_tokens 32000 per response.",
+      "pauseTurn": "A response with stop_reason pause_turn is sent back unchanged as the assistant message, with the last container id seen, and the request repeated, as Anthropic's docs prescribe; at most 10 resumes. The answer is all text of the turn's responses, in order.",
+      "time": "15 minutes per run, from the first request to the end of the turn, all requests and resumes included. A turn not finished at the limit has no answer.",
+      "errors": "Transport failures (HTTP 429/5xx, a dropped stream) are retried up to 3 times within the time limit and recorded; they are not runs. A refusal, a max_tokens cut or a turn still paused after 10 resumes is a run, graded on its text.",
+      "costCheck": "The first two browsing items in run order (browsecomp:920 and browsecomp-zh:211) run first on both models. If their mean cost per run, times the 68 runs, plus the judge, comes to more than the budget set for this amendment, nothing more runs and the result is reported instead. Cost per run is the gateway's own figure (provider_metadata.gateway.cost), summed over the turn's requests.",
+      "log": "runs-search.jsonl in the runsLog format, plus per run: requests, resumes, searches and fetches (the usage's server_tool_use counts), tokens, cost in USD, served model, stop reason. Transcripts in search/.",
+      "grading": "grade.mjs, unchanged: the same judge, prompts and parse as for the agents."
+    },
+    {
+      "id": "a3-no-tools-browsing",
+      "date": "2026-12-17T21:15Z",
+      "before": "any no-tools browsing call",
+      "why": "A contamination control, added after Boski's runs were complete and graded, and because of them: Boski got 16 of 22 BrowseComp items and 7 of 12 BrowseComp-ZH items, in a median of 33 seconds per item, and said of several answers that it hadn't verified them. That is fast for a benchmark built for persistent searching. BrowseComp has been public since April 2025 and decrypted copies circulate, so the answers may be in the models' training data. The same models with no tools at all show how much memory alone gets. This reverses bare.notRun for the two browsing sets on purpose: there memory was the wrong thing to measure; here it is the thing to measure.",
+      "agents": [
+        {
+          "id": "claude-sonnet-5.5",
+          "gateway": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "claude-opus-5.5",
+          "gateway": "anthropic/claude-opus-5.5"
+        }
+      ],
+      "benchmarks": ["browsecomp", "browsecomp-zh"],
+      "items": "Every BrowseComp and BrowseComp-ZH item in the sample, in items.jsonl order, the two models alternating; one run per item and model.",
+      "request": "As protocol.bare.request: the item's prompt from items.jsonl as the only user message, no system prompt, no tools, default sampling, max_tokens 32000, streamed. 15-minute limit as for the agents.",
+      "log": "runs-bare-bc.jsonl (agents claude-sonnet-5.5 and claude-opus-5.5), transcripts in bare-bc/.",
+      "grading": "grade.mjs, unchanged: the same judge, prompts and parse as for the agents."
+    },
+    {
+      "id": "a4-reporting",
+      "date": "2026-12-17T21:15Z",
+      "before": "any baseline call",
+      "text": "Each arm (Boski, Muse, Grok Bot, the two search runs, the two no-tools runs) is reported per benchmark with Wilson 95% intervals: on all sampled items of BrowseComp and BrowseComp-ZH (missing counts as wrong), on the items it completed, and on the items every arm completed. Per item, the overlap between Boski's correct answers and the no-tools models' correct answers is reported. A model answering from memory is not proof that an agent did, only that it could have."
+    }
+  ],
   "sample": {
     "generatedBy": "sample.mjs",
     "pools": {
