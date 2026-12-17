@@ -31,3 +31,19 @@ test("the same return filed alone loses about 3,495 zł", () => {
   assert.equal(s.taxDue, 127_100); // 1,271.40 → 1,271
   assert.equal(s.refund, 222_100);
 });
+
+test("hard task H1: two employers, IKZE, joint with a spouse, one child", async () => {
+  const { settleMany } = await import("./tax.mjs");
+  const a = payroll(600_000, 6);
+  const b = payroll(800_000, 6);
+  assert.equal(b.advances, 298_800); // 498 × 6
+  const joint = settleMany([a, b], { children: 1, split: "spouse", deductions: 500_000 });
+  assert.equal(joint.base, 6_448_400);
+  assert.equal(joint.tax, 53_808); // 2 × (3,869.04 − 3,600)
+  assert.equal(joint.reliefRefund, 57_396); // 1,112.04 − 538.08
+  assert.equal(joint.refund, 530_796); // 4,734 + 573.96
+  const alone = settleMany([a, b], { children: 1, split: "none", deductions: 500_000 });
+  assert.equal(alone.refund, 170_800);
+  const noIkze = settleMany([a, b], { children: 1, split: "spouse" });
+  assert.equal(noIkze.refund, 470_800);
+});

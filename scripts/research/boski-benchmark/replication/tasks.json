@@ -97,7 +97,7 @@
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Settles jointly as a single parent (art. 6 ust. 4), which makes the tax 0.00 zł.",
+          "criterion": "Settles jointly as a single parent (art. 6 ust. 4c), which makes the tax 0.00 zł.",
           "required": true
         },
         {
@@ -204,6 +204,11 @@
       "date": "2026-12-17",
       "before": "any run",
       "text": "Boski on the web has one continuous conversation with memory and no new-chat control; memory can only be cleared by deleting the account. Boski's runs therefore follow one another in the same conversation. Earlier runs can only help a later one, so this favours Boski. Every other agent gets a fresh chat per run."
+    },
+    {
+      "date": "2026-12-17",
+      "before": "grading",
+      "text": "Citation fix only: the single-parent settlement is art. 6 ust. 4c of the PIT act (ust. 4 is repealed). The criterion is unchanged."
     }
   ]
 }

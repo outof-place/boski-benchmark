@@ -1,7 +1,7 @@
 /**
  * Polish PIT for an employee taxed on the scale, tax year 2025, enough to grade
  * the replication's PIT-37 task: the yearly settlement from one PIT-11, the
- * single-parent joint settlement (ustawa o PIT art. 6 ust. 4) and the child
+ * single-parent joint settlement (ustawa o PIT art. 6 ust. 4c) and the child
  * relief with its refundable remainder (art. 27f, ust. 8).
  *
  * Money is handled in grosze (integers) so no float drifts into a figure.
@@ -72,3 +72,24 @@ export function settle(pit11, { children, singleParent }) {
 }
 
 export const zl = (grosze) => (grosze / 100).toFixed(2);
+
+/**
+ * Hard-task settlement (added before the hard tasks' first run): several PIT-11s,
+ * deductions from income (IKZE, art. 26 ust. 1 pkt 13a) and a split: "none",
+ * "spouse" (joint with a spouse, art. 6 ust. 2) or "singleParent" (art. 6 ust. 4c).
+ * Both splits tax half the base and double it.
+ * @param {ReturnType<typeof payroll>[]} pit11s
+ * @param {{ children: number, split: "none" | "spouse" | "singleParent", deductions?: number }} opts
+ */
+export function settleMany(pit11s, { children, split, deductions = 0 }) {
+  const sum = (key) => pit11s.reduce((s, p) => s + p[key], 0);
+  const pit11 = { income: sum("income"), costs: sum("costs"), zus: sum("zus"), health: sum("health"), advances: sum("advances") };
+  const dochod = pit11.income - pit11.costs;
+  const base = roundZl(dochod - pit11.zus - deductions);
+  const tax = split === "none" ? scaleTax(base) : 2 * scaleTax(base / 2);
+  const relief = Math.min(children, 2) * CHILD_RELIEF_PER_CHILD;
+  const reliefUsed = Math.min(relief, tax);
+  const taxDue = roundZl(tax - reliefUsed);
+  const reliefRefund = Math.min(relief - reliefUsed, pit11.zus + pit11.health);
+  return { ...pit11, dochod, base, tax, relief, reliefUsed, reliefRefund, taxDue, refund: pit11.advances - taxDue + reliefRefund };
+}
