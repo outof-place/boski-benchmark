@@ -19,11 +19,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { RAW, bench, protocol } from "./grade.mjs";
+import { RAW, baselineProvider, bench, protocol } from "./grade.mjs";
 
 const spec = protocol.amendments.find((a) => a.id === "a2-search-baseline");
 const OUT = join(RAW, "search");
-const BASE = "https://ai-gateway.vercel.sh";
 const MAX_TOKENS = 32000;
 const MAX_RESUMES = 10;
 
@@ -38,14 +37,7 @@ function fail(message) {
   throw new Error(message);
 }
 
-function headers() {
-  if (!process.env.AI_GATEWAY_API_KEY) fail("AI_GATEWAY_API_KEY is not set");
-  return {
-    authorization: `Bearer ${process.env.AI_GATEWAY_API_KEY}`,
-    "content-type": "application/json",
-    "anthropic-version": "2023-06-01",
-  };
-}
+const provider = baselineProvider();
 
 /** Rebuilds a streamed Messages response, block by block, so it can be sent back unchanged. */
 async function readStream(res) {
@@ -110,9 +102,9 @@ async function request(body, deadline) {
   for (let attempt = 0; ; attempt++) {
     const sentAt = new Date();
     try {
-      const res = await fetch(`${BASE}/v1/messages`, {
+      const res = await fetch(`${provider.base}/v1/messages`, {
         method: "POST",
-        headers: headers(),
+        headers: provider.headers(),
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(Math.max(1000, deadline - Date.now())),
       });
@@ -143,7 +135,7 @@ async function runTurn(m, x) {
   let container;
   for (let resume = 0; resume <= MAX_RESUMES; resume++) {
     const body = {
-      model: m.gateway,
+      model: provider.model(m),
       max_tokens: MAX_TOKENS,
       stream: true,
       tools: spec.tools,

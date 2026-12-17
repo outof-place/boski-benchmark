@@ -34,6 +34,35 @@ export const RAW = join(
   "boski-benchmark/independent",
 );
 const BASE = "https://ai-gateway.vercel.sh";
+/**
+ * Where a request goes. The judge always uses the gateway (protocol.grading.judge).
+ * The baselines may run on the Anthropic API directly (amendment a7): BASELINE_PROVIDER=anthropic,
+ * with ANTHROPIC_API_KEY.
+ */
+export const PROVIDERS = {
+  gateway: {
+    base: BASE,
+    headers: () => ({
+      authorization: `Bearer ${process.env.AI_GATEWAY_API_KEY ?? fail("AI_GATEWAY_API_KEY is not set")}`,
+      "content-type": "application/json",
+      "anthropic-version": "2023-06-01",
+    }),
+    model: (m) => m.gateway,
+  },
+  anthropic: {
+    base: "https://api.anthropic.com",
+    headers: () => ({
+      "x-api-key": process.env.ANTHROPIC_API_KEY ?? fail("ANTHROPIC_API_KEY is not set"),
+      "content-type": "application/json",
+      "anthropic-version": "2023-06-01",
+    }),
+    // anthropic/claude-sonnet-5.5 -> claude-sonnet-5-5
+    model: (m) => m.api ?? m.gateway.replace(/^anthropic\//, "").replaceAll(".", "-"),
+  },
+};
+export const baselineProvider = () =>
+  PROVIDERS[process.env.BASELINE_PROVIDER ?? "gateway"] ??
+  fail(`unknown BASELINE_PROVIDER ${process.env.BASELINE_PROVIDER}`);
 
 const envFile = join(root, ".env.local");
 if (!process.env.AI_GATEWAY_API_KEY && existsSync(envFile)) process.loadEnvFile(envFile);
@@ -92,15 +121,6 @@ export const fill = (template, values) =>
 
 /* ---------- Vercel AI Gateway, Anthropic Messages API, streamed ---------- */
 
-function headers() {
-  if (!process.env.AI_GATEWAY_API_KEY) fail("AI_GATEWAY_API_KEY is not set");
-  return {
-    authorization: `Bearer ${process.env.AI_GATEWAY_API_KEY}`,
-    "content-type": "application/json",
-    "anthropic-version": "2023-06-01",
-  };
-}
-
 /** Reads an Anthropic Messages SSE stream back into a message object. */
 async function readStream(res) {
   const msg = { content: [], usage: {} };
@@ -146,7 +166,7 @@ async function readStream(res) {
  * (429, 5xx, a dropped stream) are retried up to 3 times; the time limit
  * counts from the first send, and a request still open at it is cut.
  */
-export async function messages({ model, system, user, maxTokens, limitMs }) {
+export async function messages({ model, system, user, maxTokens, limitMs, provider = PROVIDERS.gateway }) {
   const body = {
     model,
     max_tokens: maxTokens,
@@ -159,9 +179,9 @@ export async function messages({ model, system, user, maxTokens, limitMs }) {
   for (let attempt = 0; ; attempt++) {
     const sentAt = new Date();
     try {
-      const res = await fetch(`${BASE}/v1/messages`, {
+      const res = await fetch(`${provider.base}/v1/messages`, {
         method: "POST",
-        headers: headers(),
+        headers: provider.headers(),
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(Math.max(1000, limitMs - (Date.now() - start))),
       });

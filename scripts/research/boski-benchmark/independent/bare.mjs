@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { RAW, bench, messages, protocol } from "./grade.mjs";
+import { RAW, baselineProvider, bench, messages, protocol } from "./grade.mjs";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -64,8 +64,10 @@ async function run() {
       const startedAt = new Date().toISOString();
       try {
         // oxlint-disable-next-line no-await-in-loop -- each worker runs one request at a time
+        const provider = baselineProvider();
         const result = await messages({
-          model: m.gateway,
+          provider,
+          model: provider.model(m),
           user: x.prompt,
           maxTokens: 32000,
           limitMs: bench(x.bench).timeLimitMin * 60_000,
@@ -73,7 +75,7 @@ async function run() {
         const { body, ...rest } = result;
         writeFileSync(
           fileOf(m, x),
-          `${JSON.stringify({ model: m.id, gatewayModel: m.gateway, bench: x.bench, id: x.id, lang: x.lang, startedAt, request: { ...body, messages: "<the item's prompt from items.jsonl>" }, ...rest }, null, 2)}\n`,
+          `${JSON.stringify({ model: m.id, gatewayModel: m.gateway, provider: process.env.BASELINE_PROVIDER ?? "gateway", bench: x.bench, id: x.id, lang: x.lang, startedAt, request: { ...body, messages: "<the item's prompt from items.jsonl>" }, ...rest }, null, 2)}\n`,
         );
         console.log(
           `${m.id} ${x.bench}:${x.id} ${result.timedOut ? "TIMED OUT" : `${result.seconds}s ${result.stopReason}`}`,
