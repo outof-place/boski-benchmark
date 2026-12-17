@@ -1,0 +1,68 @@
+{
+  "about": "Dated events for the post's timeline. Each item cites claims.json ids or an archived Boski document (stack.json docs); 03-analyze checks that each claim's date matches and that every “quoted” piece of English text is verbatim in a claims.json quote or an archived document. Titles are the event only; the data module puts the date in front, in the reader's language.",
+  "items": [
+    {
+      "date": "2026-06-25",
+      "sources": ["C36"],
+      "title": { "en": "Closed beta", "pl": "Zamknięta beta" },
+      "body": {
+        "en": "Boski opens a closed beta. The post says the company was founded in May.",
+        "pl": "Boski otwiera zamkniętą betę. Wpis podaje, że firmę założono w\u00a0maju."
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "sources": ["C35"],
+      "title": { "en": "Open to everyone", "pl": "Dla wszystkich" },
+      "body": {
+        "en": "Boski opens to everyone at “an experimental pricing of $5/week”, and promises it “in the future will be 100% free”.",
+        "pl": "Boski otwiera się dla wszystkich z\u00a0„eksperymentalną” ceną 5\u00a0dolarów tygodniowo i\u00a0zapowiedzią, że w\u00a0przyszłości będzie całkiem darmowy."
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "sources": ["C26"],
+      "title": { "en": "Relaunch as a general agent", "pl": "Nowy start jako agent ogólny" },
+      "body": {
+        "en": "The founder kills the first version and launches “a generalized personal agent that is as good as Instinct, has a free plan and is dead simple to use”.",
+        "pl": "Założyciel wygasza pierwszą wersję i\u00a0ogłasza ogólnego osobistego agenta, który ma być równie dobry jak Instinct, mieć darmowy plan i\u00a0być prosty w\u00a0obsłudze."
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "sources": ["doc:terms"],
+      "title": { "en": "New Terms of Service", "pl": "Nowy regulamin" },
+      "body": {
+        "en": "Section 6 forbids using Boski “to develop, train or benchmark a competing product for publication”.",
+        "pl": "Punkt 6 zabrania używania Boskiego do rozwijania, trenowania lub testowania konkurencyjnego produktu na potrzeby publikacji."
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "sources": ["C20"],
+      "title": { "en": "Internal results", "pl": "Wyniki wewnętrzne" },
+      "body": {
+        "en": "The founder posts “results of our internal benchmark” from Boski’s founding engineer, with a screenshot of the draft table. Its messages figure for Boski differs from the one published.",
+        "pl": "Założyciel publikuje wyniki „wewnętrznego benchmarku” od inżyniera z\u00a0zespołu założycielskiego, ze zrzutem szkicu tabeli. Liczba wiadomości Boskiego różni się w\u00a0nim od opublikowanej."
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "sources": ["C28", "C44"],
+      "title": { "en": "Seven surfaces", "pl": "Siedem kanałów" },
+      "body": {
+        "en": "Boski goes live on WhatsApp and promises “7 different product surfaces”. Its privacy policy covers “boski.com, our iPhone app, Android app and iMessage”.",
+        "pl": "Boski rusza na WhatsAppie i\u00a0zapowiada siedem kanałów. Jego polityka prywatności obejmuje boski.com, aplikacje na iPhone’a i\u00a0Androida oraz iMessage."
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "sources": ["C01", "C19"],
+      "title": { "en": "The benchmark", "pl": "Benchmark" },
+      "body": {
+        "en": "Boski publishes its Personal Agent Benchmark 2026 and comes second to Grok Bot. The same day its founder calls it “the v0 of our benchmark”.",
+        "pl": "Boski publikuje Personal Agent Benchmark 2026 i\u00a0zajmuje w\u00a0nim drugie miejsce za Grok Botem. Tego samego dnia założyciel nazywa go wersją „v0” swojego benchmarku."
+      }
+    }
+  ]
+}

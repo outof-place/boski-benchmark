@@ -309,6 +309,7 @@ const CACHE = join(RAW, cli ? "judge-cache-cli" : "judge-cache");
 /** One verdict from `claude -p` (amendment a5), the official grader prompt on stdin. */
 async function judgeCli(user, system) {
   const args = [...cli.judge.args, "--system-prompt", system];
+  let flagged = 0;
   for (let wait = 0; ; wait++) {
     const { stdout, stderr, code } = await claude(args, user);
     const result = jsonLines(stdout).findLast((e) => e.type === "result");
@@ -316,6 +317,12 @@ async function judgeCli(user, system) {
       const minutes = Math.min(60, 10 * 2 ** wait);
       console.log(`judge: limit or error (${code}), waiting ${minutes} min`);
       await new Promise((r) => setTimeout(r, minutes * 60_000));
+      continue;
+    }
+    // A safeguard flag on the judge's own request (seen once, on a Boski answer, as reasoning_extraction)
+    // is the classifier's, not a verdict: asked again in a new session, at most twice more.
+    if (result?.is_error && /safeguards flagged/i.test(result.result ?? "") && flagged++ < 2) {
+      console.log("judge: safeguard flag, asking again in a new session");
       continue;
     }
     if (code === 124 || result.is_error)

@@ -350,6 +350,13 @@
         "how": "Same clean environment and empty temp directory. The official grader prompt, filled as before and unchanged, on stdin. The CLI can't send no system prompt: BrowseComp's judge gets --system-prompt \"\" (only the CLI's minimal base prompt, the nearest to simple-evals sending none), BrowseComp-ZH's gets --system-prompt \"you are a helpful assistant!\" as run.py sends. Same parse of the correct: field. Each verdict is cached in judge-cache-cli/ by its request and never re-asked.",
         "scope": "Every BrowseComp and BrowseComp-ZH log is graded again with this one judge, for consistency: Boski, Muse, Grok Bot (as far as it has run) and both CLI arms. The gateway judge's earlier grades stay on disk and are not reported. INCLUDE (letter match, no judge) is unchanged."
       }
+    },
+    {
+      "id": "a6-stop-and-report",
+      "date": "2026-12-17T23:40Z",
+      "before": "any report of the independent results in the post",
+      "why": "The Claude Code CLI runs of a5 stopped part-way: the CLI became unavailable to us during the run, and we decided to stop the study rather than move these arms back to the gateway. The Grok Bot driver stopped with it. No arm is rerun or extended after this point.",
+      "text": "Reported: Boski and Muse on all 34 sampled BrowseComp and BrowseComp-ZH items, the only two arms that are complete, scored by the registered judge (grading.judge) as a4 describes, with Wilson 95% intervals and an exact two-sided McNemar test on the paired items. The CLI judge of a5 re-graded part of the same answers; its verdicts are reported only as agreement with the registered judge, never in place of it. Not reported as results, because they are incomplete and ungraded: the two Sonnet arms of a5 (answers before the hold are counted and kept in the raw logs), and Grok Bot (items attempted are counted). The per-item overlap with the no-tools arm (a4) cannot be computed and is not reported; contamination is stated as a limitation instead. INCLUDE stays out for agents (a1)."
     }
   ],
   "sample": {

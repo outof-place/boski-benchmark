@@ -1,0 +1,81 @@
+{
+  "about": "What Boski is made of: the companies its privacy policy (effective 11 Dec 2026) names for each job, and the Terms of Service (effective 2 Dec 2026) on saved cards. Quotes are verbatim from the archived documents (03-analyze checks each against <raw>/boski-benchmark/agents/evidence/). Meta is named in section 8 (advertising), not in section 6; Slack (section 6) also gets an alert when someone signs up.",
+  "docs": {
+    "privacy": {
+      "file": "boski-privacy-2026-12-11.md",
+      "url": "https://www.boski.com/privacy",
+      "effective": "2026-12-11",
+      "title": { "en": "Privacy policy", "pl": "Polityka prywatności" }
+    },
+    "terms": {
+      "file": "boski-terms-2026-12-02.md",
+      "url": "https://www.boski.com/terms",
+      "effective": "2026-12-02",
+      "title": { "en": "Terms of Service", "pl": "Regulamin" }
+    }
+  },
+  "rows": [
+    {
+      "id": "models",
+      "job": { "en": "Thinks and talks", "pl": "Myśli i\u00a0rozmawia" },
+      "provider": "Anthropic (Claude), OpenAI",
+      "quote": "Boski thinks with AI models from other companies.",
+      "doc": "privacy",
+      "section": "§6, AI models"
+    },
+    {
+      "id": "browser-model",
+      "job": { "en": "Steers the browser", "pl": "Steruje przeglądarką" },
+      "provider": "Baseten, Together AI, Fireworks AI, DigitalOcean",
+      "quote": "Running the open model that steers Boski’s browser",
+      "doc": "privacy",
+      "section": "§6, AI models"
+    },
+    {
+      "id": "captcha",
+      "job": { "en": "Solves “are you human” checks", "pl": "Rozwiązuje testy „czy jesteś człowiekiem”" },
+      "provider": "2Captcha",
+      "quote": "Solves ‘are you human’ puzzles",
+      "doc": "privacy",
+      "section": "§6, Running Boski"
+    },
+    {
+      "id": "proxy",
+      "job": { "en": "Carries the browser’s traffic", "pl": "Przenosi ruch przeglądarki" },
+      "provider": "Proton VPN, Oxylabs",
+      "quote": "Carry the browser’s traffic",
+      "doc": "privacy",
+      "section": "§6, Running Boski"
+    },
+    {
+      "id": "lookup",
+      "job": {
+        "en": "Looks you up on the web at sign-up",
+        "pl": "Sprawdza cię w\u00a0sieci przy rejestracji"
+      },
+      "provider": "Exa",
+      "quote": "Web search, and the public web lookup at sign-up",
+      "doc": "privacy",
+      "section": "§6, Running Boski"
+    },
+    {
+      "id": "signups",
+      "job": { "en": "Hears about sign-ups", "pl": "Dowiaduje się o\u00a0rejestracjach" },
+      "provider": "Meta",
+      "quote": "Our servers tell Meta when someone creates an account or subscribes.",
+      "doc": "privacy",
+      "section": "§8, Advertising and email"
+    },
+    {
+      "id": "card",
+      "job": {
+        "en": "Holds your card’s security code",
+        "pl": "Przechowuje kod zabezpieczający twojej karty"
+      },
+      "provider": "Boski, Inc. / Neon",
+      "quote": "stores each saved card’s number, security code and billing address encrypted",
+      "doc": "terms",
+      "section": "§13, Acceptable use and prohibited data"
+    }
+  ]
+}

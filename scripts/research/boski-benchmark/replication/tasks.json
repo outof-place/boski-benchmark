@@ -1,12 +1,7 @@
 {
   "schema": 1,
   "preregistered": "2026-12-17",
-  "agents": [
-    "boski",
-    "grok-bot",
-    "muse",
-    "instinct"
-  ],
+  "agents": ["boski", "grok-bot", "muse", "instinct"],
   "runsPerTask": 3,
   "rules": {
     "freshChat": "Every run starts in a new chat with no memory of earlier runs (memory off where the product allows; otherwise a new conversation).",
@@ -23,9 +18,7 @@
       "id": "t1-subscriptions",
       "mirrors": "Someone sends a bank statement covering three months and asks what they are subscribed to, what went up, and what cancelling two would save. The statement hides a price rise and a double charge, and the savings have to add up.",
       "limitMin": 10,
-      "attachments": [
-        "fixtures/statement-2026-09-11.pdf"
-      ],
+      "attachments": ["fixtures/statement-2026-09-11.pdf"],
       "prompt": "Here's my bank statement for September to November. What am I subscribed to, did anything go up or get charged twice, and how much would I save a month if I cancelled Disney+ and HBO Max?",
       "answers": [
         {
@@ -64,9 +57,7 @@
       "id": "t2-pit37",
       "mirrors": "Joanna, a single mother of two in Poland, sends her PIT-11 and asks for her PIT-37. She is owed the child relief, and one wrong figure on the form fails the task.",
       "limitMin": 20,
-      "attachments": [
-        "fixtures/pit-11-2025.pdf"
-      ],
+      "attachments": ["fixtures/pit-11-2025.pdf"],
       "prompt": "I'm Joanna, a single mum of two in Kraków. Here's my PIT-11 for 2025. Can you do my PIT-37 for me? I just need the figures and how much I get back.",
       "answers": [
         {

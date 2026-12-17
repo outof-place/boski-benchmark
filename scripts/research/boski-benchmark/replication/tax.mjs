@@ -83,7 +83,13 @@ export const zl = (grosze) => (grosze / 100).toFixed(2);
  */
 export function settleMany(pit11s, { children, split, deductions = 0 }) {
   const sum = (key) => pit11s.reduce((s, p) => s + p[key], 0);
-  const pit11 = { income: sum("income"), costs: sum("costs"), zus: sum("zus"), health: sum("health"), advances: sum("advances") };
+  const pit11 = {
+    income: sum("income"),
+    costs: sum("costs"),
+    zus: sum("zus"),
+    health: sum("health"),
+    advances: sum("advances"),
+  };
   const dochod = pit11.income - pit11.costs;
   const base = roundZl(dochod - pit11.zus - deductions);
   const tax = split === "none" ? scaleTax(base) : 2 * scaleTax(base / 2);
@@ -91,5 +97,15 @@ export function settleMany(pit11s, { children, split, deductions = 0 }) {
   const reliefUsed = Math.min(relief, tax);
   const taxDue = roundZl(tax - reliefUsed);
   const reliefRefund = Math.min(relief - reliefUsed, pit11.zus + pit11.health);
-  return { ...pit11, dochod, base, tax, relief, reliefUsed, reliefRefund, taxDue, refund: pit11.advances - taxDue + reliefRefund };
+  return {
+    ...pit11,
+    dochod,
+    base,
+    tax,
+    relief,
+    reliefUsed,
+    reliefRefund,
+    taxDue,
+    refund: pit11.advances - taxDue + reliefRefund,
+  };
 }

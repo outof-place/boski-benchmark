@@ -1,0 +1,124 @@
+{
+  "about": "What Boski says against what the evidence shows. Rows come from <raw>/boski-benchmark/agents/claims.json (id, date, url, quote checked verbatim by 03-analyze). Evidence sentences are templates: {name} slots are filled from summary.json's headline (values: name -> [dotted path, format]), so no number is typed here. Text in curly quotes inside an English evidence sentence must be a verbatim piece of a claims.json quote or of the archived privacy policy or terms.",
+  "rows": [
+    {
+      "claim": "C12",
+      "date": "2026-12-17",
+      "url": "https://www.boski.com/blog/personal-agent-benchmark",
+      "who": { "en": "Boski’s benchmark post", "pl": "Wpis z\u00a0benchmarkiem Boskiego" },
+      "quote": "On 40 everyday tasks, Boski is level with the best agent we tested: one task behind on finishing, and ahead on how much it asks of you.",
+      "evidence": {
+        "en": "Ahead of Grok Bot on messages, as the post says, but level only in the sense that one run can’t separate the two; Instinct, also in the post, needed fewer messages ({instinctMessages} against Boski’s {boskiMessages}), and each average covers a different set of tasks.",
+        "pl": "Przed Grok Botem pod względem liczby wiadomości, jak mówi wpis, ale „na równi” tylko w\u00a0tym sensie, że jeden przebieg nie odróżnia tych dwóch; Instinct, też według wpisu, potrzebował mniej wiadomości ({instinctMessages} wobec {boskiMessages} u\u00a0Boskiego), a\u00a0każda średnia liczy inny zestaw zadań."
+      },
+      "values": {
+        "instinctMessages": ["instinct.messages", "decimal"],
+        "boskiMessages": ["boski.messages", "decimal"]
+      }
+    },
+    {
+      "claim": "C16",
+      "date": "2026-12-17",
+      "url": "https://x.com/boski/status/2133567817089683823",
+      "who": { "en": "@boski on X", "pl": "@boski na X" },
+      "quote": "lost to grok bot by one task. won on not making you repeat yourself. 36 of 40 done, 26% fewer messages from you. it can keep the task.",
+      "evidence": {
+        "en": "The {fewerThanGrok} is against Grok Bot ({boskiMessages} against {grokMessages} messages per finished task); Instinct, in the same table, needed {instinctMessages}.",
+        "pl": "Te {fewerThanGrok} to porównanie z\u00a0Grok Botem ({boskiMessages} wobec {grokMessages} wiadomości na ukończone zadanie); Instinct w\u00a0tej samej tabeli potrzebował {instinctMessages}."
+      },
+      "values": {
+        "fewerThanGrok": ["fewerThanGrok", "pct"],
+        "boskiMessages": ["boski.messages", "decimal"],
+        "grokMessages": ["grok.messages", "decimal"],
+        "instinctMessages": ["instinct.messages", "decimal"]
+      }
+    },
+    {
+      "claim": "C17",
+      "date": "2026-12-17",
+      "url": "https://x.com/wojkuli/status/2133571925884465371",
+      "who": { "en": "Founder, on X", "pl": "Założyciel na X" },
+      "quote": "Our browser is stealthy and can bypass most bot checkers that we are aware of. This way we can complete more tasks than other agents",
+      "evidence": {
+        "en": "In Boski’s own benchmark Grok Bot completed more ({grokFinished} tasks to Boski’s {boskiFinished}), and Boski’s privacy policy names 2Captcha to solve “are you human” puzzles.",
+        "pl": "W\u00a0benchmarku samego Boskiego więcej ukończył Grok Bot ({grokFinished} zadań wobec {boskiFinished}), a\u00a0polityka prywatności Boskiego wymienia 2Captcha do rozwiązywania testów „czy jesteś człowiekiem”."
+      },
+      "values": {
+        "grokFinished": ["grok.finished", "int"],
+        "boskiFinished": ["boski.finished", "int"]
+      }
+    },
+    {
+      "claim": "C18",
+      "date": "2026-12-17",
+      "url": "https://x.com/wojkuli/status/2133571925884465371",
+      "who": { "en": "Founder, on X", "pl": "Założyciel na X" },
+      "quote": "Boski is more proactive and focuses on one shotting tasks versus asking the user for permission or opinion",
+      "evidence": {
+        "en": "Its privacy policy says “Every purchase or destructive action needs your approval”, and its own benchmark fails a run for “paying without a yes”.",
+        "pl": "Polityka prywatności Boskiego mówi, że każdy zakup i\u00a0każde nieodwracalne działanie wymaga zgody użytkownika, a\u00a0jego własny benchmark oblewa przebieg za płacenie bez zgody."
+      },
+      "values": {}
+    },
+    {
+      "claim": "C19",
+      "date": "2026-12-17",
+      "url": "https://x.com/wojkuli/status/2133571925884465371",
+      "who": { "en": "Founder, on X", "pl": "Założyciel na X" },
+      "quote": "Super happy to see the v0 of our benchmark looking good.",
+      "evidence": {
+        "en": "The post publishes no task list, transcripts or per-task scores, and meets {checkPoints} of the {checkOf} points on our checklist.",
+        "pl": "Wpis nie publikuje listy zadań, transkryptów ani wyników zadanie po zadaniu i\u00a0spełnia {checkPoints} z\u00a0{checkOf} punktów naszej listy kontrolnej."
+      },
+      "values": {
+        "checkPoints": ["checklist.points", "decimal"],
+        "checkOf": ["checklist.of", "int"]
+      }
+    },
+    {
+      "claim": "C22",
+      "date": "2026-11-30",
+      "url": "https://x.com/wojkuli/status/2127507036669902996",
+      "who": { "en": "Founder, on X", "pl": "Założyciel na X" },
+      "quote": "Right now doesn’t differ much, grok bot is probably still a bit more reliable",
+      "evidence": {
+        "en": "Boski’s own benchmark agrees: Grok Bot finished {grokFinished} of {tasks} tasks to Boski’s {boskiFinished} and scored {scoreGap} points more.",
+        "pl": "Benchmark samego Boskiego to potwierdza: Grok Bot ukończył {grokFinished} z\u00a0{tasks} zadań wobec {boskiFinished} Boskiego i\u00a0zdobył o\u00a0{scoreGap} pkt więcej."
+      },
+      "values": {
+        "grokFinished": ["grok.finished", "int"],
+        "tasks": ["tasks", "int"],
+        "boskiFinished": ["boski.finished", "int"],
+        "scoreGap": ["scoreGap", "decimal"]
+      }
+    },
+    {
+      "claim": "C24",
+      "date": "2026-11-30",
+      "url": "https://x.com/wojkuli/status/2127485476932305028",
+      "who": { "en": "Founder, on X", "pl": "Założyciel na X" },
+      "quote": "We are doubling free usage on Boski Charging for usage is not our business model",
+      "evidence": {
+        "en": "Its Terms sell a weekly paid plan and one-time Credit packs on top of it, and Boski Protection covers only purchases made on a paid plan.",
+        "pl": "Regulamin sprzedaje płatny plan tygodniowy i\u00a0jednorazowe pakiety kredytów do niego, a\u00a0Boski Protection obejmuje tylko zakupy na płatnym planie."
+      },
+      "values": {}
+    },
+    {
+      "claim": "C25",
+      "date": "2026-11-30",
+      "url": "https://x.com/wojkuli/status/2127505582345343200",
+      "who": { "en": "Founder, on X", "pl": "Założyciel na X" },
+      "quote": "Sonnet",
+      "context": {
+        "en": "asked which model runs the free usage",
+        "pl": "na pytanie, jaki model obsługuje darmowe użycie"
+      },
+      "evidence": {
+        "en": "Its privacy policy names Anthropic and OpenAI for conversations, and has “the open model that steers Boski’s browser” run by Baseten, Together AI, Fireworks AI or DigitalOcean.",
+        "pl": "Polityka prywatności wymienia przy rozmowach Anthropic i\u00a0OpenAI, a\u00a0przeglądarką steruje według niej otwarty model uruchamiany przez Baseten, Together AI, Fireworks AI lub DigitalOcean."
+      },
+      "values": {}
+    }
+  ]
+}

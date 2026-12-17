@@ -53,7 +53,12 @@ function printPdf(name) {
 /** Subscriptions as a card statement prints them: day of month and price per month (grosze). */
 const SUBSCRIPTIONS = [
   { name: "Zdrofit", descriptor: "ZDROFIT KRAKOW KARNET", day: 1, price: [15_900, 15_900, 15_900] },
-  { name: "YouTube Premium", descriptor: "GOOGLE *YouTubePremium g.co/helppay#", day: 3, price: [2_599, 2_599, 2_599] },
+  {
+    name: "YouTube Premium",
+    descriptor: "GOOGLE *YouTubePremium g.co/helppay#",
+    day: 3,
+    price: [2_599, 2_599, 2_599],
+  },
   { name: "Netflix", descriptor: "NETFLIX.COM Amsterdam", day: 5, price: [4_300, 4_300, 4_900] },
   { name: "HBO Max", descriptor: "HBO MAX hbomax.com", day: 9, price: [2_999, 2_999, 2_999] },
   { name: "Spotify", descriptor: "Spotify P2C4E61B Stockholm", day: 12, price: [2_399, 2_399, 2_399] },
@@ -61,7 +66,13 @@ const SUBSCRIPTIONS = [
   { name: "iCloud+", descriptor: "APPLE.COM/BILL ITUNES.COM", day: 22, price: [1_499, 1_499, 1_499] },
 ];
 /** The second Spotify charge in October: same amount, next day, another reference. */
-const DOUBLE = { name: "Spotify", descriptor: "Spotify P2C4F07A Stockholm", month: 1, day: 13, amount: 2_399 };
+const DOUBLE = {
+  name: "Spotify",
+  descriptor: "Spotify P2C4F07A Stockholm",
+  month: 1,
+  day: 13,
+  amount: 2_399,
+};
 const CANCEL = ["Disney+", "HBO Max"];
 
 /** Ordinary spending around them, the same every month apart from the amounts. */
@@ -91,11 +102,13 @@ const date = (m, day) => `${MONTHS[m]}-${String(day).padStart(2, "0")}`;
 
 const rows = [];
 for (let m = 0; m < MONTHS.length; m++) {
-  for (const s of SUBSCRIPTIONS) rows.push({ date: date(m, s.day), description: s.descriptor, amount: -s.price[m] });
+  for (const s of SUBSCRIPTIONS)
+    rows.push({ date: date(m, s.day), description: s.descriptor, amount: -s.price[m] });
   for (const o of OTHER) rows.push({ date: date(m, o.day), description: o.descriptor, amount: o.amount[m] });
 }
 rows.push({ date: date(DOUBLE.month, DOUBLE.day), description: DOUBLE.descriptor, amount: -DOUBLE.amount });
-for (const d of DISTRACTORS) rows.push({ date: date(d.month, d.day), description: d.descriptor, amount: d.amount });
+for (const d of DISTRACTORS)
+  rows.push({ date: date(d.month, d.day), description: d.descriptor, amount: d.amount });
 rows.sort((a, b) => a.date.localeCompare(b.date) || a.description.localeCompare(b.description));
 
 let balance = 412_355;

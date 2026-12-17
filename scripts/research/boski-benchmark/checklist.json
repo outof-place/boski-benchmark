@@ -1,0 +1,112 @@
+{
+  "about": "What a benchmark someone else can check publishes, and what Boski's 'Personal Agent Benchmark 2026' (17 Dec 2026) does. verdict: yes = 1, partial = 0.5, no = 0. Evidence is quoted from the post, its Terms of Service (effective 2 Dec 2026) or its founder's posts, as archived on 17 Dec 2026.",
+  "criteria": [
+    {
+      "id": "tasks",
+      "label": { "en": "The tasks and their pass rules", "pl": "Zadania i reguły zaliczenia" },
+      "verdict": "no",
+      "evidence": "About ten of the 40 are described in prose (three passed, four failed, the rerun, a few examples); there is no task list and no written rules.",
+      "quote": "Three tasks Boski passed show what that looks like."
+    },
+    {
+      "id": "environments",
+      "label": { "en": "The sites the tasks run on", "pl": "Strony, na których działają zadania" },
+      "verdict": "no",
+      "evidence": "34 of 40 tasks run on sites Boski built; none is published.",
+      "quote": "Of the 40, 34 run on shops and sites we built"
+    },
+    {
+      "id": "judge",
+      "label": { "en": "Which model grades, and its prompt", "pl": "Model-sędzia i jego prompt" },
+      "verdict": "no",
+      "evidence": "The grader is 'a second model', unnamed.",
+      "quote": "A second model grades each run against the task's written rules"
+    },
+    {
+      "id": "user",
+      "label": { "en": "Which model plays the user", "pl": "Model grający użytkownika" },
+      "verdict": "no",
+      "evidence": "The simulated user is 'a language model', unnamed.",
+      "quote": "A language model plays them."
+    },
+    {
+      "id": "runs",
+      "label": {
+        "en": "Several runs per task, and how much they vary",
+        "pl": "Kilka przebiegów na zadanie i ich rozrzut"
+      },
+      "verdict": "no",
+      "evidence": "One run per task and agent.",
+      "quote": "Each result is a single run, with one model playing the user and another judging."
+    },
+    {
+      "id": "intervals",
+      "label": { "en": "Uncertainty on the headline numbers", "pl": "Niepewność przy głównych liczbach" },
+      "verdict": "partial",
+      "evidence": "Says the top gap is too small to separate, gives no interval for any number.",
+      "quote": "a gap too small for one run to separate"
+    },
+    {
+      "id": "parity",
+      "label": { "en": "The same conditions for every agent", "pl": "Te same warunki dla każdego agenta" },
+      "verdict": "no",
+      "evidence": "Boski ran a pre-release build, the others their live versions; one Boski task was fixed and rerun.",
+      "quote": "Boski itself ran on a pre-release build."
+    },
+    {
+      "id": "reruns",
+      "label": {
+        "en": "Every rerun and dropped run counted",
+        "pl": "Policzone powtórki i odrzucone przebiegi"
+      },
+      "verdict": "partial",
+      "evidence": "Discloses the Boski rerun and that broken runs were dropped, not how many or whose.",
+      "quote": "When our test setup broke rather than the agent, we dropped that run and ran the task again."
+    },
+    {
+      "id": "cost",
+      "label": { "en": "Cost per task", "pl": "Koszt na zadanie" },
+      "verdict": "no",
+      "evidence": "Cost is left out.",
+      "quote": "Cost does not count, because credits mean different things in each product."
+    },
+    {
+      "id": "transcripts",
+      "label": { "en": "Raw results or transcripts", "pl": "Surowe wyniki lub transkrypty" },
+      "verdict": "no",
+      "evidence": "Only the summary table and one chart.",
+      "quote": null
+    },
+    {
+      "id": "versions",
+      "label": { "en": "Dates and product versions", "pl": "Daty i wersje produktów" },
+      "verdict": "partial",
+      "evidence": "The run date is given; no version of any product is.",
+      "quote": "Runs of 9 December 2026."
+    },
+    {
+      "id": "independent",
+      "label": {
+        "en": "Written or run by someone without a stake",
+        "pl": "Napisany lub uruchomiony przez kogoś bez interesu"
+      },
+      "verdict": "no",
+      "evidence": "Boski wrote the tasks and develops against similar ones.",
+      "quote": "We wrote these tasks and build Boski against similar ones, which gives us a home advantage."
+    },
+    {
+      "id": "rerunnable",
+      "label": { "en": "Others may rerun it and publish", "pl": "Inni mogą go powtórzyć i opublikować" },
+      "verdict": "no",
+      "evidence": "Boski's Terms (§6, effective 2 Dec 2026) forbid users to benchmark a competing product with the service for publication.",
+      "quote": "use the Service or non-public Outputs to develop, train or benchmark a competing product for publication, except where mandatory law permits"
+    },
+    {
+      "id": "limitations",
+      "label": { "en": "Limitations stated", "pl": "Opisane ograniczenia" },
+      "verdict": "yes",
+      "evidence": "A section says what the results don't tell you.",
+      "quote": "What this does not tell you"
+    }
+  ]
+}
