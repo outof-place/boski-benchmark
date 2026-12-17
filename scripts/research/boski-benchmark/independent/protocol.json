@@ -276,6 +276,80 @@
       "date": "2026-12-17T21:15Z",
       "before": "any baseline call",
       "text": "Each arm (Boski, Muse, Grok Bot, the two search runs, the two no-tools runs) is reported per benchmark with Wilson 95% intervals: on all sampled items of BrowseComp and BrowseComp-ZH (missing counts as wrong), on the items it completed, and on the items every arm completed. Per item, the overlap between Boski's correct answers and the no-tools models' correct answers is reported. A model answering from memory is not proof that an agent did, only that it could have."
+    },
+    {
+      "id": "a5-claude-cli",
+      "date": "2026-12-17T21:40Z",
+      "before": "any run or judgement through the Claude Code CLI",
+      "why": "The cost checks of a2 and a3 put a2's projected cost over the budget it set, so no more of this work runs through the gateway. Baselines and judging run through the Claude Code CLI in headless mode (claude -p) instead.",
+      "replaces": "The search and no-tools arms of a2 and a3. Their 8 gateway runs (runs-search.jsonl: browsecomp:920 and browsecomp-zh:211 on Sonnet and Opus 5.5 with search; runs-bare-bc.jsonl: the same items with no tools, where both models spent all 32,000 output tokens thinking on browsecomp:920 and gave no answer) stay in the raw logs and are not counted. Opus is dropped: the arms are Sonnet only, the model Boski's founder said its free plan runs.",
+      "cli": "Claude Code 2.1.352 (claude --version), signed in to an Anthropic account; no API key in the environment.",
+      "benchmarks": ["browsecomp", "browsecomp-zh"],
+      "items": "All 34 BrowseComp and BrowseComp-ZH items of the sample, in items.jsonl order, the two arms alternating; one run per item and arm; at most 3 runs at a time.",
+      "invocation": "Each run: `timeout 900 claude <args>` started in a new empty temp directory (never the repository), with a clean environment (HOME, PATH, USER, TMPDIR and LANG only, so nothing of the calling session, such as its effort setting, carries over), the item's prompt from items.jsonl on stdin exactly as the agents got it. --safe-mode turns off local hooks, CLAUDE.md, skills, plugins and MCP servers and keeps the login. The output format is stream-json with --verbose instead of json: its last line is the same result object, and the stream shows every tool call, so searches and fetches can be counted.",
+      "arms": [
+        {
+          "id": "claude-sonnet+search",
+          "args": [
+            "-p",
+            "--safe-mode",
+            "--no-session-persistence",
+            "--model",
+            "sonnet",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--system-prompt",
+            "Answer the user's question.",
+            "--tools",
+            "WebSearch,WebFetch",
+            "--allowedTools",
+            "WebSearch",
+            "WebFetch"
+          ]
+        },
+        {
+          "id": "claude-sonnet-notools",
+          "args": [
+            "-p",
+            "--safe-mode",
+            "--no-session-persistence",
+            "--model",
+            "sonnet",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--system-prompt",
+            "Answer the user's question.",
+            "--tools",
+            "",
+            "--allowedTools",
+            "WebSearch",
+            "WebFetch"
+          ]
+        }
+      ],
+      "whatSearchIs": "Claude Code's own WebSearch and WebFetch tools, not the API's server tools: WebSearch runs Anthropic's web search through a helper call to a small model, and WebFetch fetches a page and has a helper model read it against the main model's question (a test on a non-benchmark question showed claude-sonnet-5-5 as the main model and claude-haiku-5-5 as the helper). So this arm is Sonnet inside a search harness made by Anthropic, the closest thing to an agent product built on the same engine.",
+      "checked": "Before this amendment, on non-benchmark questions only: with --tools \"\" the session's init lists no tools and the model says it has none; with --tools WebSearch,WebFetch the init lists exactly those two and the stream shows WebSearch and WebFetch calls; the result reports the model in modelUsage.",
+      "time": "15 minutes per run (timeout 900). A run killed at the limit has no answer.",
+      "limits": "A usage limit, rate limit or server error (no result, or an error result with status 429 or 5xx) is not a run: it is logged in cli/limits.jsonl, waited out (10, 20, 40, then 60 minutes) and the item is started again. The gateway is not used as a fallback.",
+      "log": "runs-cli.jsonl in the runsLog format, plus per run: the models in modelUsage, turns, duration, total_cost_usd (the CLI's list-price estimate), WebSearch and WebFetch calls, webSearchRequests, the tools the session listed. Transcripts (stream-json) in cli/.",
+      "judge": {
+        "model": "opus",
+        "args": [
+          "-p",
+          "--safe-mode",
+          "--no-session-persistence",
+          "--model",
+          "opus",
+          "--tools",
+          "",
+          "--output-format",
+          "json"
+        ],
+        "how": "Same clean environment and empty temp directory. The official grader prompt, filled as before and unchanged, on stdin. The CLI can't send no system prompt: BrowseComp's judge gets --system-prompt \"\" (only the CLI's minimal base prompt, the nearest to simple-evals sending none), BrowseComp-ZH's gets --system-prompt \"you are a helpful assistant!\" as run.py sends. Same parse of the correct: field. Each verdict is cached in judge-cache-cli/ by its request and never re-asked.",
+        "scope": "Every BrowseComp and BrowseComp-ZH log is graded again with this one judge, for consistency: Boski, Muse, Grok Bot (as far as it has run) and both CLI arms. The gateway judge's earlier grades stay on disk and are not reported. INCLUDE (letter match, no judge) is unchanged."
+      }
     }
   ],
   "sample": {

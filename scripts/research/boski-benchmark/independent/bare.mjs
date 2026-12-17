@@ -9,7 +9,7 @@
  * runs-bare.jsonl) and `browsing` (amendment a3-no-tools-browsing: BrowseComp
  * and BrowseComp-ZH as a contamination control, RAW/bare-bc/, runs-bare-bc.jsonl).
  *
- *   node bare.mjs run [--arm include|browsing]   every run of the arm not yet on disk
+ *   node bare.mjs run [--arm include|browsing] [--items N]   every run of the arm not yet on disk; --items N: the first N items only
  *   node bare.mjs log [--arm include|browsing]   the arm's runs log from the transcripts; then grade.mjs on it
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,7 +20,7 @@ import { RAW, bench, messages, protocol } from "./grade.mjs";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { arm: { type: "string", default: "include" } },
+  options: { arm: { type: "string", default: "include" }, items: { type: "string" } },
 });
 const browsing = protocol.amendments.find((a) => a.id === "a3-no-tools-browsing");
 const ARMS = {
@@ -53,7 +53,7 @@ const fileOf = (m, x) => join(OUT, `${m.id}--${x.bench}--${x.id.replace("/", "-"
 async function run() {
   mkdirSync(OUT, { recursive: true });
   // Items in run order, the two models alternating, so neither runs at a different time of day.
-  const jobs = items
+  const jobs = (values.items ? items.slice(0, Number(values.items)) : items)
     .flatMap((x) => arm.models.map((m) => ({ m, x })))
     .filter((j) => !existsSync(fileOf(j.m, j.x)));
   console.log(`${jobs.length} runs to start`);

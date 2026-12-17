@@ -5,17 +5,24 @@
  * AI_GATEWAY_API_KEY in the environment or .env.local), INCLUDE by exact letter
  * match. Gold answers come from RAW/gold.json (sample.mjs), outside the repo.
  *
- *   node grade.mjs <runs.jsonl>   writes <runs>.grades.jsonl and <runs>.summary.json next to it
+ *   node grade.mjs <runs.jsonl> [--scope browsecomp,browsecomp-zh]
+ *                                 writes <runs>.grades.jsonl and <runs>.summary.json next to it
+ *
+ * Accuracy is reported over the sampled items of the scope (missing runs count
+ * as wrong) and over the items the agent completed. The scope defaults to the
+ * benchmarks the agent has runs for in the file.
  *
  * A bare file name is looked up in RAW. Every judge request is made once and
  * cached in RAW/judge-cache/ by the SHA-256 of its body, so regrading never
  * changes a verdict.
  */
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 import { share } from "../../_lib/stats.mjs";
 
@@ -233,8 +240,97 @@ export function verdict(judgeText, benchId) {
 const field = (text, name) =>
   new RegExp(`^[\\s*_]*${name}[\\s*_]*[:：][\\s*_]*(.*)$`, "im").exec(text ?? "")?.[1]?.trim() ?? null;
 
-const JUDGE = protocol.grading.judge.model;
-const CACHE = join(RAW, "judge-cache");
+/* ---------- headless Claude Code (amendment a5-claude-cli) ---------- */
+
+/** The environment a headless run gets: enough to find `claude` and its login, nothing of the calling session. */
+const cleanEnv = () => ({
+  ...Object.fromEntries(
+    ["HOME", "PATH", "USER", "TMPDIR"].filter((k) => process.env[k]).map((k) => [k, process.env[k]]),
+  ),
+  LANG: "en_US.UTF-8",
+});
+
+/** Runs `timeout 900 claude <args>` in a new empty directory with `input` on stdin. */
+export function claude(args, input) {
+  const dir = mkdtempSync(join(tmpdir(), "boski-independent-"));
+  return new Promise((resolve, reject) => {
+    const child = spawn("timeout", ["900", "claude", ...args], {
+      cwd: dir,
+      env: cleanEnv(),
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.on("data", (d) => (stdout += d));
+    child.stderr.on("data", (d) => (stderr += d));
+    child.on("error", reject);
+    child.on("close", (code) => {
+      rmSync(dir, { recursive: true, force: true });
+      resolve({ stdout, stderr, code });
+    });
+    child.stdin.end(input);
+  });
+}
+
+/** JSON objects, one per line, from a CLI's output (stream-json, or the single json result). */
+export const jsonLines = (text) =>
+  text
+    .split("\n")
+    .filter((l) => l.trim().startsWith("{"))
+    .flatMap((l) => {
+      try {
+        return [JSON.parse(l)];
+      } catch {
+        return [];
+      }
+    });
+
+/**
+ * A usage limit, rate limit or server error rather than an answer: the call is
+ * waited out and made again, never counted.
+ */
+export function retryable(result, stderr, code) {
+  if (code === 124) return false;
+  if (!result) return true;
+  if (!result.is_error) return false;
+  const status = Number(result.api_error_status);
+  return (
+    status === 429 ||
+    status >= 500 ||
+    /usage limit|rate limit|limit reached|overloaded/i.test(`${result.result ?? ""} ${stderr}`)
+  );
+}
+
+const cli = protocol.amendments.find((a) => a.id === "a5-claude-cli");
+const JUDGE = cli ? `claude-cli:${cli.judge.model}` : protocol.grading.judge.model;
+const CACHE = join(RAW, cli ? "judge-cache-cli" : "judge-cache");
+
+/* oxlint-disable no-await-in-loop -- a limited judge call waits, then runs again */
+/** One verdict from `claude -p` (amendment a5), the official grader prompt on stdin. */
+async function judgeCli(user, system) {
+  const args = [...cli.judge.args, "--system-prompt", system];
+  for (let wait = 0; ; wait++) {
+    const { stdout, stderr, code } = await claude(args, user);
+    const result = jsonLines(stdout).findLast((e) => e.type === "result");
+    if (retryable(result, stderr, code)) {
+      const minutes = Math.min(60, 10 * 2 ** wait);
+      console.log(`judge: limit or error (${code}), waiting ${minutes} min`);
+      await new Promise((r) => setTimeout(r, minutes * 60_000));
+      continue;
+    }
+    if (code === 124 || result.is_error)
+      fail(`judge failed (exit ${code}): ${result?.result ?? stderr.slice(0, 300)}`);
+    return {
+      at: new Date().toISOString(),
+      args,
+      text: result.result,
+      stopReason: result.stop_reason ?? null,
+      servedModel: Object.keys(result.modelUsage ?? {}).join("+"),
+      costUsd: result.total_cost_usd ?? null,
+    };
+  }
+}
+/* oxlint-enable no-await-in-loop */
 
 /** One judge verdict, from the cache when the same request was made before. */
 async function judge(item, response) {
@@ -244,10 +340,19 @@ async function judge(item, response) {
     response,
     correct_answer: item.answer,
   });
-  const request = { model: JUDGE, ...(zh ? { system: BROWSECOMP_ZH_SYSTEM } : {}), user, maxTokens: 16000 };
+  // The CLI can't send no system prompt: BrowseComp's judge gets an empty one (the CLI's minimal base
+  // prompt); BrowseComp-ZH's gets run.py's system message (amendment a5).
+  const request = cli
+    ? { judge: JUDGE, args: cli.judge.args, system: zh ? BROWSECOMP_ZH_SYSTEM : "", user }
+    : { model: JUDGE, ...(zh ? { system: BROWSECOMP_ZH_SYSTEM } : {}), user, maxTokens: 16000 };
   const key = createHash("sha256").update(JSON.stringify(request)).digest("hex");
   const file = join(CACHE, `${key}.json`);
   let cached = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  if (!cached && cli) {
+    cached = { request, ...(await judgeCli(user, request.system)) };
+    mkdirSync(CACHE, { recursive: true });
+    writeFileSync(file, `${JSON.stringify(cached, null, 2)}\n`);
+  }
   if (!cached) {
     const { body: _body, ...result } = await messages({ ...request, limitMs: 10 * 60_000 });
     // A time-out isn't a verdict and isn't cached; a refusal or a cut-off reply is, and parses as none.
@@ -316,22 +421,34 @@ async function gradeRun(run, item) {
   };
 }
 
-/** Per agent over the whole sample; a bare model only over the benchmarks it runs (protocol.bare). */
-function summarize(grades, agents) {
+const group = (x) => (x.bench === "include" ? `include/${x.lang}` : x.bench);
+const tallies = (items, ok) => {
+  const tally = (list) => share(list.filter(ok).length, list.length);
+  return {
+    overall: tally(items),
+    byBenchmark: Object.fromEntries(
+      Object.entries(Object.groupBy(items, (x) => x.bench)).map(([k, v]) => [k, tally(v)]),
+    ),
+    byGroup: Object.fromEntries(Object.entries(Object.groupBy(items, group)).map(([k, v]) => [k, tally(v)])),
+  };
+};
+
+/** Per agent: over the sampled items of its scope (missing = wrong), and over the items it completed. */
+function summarize(grades, agents, scope) {
   const out = {};
   for (const agent of agents) {
-    const bare = protocol.bare.models.some((m) => m.id === agent);
-    const sampled = protocol.sample.items.filter((x) => !bare || protocol.bare.benchmarks.includes(x.bench));
     const mine = new Map(grades.filter((g) => g.agent === agent).map((g) => [`${g.bench}:${g.id}`, g]));
-    const ok = (x) => Boolean(mine.get(`${x.bench}:${x.id}`)?.correct);
-    const tally = (items) => share(items.filter(ok).length, items.length);
-    const groups = Object.groupBy(sampled, (x) => (x.bench === "include" ? `include/${x.lang}` : x.bench));
-    const benches = Object.groupBy(sampled, (x) => x.bench);
     const ran = [...mine.values()];
+    const benches = scope ?? [...new Set(ran.map((g) => g.bench))];
+    const sampled = protocol.sample.items.filter((x) => benches.includes(x.bench));
+    const ok = (x) => Boolean(mine.get(`${x.bench}:${x.id}`)?.correct);
     out[agent] = {
-      overall: tally(sampled),
-      byBenchmark: Object.fromEntries(Object.entries(benches).map(([k, v]) => [k, tally(v)])),
-      byGroup: Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, tally(v)])),
+      scope: benches,
+      ...tallies(sampled, ok),
+      completed: tallies(
+        sampled.filter((x) => mine.has(`${x.bench}:${x.id}`)),
+        ok,
+      ),
       graded: ran.length,
       missing: sampled.filter((x) => !mine.has(`${x.bench}:${x.id}`)).map((x) => `${x.bench}:${x.id}`),
       noAnswer: ran.filter((g) => g.reason === "no answer").length,
@@ -349,10 +466,10 @@ function summarize(grades, agents) {
 }
 
 const pct = (x) => (x * 100).toFixed(0);
-const fmt = (x) => `${x.k}/${x.n} ${pct(x.value)}% [${pct(x.ci[0])}-${pct(x.ci[1])}]`;
+const fmt = (x) => (x.n ? `${x.k}/${x.n} ${pct(x.value)}% [${pct(x.ci[0])}-${pct(x.ci[1])}]` : "0/0");
 
-async function main(file) {
-  if (!file) fail("usage: node grade.mjs <runs.jsonl>");
+async function main(file, scope) {
+  if (!file) fail("usage: node grade.mjs <runs.jsonl> [--scope bench,bench]");
   const path = isAbsolute(file) || existsSync(file) ? file : join(RAW, file);
   const gold = loadGold();
   const runs = readFileSync(path, "utf8")
@@ -373,8 +490,17 @@ async function main(file) {
     if (seen.has(key)) fail(`${key}: more than one run that isn't void`);
     seen.add(key);
   }
-  const grades = [];
-  for (const r of live) grades.push(await gradeRun(r, gold.get(`${r.bench}:${r.id}`))); // oxlint-disable-line no-await-in-loop -- one judge call at a time
+  // Three judge calls at a time, grades kept in the log's order.
+  const grades = Array.from({ length: live.length });
+  let next = 0;
+  const worker = async () => {
+    while (next < live.length) {
+      const i = next++;
+      // oxlint-disable-next-line no-await-in-loop -- each worker grades one run at a time
+      grades[i] = await gradeRun(live[i], gold.get(`${live[i].bench}:${live[i].id}`));
+    }
+  };
+  await Promise.all(Array.from({ length: 3 }, worker));
   const agents = [...new Set(live.map((r) => r.agent))];
   const stem = path.replace(/\.jsonl$/, "");
   writeFileSync(`${stem}.grades.jsonl`, grades.map((g) => JSON.stringify(g)).join("\n") + "\n");
@@ -383,14 +509,23 @@ async function main(file) {
     runs: basename(path),
     voided: runs.length - live.length,
     judge: JUDGE,
-    agents: summarize(grades, agents),
+    agents: summarize(grades, agents, scope),
   };
   writeFileSync(`${stem}.summary.json`, `${JSON.stringify(summary, null, 2)}\n`);
   for (const [agent, s] of Object.entries(summary.agents)) {
-    console.log(`${agent}: overall ${fmt(s.overall)}`);
-    for (const [k, v] of Object.entries(s.byGroup)) console.log(`  ${k}: ${fmt(v)}`);
+    console.log(`${agent}: overall ${fmt(s.overall)} (completed ${fmt(s.completed.overall)})`);
+    for (const [k, v] of Object.entries(s.byGroup))
+      console.log(
+        `  ${k}: ${fmt(v)} (completed ${s.completed.byGroup[k] ? fmt(s.completed.byGroup[k]) : "0"})`,
+      );
   }
   console.log(`wrote ${basename(stem)}.grades.jsonl and .summary.json`);
 }
 
-if (import.meta.main) await main(process.argv[2]);
+if (import.meta.main) {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { scope: { type: "string" } },
+  });
+  await main(positionals[0], values.scope?.split(","));
+}
