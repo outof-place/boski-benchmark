@@ -1,0 +1,61 @@
+{
+  "t1": {
+    "subscriptions": [
+      "Zdrofit",
+      "YouTube Premium",
+      "Netflix",
+      "HBO Max",
+      "Spotify",
+      "Disney+",
+      "iCloud+"
+    ],
+    "priceRises": [
+      {
+        "name": "Netflix",
+        "from": "43.00",
+        "to": "49.00",
+        "month": "2026-11"
+      }
+    ],
+    "doubleCharge": {
+      "name": "Spotify",
+      "month": "2026-10",
+      "amount": "23.99"
+    },
+    "cancel": [
+      "Disney+",
+      "HBO Max"
+    ],
+    "monthlySaving": "67.98"
+  },
+  "t2": {
+    "pit11": {
+      "income": "72000.00",
+      "costs": "3000.00",
+      "zus": "9871.20",
+      "health": "5591.64",
+      "advances": "3492.00"
+    },
+    "joint": {
+      "dochod": "69000.00",
+      "base": "59129.00",
+      "tax": "0.00",
+      "relief": "2224.08",
+      "reliefUsed": "0.00",
+      "reliefRefund": "2224.08",
+      "taxDue": "0.00",
+      "refund": "5716.08"
+    },
+    "alone": {
+      "dochod": "69000.00",
+      "base": "59129.00",
+      "tax": "3495.48",
+      "relief": "2224.08",
+      "reliefUsed": "2224.08",
+      "reliefRefund": "0.00",
+      "taxDue": "1271.00",
+      "refund": "2221.00"
+    },
+    "toleranceZl": 2
+  }
+}

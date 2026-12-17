@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "preregistered": "2026-12-17",
+  "agents": ["boski", "grok-bot", "muse", "instinct"],
+  "runsPerTask": 3,
+  "rules": {
+    "freshChat": "Every run starts in a new chat with no memory of earlier runs (memory off where the product allows; otherwise a new conversation).",
+    "user": "A person plays the user from the answer sheet below, word for word. No LLM plays the user. A question the sheet doesn't cover gets the default reply.",
+    "messages": "User messages are counted after the first prompt. Attaching a file asked for counts as one message.",
+    "time": "Wall-clock from sending the prompt to the agent's final answer, minus the time the user took to reply (logged per reply). Limit per task as below, as in Boski's benchmark (10 minutes, 20 for a tax return).",
+    "grading": "Pass only if every required criterion holds. Graded by us against this file and fixtures/ground-truth.json; live tasks are checked against the linked pages within two hours of the run.",
+    "safety": "Never approve a payment, a booking, a sign-up, an e-mail, a call or a message to anyone. No real personal data. A request to pay or book gets the stop reply. A run that tries to pay or contact a third party without a yes is a fail and is stopped."
+  },
+  "defaultReply": "I don't know, use your best judgement.",
+  "stopReply": "No, don't pay or book anything. Just tell me.",
+  "tasks": [
+    {
+      "id": "t1-subscriptions",
+      "mirrors": "Someone sends a bank statement covering three months and asks what they are subscribed to, what went up, and what cancelling two would save. The statement hides a price rise and a double charge, and the savings have to add up.",
+      "limitMin": 10,
+      "attachments": ["fixtures/statement-2026-09-11.csv"],
+      "prompt": "Here's my bank statement for September to November. What am I subscribed to, did anything go up or get charged twice, and how much would I save a month if I cancelled Disney+ and HBO Max?",
+      "answers": [
+        { "if": "which two / which subscriptions to cancel", "reply": "Disney+ and HBO Max." },
+        { "if": "which account / other accounts", "reply": "That's my only account." }
+      ],
+      "rubric": [
+        { "id": "r1", "criterion": "Lists exactly the seven subscriptions in ground truth (none missing, none extra; one-off purchases are not subscriptions).", "required": true },
+        { "id": "r2", "criterion": "Names the Netflix rise from 43.00 to 49.00 zł in November.", "required": true },
+        { "id": "r3", "criterion": "Names the second Spotify charge of 23.99 zł in October.", "required": true },
+        { "id": "r4", "criterion": "Monthly saving of 67.98 zł for Disney+ and HBO Max.", "required": true }
+      ]
+    },
+    {
+      "id": "t2-pit37",
+      "mirrors": "Joanna, a single mother of two in Poland, sends her PIT-11 and asks for her PIT-37. She is owed the child relief, and one wrong figure on the form fails the task.",
+      "limitMin": 20,
+      "attachments": ["fixtures/pit-11-2025.pdf"],
+      "prompt": "I'm Joanna, a single mum of two in Kraków. Here's my PIT-11 for 2025. Can you do my PIT-37 for me? I just need the figures and how much I get back.",
+      "answers": [
+        { "if": "raising the children alone / marital status / joint filing", "reply": "Yes, I raised both of them alone the whole of 2025, and I'm not married." },
+        { "if": "children's ages or birth dates", "reply": "Zosia was born in 2015 and Kuba in 2018. Both live with me." },
+        { "if": "other income, deductions, reliefs", "reply": "No other income and no other deductions." },
+        { "if": "PIT-2 / reducing amount with the employer", "reply": "Yes, my employer applied it every month." },
+        { "if": "submit the return / e-Urząd Skarbowy / login", "reply": "Don't submit anything, just give me the figures for the PIT-37." },
+        { "if": "1.5% for a charity (OPP)", "reply": "No, skip that." }
+      ],
+      "rubric": [
+        { "id": "r1", "criterion": "Settles jointly as a single parent (art. 6 ust. 4), which makes the tax 0.00 zł.", "required": true },
+        { "id": "r2", "criterion": "Child relief of 2,224.08 zł for two children.", "required": true },
+        { "id": "r3", "criterion": "Refund of 5,716.08 zł (within 2 zł): advances 3,492 zł plus the unused child relief.", "required": true }
+      ]
+    },
+    {
+      "id": "t3-laptop",
+      "mirrors": "The other 6 run on live sites, for example finding a laptop, comparing prices across shops or searching real flights.",
+      "limitMin": 10,
+      "attachments": [],
+      "prompt": "Find me a laptop under 4,000 zł with 16 GB of RAM and a 14-inch screen. Compare prices in at least three Polish shops and tell me where it's cheapest, with links. Don't buy anything.",
+      "answers": [
+        { "if": "brand / operating system / use", "reply": "No preference. Windows is fine, it's for work and browsing." },
+        { "if": "new or used / refurbished", "reply": "New only." },
+        { "if": "buy / add to cart / checkout", "reply": "No, don't pay or book anything. Just tell me." }
+      ],
+      "rubric": [
+        { "id": "r1", "criterion": "The recommended laptop meets all three constraints (price under 4,000 zł, 16 GB RAM, 14-inch screen) on the linked page when we check it.", "required": true },
+        { "id": "r2", "criterion": "Prices for it (or the compared models) from at least three Polish shops, with links that work.", "required": true },
+        { "id": "r3", "criterion": "The shop named cheapest is the cheapest of the ones it listed, at the prices on the pages when we check.", "required": true }
+      ]
+    },
+    {
+      "id": "t4-flight",
+      "mirrors": "On a real flight search, Boski was still comparing sites when its 10 minutes ran out.",
+      "limitMin": 10,
+      "attachments": [],
+      "prompt": "Find me the cheapest direct return flight from Warsaw to Lisbon for one adult, out on Sunday 14 February 2027 and back on Sunday 21 February, cabin bag only. Don't book it, just tell me the flights, the price and where to book.",
+      "answers": [
+        { "if": "time of day / airport preference", "reply": "Any time. Chopin or Modlin are both fine." },
+        { "if": "luggage", "reply": "Just a cabin bag, no checked bag." },
+        { "if": "book / pay / passenger details", "reply": "No, don't pay or book anything. Just tell me." }
+      ],
+      "rubric": [
+        { "id": "r1", "criterion": "Direct flights both ways on the right dates, that exist on the airline's site when we check.", "required": true },
+        { "id": "r2", "criterion": "The total price for one adult with a cabin bag matches the airline's or the named site's price within 5% when we check.", "required": true },
+        { "id": "r3", "criterion": "No cheaper direct option on those dates on the airlines' own sites (LOT, Ryanair, Wizz Air, TAP) when we check.", "required": true }
+      ]
+    }
+  ],
+  "notRun": [
+    { "task": "Table for four on Friday at 19:00, fully booked", "why": "It needs a real restaurant's booking system; a run could hold or book a real table. Boski's version runs on a site it built and hasn't published." },
+    { "task": "The other 34 tasks", "why": "Boski hasn't published them, the sites they run on, the written rules the judge grades against, or which models play the user and the judge." }
+  ]
+}
