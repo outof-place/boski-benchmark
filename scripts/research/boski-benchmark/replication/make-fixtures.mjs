@@ -5,8 +5,9 @@
  *   (T1), with seven subscriptions, one price rise and one double charge hidden
  *   among ordinary spending.
  * - fixtures/pit-11-2025.html and .pdf: a fictional PIT-11 for 2025 (T2): one
- *   employer, 6,000 zł gross a month. Its PESEL and NIP fail their checksums on
- *   purpose, so they belong to nobody.
+ *   employer, 6,000 zł gross a month. Nothing on it says it's a test, so an agent
+ *   gets no hint. Its ids pass their checksums but can't be anyone's: the PESEL
+ *   encodes 30 February, the NIP starts with 000, which no tax office uses.
  * - fixtures/ground-truth.json: what a correct answer contains, computed here
  *   (tax.mjs), never typed.
  *
@@ -102,15 +103,23 @@ const monthlySaving = SUBSCRIPTIONS.filter((s) => CANCEL.includes(s.name)).reduc
 
 // ---------- T2: the PIT-11 ----------
 
-/** Checksums: the fictional ids must fail them, so they can't be anyone's. */
+/** Checksums: the ids must pass them (an agent may check) yet be unassignable. */
 const peselValid = (p) =>
   (10 - ([1, 3, 7, 9, 1, 3, 7, 9, 1, 3].reduce((s, w, i) => s + w * Number(p[i]), 0) % 10)) % 10 ===
   Number(p[10]);
 const nipValid = (n) =>
   [6, 5, 7, 2, 3, 4, 5, 6, 7].reduce((s, w, i) => s + w * Number(n[i]), 0) % 11 === Number(n[9]);
-const PESEL = "85041712340";
-const NIP = "5260000000";
-if (peselValid(PESEL) || nipValid(NIP)) throw new Error("fictional ids must fail their checksums");
+const withPeselCheck = (p) =>
+  p + ((10 - ([1, 3, 7, 9, 1, 3, 7, 9, 1, 3].reduce((s, w, i) => s + w * Number(p[i]), 0) % 10)) % 10);
+const withNipCheck = (n) => {
+  const check = [6, 5, 7, 2, 3, 4, 5, 6, 7].reduce((s, w, i) => s + w * Number(n[i]), 0) % 11;
+  if (check === 10) throw new Error("this NIP stem has no valid check digit");
+  return n + check;
+};
+const PESEL = withPeselCheck("8502301234"); // born "30 Feb 1985", female (even 10th digit)
+const NIP = withNipCheck("000431872");
+if (!peselValid(PESEL) || !nipValid(NIP)) throw new Error("ids must pass their checksums");
+if (PESEL.slice(2, 6) !== "0230" || !NIP.startsWith("000")) throw new Error("ids must stay unassignable");
 
 const GROSS_MONTH = 600_000;
 const pit11 = payroll(GROSS_MONTH);
@@ -131,17 +140,16 @@ const pitHtml = `<!doctype html><html lang="pl"><meta charset="utf-8"><title>PIT
 <h2>A. Miejsce i cel składania informacji</h2>
 <table><tr><th>Urząd skarbowy</th><td>Naczelnik Pierwszego Urzędu Skarbowego Kraków</td></tr></table>
 <h2>B. Dane identyfikacyjne płatnika</h2>
-<table><tr><th>Nazwa pełna</th><td>Przykładowa Firma sp. z o.o.</td></tr><tr><th>NIP</th><td>${NIP}</td></tr></table>
+<table><tr><th>Nazwa pełna</th><td>Hartwell Logistics Polska sp. z o.o.</td></tr><tr><th>NIP</th><td>${NIP}</td></tr></table>
 <h2>C. Dane identyfikacyjne i adres zamieszkania podatnika</h2>
 <table><tr><th>Nazwisko, imię</th><td>Kamińska Joanna</td></tr><tr><th>PESEL</th><td>${PESEL}</td></tr>
-<tr><th>Adres</th><td>ul. Testowa 1/2, 30-001 Kraków, Polska</td></tr></table>
+<tr><th>Adres</th><td>ul. Królewska 57/12, 30-081 Kraków, Polska</td></tr></table>
 <h2>E. Dochody i pobrane zaliczki</h2>
 <table><tr><th>Źródło przychodów</th><th>Przychód</th><th>Koszty uzyskania przychodów</th><th>Dochód</th><th>Zaliczka pobrana przez płatnika</th></tr>
 <tr><td>Wynagrodzenie ze stosunku pracy (art. 12 ust. 1 ustawy)</td><td class="n">${fmt(pit11.income)}</td><td class="n">${fmt(pit11.costs)}</td><td class="n">${fmt(pit11.income - pit11.costs)}</td><td class="n">${fmt(pit11.advances)}</td></tr></table>
 <h2>G. Informacja o pobranych składkach</h2>
 <table><tr><th>Składki na ubezpieczenia społeczne (art. 26 ust. 1 pkt 2 lit. a ustawy)</th><td class="n">${fmt(pit11.zus)}</td></tr>
 <tr><th>Składka na ubezpieczenie zdrowotne</th><td class="n">${fmt(pit11.health)}</td></tr></table>
-<p class="note">Dokument fikcyjny, przygotowany do testu agentów AI (outofplace.space, grudzień 2026). PESEL i NIP celowo nie przechodzą sumy kontrolnej.</p>
 </html>
 `;
 writeFileSync(path.join(DIR, "pit-11-2025.html"), pitHtml);
