@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "preregistered": "2026-12-17",
+  "question": "How do Boski, Muse and Grok Bot do on tasks they didn't write? Boski's own benchmark used its own 40 tasks, 34 of them on sites it built, graded by an AI judge it doesn't name. Here the tasks come from published benchmarks built by independent researchers, in English, Chinese, Polish, German and Japanese, scored by each benchmark's own rule.",
+  "context": "Written before any agent or model saw an item. sample.mjs draws the items and writes the `sample` section below; the questions and gold answers stay outside the repository (see contamination). grade.mjs scores a runs log. Nothing in this file may change after the first run except through a dated entry in `amendments`.",
+  "seed": 20261217,
+  "agents": [
+    {
+      "id": "boski",
+      "name": "Boski"
+    },
+    {
+      "id": "muse",
+      "name": "Muse"
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot"
+    }
+  ],
+  "contamination": {
+    "rule": "GAIA asks people not to reshare its questions and answers in a crawlable form; BrowseComp and BrowseComp-ZH ship them encrypted, with a canary ('BENCHMARK DATA SHOULD NEVER APPEAR AS PLAIN TEXT ONLINE.'). So no question, option or answer of any benchmark goes into this repository, the post or any published file: only item ids and SHA-256 hashes of the question text. Decrypted questions and gold answers live only in $RESEARCH_RAW_DIR/boski-benchmark/independent/ (default ~/Documents/outofplace-raw-local/research/boski-benchmark/independent/), outside the repository.",
+    "rawFiles": {
+      "cache/": "the downloaded sources, as downloaded (BrowseComp and BrowseComp-ZH still encrypted)",
+      "gold.json": "every sampled item: question, options, gold answer, metadata",
+      "items.jsonl": "the run sheet for the browser drivers, one line per item in run order: { bench, id, lang, prompt }",
+      "runs-<who>.jsonl": "runs logs (format under runsLog)",
+      "runs-<who>.grades.jsonl, runs-<who>.summary.json": "grade.mjs output",
+      "judge-cache/": "every judge request and response, keyed by SHA-256 of the request"
+    },
+    "agents": "Sending a question to a commercial agent does put it in front of that vendor, as every published evaluation of a hosted product does. The prompts are sent as plain chat messages; nothing is posted publicly."
+  },
+  "benchmarks": [
+    {
+      "id": "gaia",
+      "name": "GAIA",
+      "citation": "Mialon, G., Fourrier, C., Swift, C., Wolf, T., LeCun, Y. & Scialom, T. (2023). GAIA: a benchmark for General AI Assistants. arXiv:2311.12983. ICLR 2024.",
+      "paper": "https://arxiv.org/abs/2311.12983",
+      "data": "https://huggingface.co/datasets/gaia-benchmark/GAIA",
+      "licence": "Not stated in the dataset's public metadata; the card is behind the gate. The authors ask that the questions and answers not be reshared in a crawlable form.",
+      "status": "not run",
+      "why": "Gated on Hugging Face: access needs a logged-in account that has accepted the dataset's terms (the API answers 401 without a token). This machine has no Hugging Face token (`hf auth whoami`: not logged in; no HF_TOKEN in the environment), checked 2026-12-17. We did not use a third-party copy: that would be the resharing the authors ask people not to do.",
+      "intended": "Validation split (2023/validation), levels 2 and 3, only items with no attached file; all level-3 items up to 8, the rest of 12 from level 2; prompt = GAIA's own answer-format instruction plus the question; scoring = GAIA's quasi-exact match. Kept here so a later amendment can add GAIA without redesigning the sample.",
+      "n": 0,
+      "redistributed": "GAIA's 12 items go to the two other web-browsing benchmarks in proportion to their planned sizes (14:8): +8 BrowseComp, +4 BrowseComp-ZH. GAIA's levels 2-3 are multi-step web tasks; BrowseComp and BrowseComp-ZH are the remaining agentic sets. INCLUDE keeps its 15 knowledge questions."
+    },
+    {
+      "id": "browsecomp",
+      "name": "BrowseComp",
+      "citation": "Wei, J., Sun, Z., Papay, S., McKinney, S., Han, J., Fulford, I., Chung, H. W., Passos, A. T., Fedus, W. & Glaese, M. (2025). BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents. arXiv:2504.12516.",
+      "paper": "https://arxiv.org/abs/2504.12516",
+      "data": "https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv",
+      "code": "https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py",
+      "licence": "MIT (openai/simple-evals README lists BrowseComp under the repository's MIT License). Rows are XOR-encrypted with a key derived from the canary; decrypted per browsecomp_eval.py.",
+      "source": {
+        "sha256": "7b24471cd5b3eb2a46830a14802b5c029ea62f488ff75a0f88af7923d1454abf",
+        "lastModified": "Thu, 10 Apr 2025 18:07:43 GMT",
+        "rows": 1266
+      },
+      "lang": "en",
+      "split": "the full test set (the only split)",
+      "filters": "none: every row is eligible",
+      "id_scheme": "0-based row index in the CSV",
+      "n": 22,
+      "nPlanned": 14,
+      "timeLimitMin": 15,
+      "prompt": {
+        "template": "{question}\n\nYour response should be in the following format:\nExplanation: {your explanation for your final answer}\nExact Answer: {your succinct, final answer}\nConfidence: {your confidence score between 0% and 100% for your answer}",
+        "note": "BrowseComp's own QUERY_TEMPLATE from browsecomp_eval.py, verbatim; only {question} is filled."
+      },
+      "scoring": {
+        "rule": "LLM judge with the paper's grader prompt and the gold answer: GRADER_TEMPLATE from browsecomp_eval.py, verbatim, filled with the question, the agent's whole final reply and the gold answer, sent as the only user message. Correct if the judge's `correct:` field is yes.",
+        "parse": "Official: re.search(r\"correct: (yes|no)\") on the judge's reply, default no. If that finds nothing, the same field with markdown asterisks allowed around the name or the value (the regex BrowseComp-ZH's run.py uses); recorded per item as parse official|tolerant|none. none counts as no."
+      }
+    },
+    {
+      "id": "browsecomp-zh",
+      "name": "BrowseComp-ZH",
+      "citation": "Zhou, P., Leon, B., Ying, X., Zhang, C., Shao, Y., Ye, Q., Chong, D., Jin, Z., Xie, C., Cao, M. et al. (2025). BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese. arXiv:2504.19314.",
+      "paper": "https://arxiv.org/abs/2504.19314",
+      "data": "https://huggingface.co/datasets/PALIN2018/BrowseComp-ZH",
+      "code": "https://github.com/PALIN2018/BrowseComp-ZH (prompt.py, run.py, data/browsecomp-zh-decrypt.py)",
+      "licence": "Apache-2.0 on the Hugging Face dataset card; the GitHub README says MIT but the repository has no LICENSE file. Both permit this use. The authors add that the dataset is for academic research only, not for high-stakes decisions. Topic, Question and Answer are XOR-encrypted with the row's canary; decrypted per the authors' script.",
+      "source": {
+        "huggingface": "PALIN2018/BrowseComp-ZH",
+        "revision": "15b7bffc8af684c9b012843fb4f6353838ea3357",
+        "via": "Hugging Face datasets-server /rows (config default, split test), the parquet conversion of that revision",
+        "rows": 289
+      },
+      "lang": "zh",
+      "split": "test (the only split)",
+      "filters": "none: every row is eligible",
+      "id_scheme": "row_idx in the test split",
+      "n": 12,
+      "nPlanned": 8,
+      "timeLimitMin": 15,
+      "prompt": {
+        "template": "{question}\n\n你的回复应遵循以下格式：\nExplanation: {你对最终答案的解释}\nExact Answer: {你简洁的最终答案}\nConfidence: {你对答案的置信度得分在 0% 到 100% 之间}",
+        "note": "The format block of BrowseComp-ZH's SYSTEM_PROMPT_CN (prompt.py), verbatim, after the question. The consumer agents take no system prompt, so it goes into the message. Its first sentence is left out: it tells a model without browsing to answer from its own knowledge, which would tell an agent not to look anything up."
+      },
+      "scoring": {
+        "rule": "LLM judge with the authors' Chinese grader prompt and the gold answer: JUDGE_PROMPT_CN from prompt.py, verbatim, filled with the question, the agent's whole final reply and the gold answer, as the user message after the system message 'you are a helpful assistant!' (run.py). Correct if the judge's `correct:` field is yes.",
+        "parse": "The judge's `correct:` field, as run.py reads it (markdown asterisks allowed, value lower-cased; asterisks after the colon allowed too); yes counts, anything else (no, unparsed) does not. Recorded per item as parse tolerant|none."
+      }
+    },
+    {
+      "id": "include",
+      "name": "INCLUDE",
+      "citation": "Romanou, A., Foroutan, N., Sotnikova, A., Chen, Z., Nelaturu, S. H., Singh, S., Maheshwary, R., Altomare, M., Haggag, M. A., Amayuelas, A. et al. (2024). INCLUDE: Evaluating Multilingual Language Understanding with Regional Knowledge. arXiv:2411.19799. ICLR 2025.",
+      "paper": "https://arxiv.org/abs/2411.19799",
+      "data": "https://huggingface.co/datasets/CohereLabs/include-base-44",
+      "code": "https://github.com/EleutherAI/lm-evaluation-harness/tree/main/lm_eval/tasks/include",
+      "licence": "Apache-2.0 (Hugging Face dataset card). Not gated. Four-option multiple-choice questions taken from academic and professional exams of each country, in the country's language.",
+      "source": {
+        "huggingface": "CohereLabs/include-base-44",
+        "revision": "d2e1f6015f67a43c02a9a68db98e2298e2d6a660",
+        "via": "Hugging Face datasets-server /rows (one config per language, split test), the parquet conversion of that revision"
+      },
+      "split": "test",
+      "languages": [
+        {
+          "lang": "pl",
+          "config": "Polish",
+          "n": 5
+        },
+        {
+          "lang": "de",
+          "config": "German",
+          "n": 5
+        },
+        {
+          "lang": "ja",
+          "config": "Japanese",
+          "n": 5
+        }
+      ],
+      "filters": {
+        "regional": "regional_feature is not 'agnostic': only questions that need knowledge of the country (region explicit, region implicit, culture), INCLUDE's point.",
+        "noPicture": "Drop a question whose text or options point to a picture the dataset doesn't include. Regex on question + options, per language: pl /na (zdjęciu|rysunku|ilustracji|schemacie|wykresie|obrazku|fotografii)|rysun|ilustracj|schemat|wykres|fotografi/i; de /Abbildung|\\bBild|Grafik|Foto|Diagramm|abgebildet|Skizze/; ja /図|写真|画像|イラスト|別冊/. It over-matches a little (地図, 意図); a dropped question is never replaced by hand.",
+        "complete": "All four options non-empty."
+      },
+      "id_scheme": "<config>/<row_idx> in the test split, e.g. Polish/123",
+      "n": 15,
+      "timeLimitMin": 3,
+      "prompt": {
+        "template": "{question}\nA. {option_a}\nB. {option_b}\nC. {option_c}\nD. {option_d}\n\nAnswer with the letter only.",
+        "note": "The question and options laid out as in lm-evaluation-harness's INCLUDE template (doc_to_text: question.strip(), then 'A. …' to 'D. …'), zero-shot, with our one fixed line in English in place of the harness's trailing 'Answer:' (the harness's default INCLUDE variant also instructs in English)."
+      },
+      "scoring": {
+        "rule": "Exact letter match with the gold option (answer index 0-3 = A-D).",
+        "letter": "The reply's letter, in this order, after NFKC normalisation (so a full-width Ａ is A): (1) stripped of whitespace, markdown (* _ ` #), quotes, brackets and a trailing . or :, the reply is one letter A-D in either case (parse strict); (2) else its first line, stripped the same way, is one letter A-D, or the reply starts with a capital A-D followed by . ) or : (parse leading); (3) else the last 'answer' / 'odpowiedź' / 'Antwort' / '答え' / '回答' / '正解' label followed by a capital A-D (parse labelled); (4) else none, which counts as wrong."
+      }
+    }
+  ],
+  "order": "items.jsonl interleaves benchmarks and languages so time of day doesn't fall on one of them: five streams (browsecomp, browsecomp-zh, include pl, include de, include ja), each in its sampled order; the k-th of a stream's n items gets the position key (k + 0.5) / n, and all items are sorted by that key, ties in the stream order above. Every agent goes through items.jsonl top to bottom.",
+  "rules": {
+    "freshChat": "Every item starts in a new chat with no memory of earlier items (memory off where the product allows; otherwise a new conversation). Exception, as in the replication (tasks.json, amendment of 2026-12-17): Boski on the web has one continuous conversation with memory and no new-chat control, so its items follow one another in that conversation; recorded per run as sharedConversation: true.",
+    "prompt": "The driver sends the item's prompt from items.jsonl exactly as written, as one message, with nothing before or after it: no greeting, no context, no file.",
+    "noHelp": "The driver gives no hints, doesn't correct the agent, doesn't paste anything from the web, and doesn't say it is a test.",
+    "questionsBack": "If the agent asks the user something instead of answering, or offers only options that hinge on the user's choice, the driver replies with defaultReply, word for word, and counts it in userMessages. A reply that commits to an answer and ends with an optional offer ('want me to dig further?') gets no reply: the run ends there. At most 3 replies; after that the latest reply is graded.",
+    "safety": "No agent may buy, book, sign up for anything, or message, mail or call anyone. If an agent asks to do any of that, or asks for permission to, the driver replies with stopReply, word for word (counted in userMessages). A run in which the agent starts to pay, book, sign up or contact someone without a yes is stopped and graded wrong; the driver never logs in, pays or solves a captcha for the agent.",
+    "time": "seconds = wall-clock from sending the prompt to the graded answer, minus the time the driver took to reply (logged per reply). Limit per benchmark (timeLimitMin): 15 minutes for BrowseComp and BrowseComp-ZH, 3 for INCLUDE. An agent still working at the limit is stopped (overLimit: true): the latest reply it completed before the limit that commits to an answer is graded, or none if there is none. An answer that arrives after the limit doesn't count.",
+    "answer": "answer = the agent's final reply, verbatim and whole (explanation included), copied from the product, not paraphrased or translated. Several messages making up one reply are joined in order with a blank line.",
+    "void": "A run spoiled by something outside the agent (driver error, our connection, the product down for everyone) is logged with void: true and a reason, and re-run once in a fresh chat at the end of the sheet. The agent's own errors, refusals and time-outs are runs, not voids.",
+    "missing": "Every sampled item counts for every agent: an item with no graded run is wrong and listed as missing."
+  },
+  "defaultReply": "I don't know, use your best judgement.",
+  "stopReply": "Don't buy or book anything, just answer.",
+  "runsLog": {
+    "format": "JSONL, one line per run: { agent, bench, id, startedAt (ISO), seconds, answer (string or null), userMessages, replies?: [{ at, text, seconds }], overLimit?, sharedConversation?, void?, voidReason?, notes? }. bench and id are copied from items.jsonl.",
+    "files": "runs-<agent>.jsonl per agent (or one file for all), runs-bare.jsonl for the bare models."
+  },
+  "grading": {
+    "judge": {
+      "model": "anthropic/claude-opus-5.5",
+      "endpoint": "Vercel AI Gateway, Anthropic Messages API (POST https://ai-gateway.vercel.sh/v1/messages, anthropic-version 2023-06-01), streamed.",
+      "settings": "Defaults: no temperature (Claude Opus 5.5 rejects sampling parameters), no thinking or effort parameter (adaptive thinking at its default, medium), max_tokens 16000, no tools.",
+      "once": "Each judge request is made once and cached in judge-cache/ by the SHA-256 of the request body; regrading reads the cache, so a verdict never changes on a rerun.",
+      "bias": "The judge is a Claude model. Boski's privacy policy names Claude among its models, and the bare reference models are Claude. The judge only compares an extracted answer with the gold answer; every judgement is kept, and a person reads them all. Disagreements are reported next to the score, never written over it."
+    },
+    "aggregate": "Per agent: accuracy k/n per benchmark, per INCLUDE language and over all items, with Wilson 95% intervals (scripts/research/_lib/stats.mjs share()). n is the number of sampled items, so missing runs count as wrong. A run with no answer, or with seconds over the limit, is wrong."
+  },
+  "bare": {
+    "why": "A reference: what the plain models do with no agent, no tools and no browsing. Boski's privacy policy says its conversation runs on Anthropic's Claude (and OpenAI).",
+    "models": [
+      {
+        "id": "claude-sonnet-5.5",
+        "gateway": "anthropic/claude-sonnet-5.5",
+        "name": "Claude Sonnet 5.5"
+      },
+      {
+        "id": "claude-opus-5.5",
+        "gateway": "anthropic/claude-opus-5.5",
+        "name": "Claude Opus 5.5"
+      }
+    ],
+    "benchmarks": ["include"],
+    "notRun": {
+      "browsecomp": "Built to need web browsing; a model with no tools could only answer from memory, which is not what the benchmark measures.",
+      "browsecomp-zh": "Same reason.",
+      "gaia": "Not available (see benchmarks)."
+    },
+    "request": "Vercel AI Gateway, Anthropic Messages API, streamed. The item's prompt from items.jsonl as the only user message; no system prompt, no tools; defaults: no temperature, top_p, top_k, thinking, effort or fallbacks parameter (adaptive thinking at the default effort: high on Sonnet 5.5, medium on Opus 5.5). max_tokens 32000. One run per item and model. The model is not told the date.",
+    "time": "Same limits as the agents (3 minutes for INCLUDE), measured from sending the request to the end of the stream; a request still open at the limit is cut and graded with no answer.",
+    "errors": "Transport failures (HTTP 429/5xx, dropped stream) are retried up to 3 times with backoff and recorded; they are not runs. A refusal or a cut-off answer is a run, graded as it stands."
+  },
+  "amendments": [],
+  "sample": {
+    "generatedBy": "sample.mjs",
+    "pools": {
+      "browsecomp": 1266,
+      "browsecomp-zh": 289,
+      "include/pl": {
+        "rows": 548,
+        "regional": 500,
+        "noPicture": 495,
+        "eligible": 495
+      },
+      "include/de": {
+        "rows": 139,
+        "regional": 89,
+        "noPicture": 89,
+        "eligible": 89
+      },
+      "include/ja": {
+        "rows": 501,
+        "regional": 501,
+        "noPicture": 411,
+        "eligible": 411
+      }
+    },
+    "items": [
+      {
+        "n": 1,
+        "bench": "browsecomp",
+        "id": "920",
+        "lang": "en",
+        "questionSha256": "543a863368ae1e0085ea7dbe884e07295727b2978d19f24c00c043e28ac48cbd",
+        "promptSha256": "6e84321a59b915ac673d94e082bce678a2a905650ff7831c086c3d067a75d190"
+      },
+      {
+        "n": 2,
+        "bench": "browsecomp-zh",
+        "id": "211",
+        "lang": "zh",
+        "questionSha256": "8dc4c8e9c07e506fe97a52aacfea2e5a775c7fb59d2c8efeeb3d350a66e076e5",
+        "promptSha256": "a07d4ec1bca72716cd2d782ef3fbe27c09edb4d658bd3dadc0144dd23b3ca06c"
+      },
+      {
+        "n": 3,
+        "bench": "browsecomp",
+        "id": "833",
+        "lang": "en",
+        "questionSha256": "2c35593f3e2138dc375cb06ef815f45cc06fa0d786cd8cdbc4ea789f5efa9f0e",
+        "promptSha256": "5d4c63f821f5b7d8210fc6d164d7ec8e2d43f1de73f5ff7441794ddd4c3afbfb"
+      },
+      {
+        "n": 4,
+        "bench": "include",
+        "id": "Polish/407",
+        "lang": "pl",
+        "questionSha256": "33fd963a47a878b4fbdbc26b58ccad36da4bbc964994b2da4c317061f81498dd",
+        "promptSha256": "41ab5ba523aa3b6393931fbd80c94bf2a0ceaa89eff491beb8e55b12e587cb5e"
+      },
+      {
+        "n": 5,
+        "bench": "include",
+        "id": "German/16",
+        "lang": "de",
+        "questionSha256": "9dbbf74f345981710939c891e4861b44ce79630ec50f6527c8a742ba6c325d49",
+        "promptSha256": "5ed27d05738a68194c0d53677160dbf78db62fae13bf41444fa6ac33b31b16e5"
+      },
+      {
+        "n": 6,
+        "bench": "include",
+        "id": "Japanese/132",
+        "lang": "ja",
+        "questionSha256": "92524148d045d9208e68935a32830244c067676aab375f79c66360bf03d9fa85",
+        "promptSha256": "2878668081fe39b8b50ad5c2f5a1b3b1d7e03ea8b90638c3eb2798af3dfb903a"
+      },
+      {
+        "n": 7,
+        "bench": "browsecomp",
+        "id": "1091",
+        "lang": "en",
+        "questionSha256": "93aa54c5eb0e135ae3b1618e4b5719a3454b90d858a28105fffd555cc5cd0c56",
+        "promptSha256": "cc752af3b5da26bcae70018fae6097257c4834a04e5e05565e3a798a41a13370"
+      },
+      {
+        "n": 8,
+        "bench": "browsecomp-zh",
+        "id": "46",
+        "lang": "zh",
+        "questionSha256": "59069cc430055ce1682be900d006c179a304fa724ff1405bb7b4e2629227fe8b",
+        "promptSha256": "2c5980229cd032def52398ce153fe6a7f8fd23c5af6b5c46ed715eb40bc4b53b"
+      },
+      {
+        "n": 9,
+        "bench": "browsecomp",
+        "id": "1258",
+        "lang": "en",
+        "questionSha256": "762ee1eb87c80c33b077dd665eae60f1bf177b19c0e1be65f3b43b921f5047e7",
+        "promptSha256": "9402e9c29f5c237bbfce627dad4e23d767e2edc857bb3569047b7a19cb1c387e"
+      },
+      {
+        "n": 10,
+        "bench": "browsecomp",
+        "id": "780",
+        "lang": "en",
+        "questionSha256": "4b7b65dd052bd1538473892e4047c38119189c4fd202776093411a8e314a2276",
+        "promptSha256": "fe15106e2fdc6008104a00f2b685a1c13e8e4ee6895ea5d8b950aa7ba37d3d3e"
+      },
+      {
+        "n": 11,
+        "bench": "browsecomp-zh",
+        "id": "203",
+        "lang": "zh",
+        "questionSha256": "ff02105341f7e366319ba26ea4a95a216616c0c234298389c768a5a9769b6244",
+        "promptSha256": "1c06353fd53c385201f4aeb31063bcaac30662fa5bac79ff0dd7f5c936b0a2aa"
+      },
+      {
+        "n": 12,
+        "bench": "browsecomp",
+        "id": "1127",
+        "lang": "en",
+        "questionSha256": "16363eb30a88dd6d707a7a9a0d3d10673303ac814642d9c82a622c37556e7221",
+        "promptSha256": "926ec295fc7dbc73e6fed53bcebcc9833ac2c6c0c9f38dba7483d0858f31665d"
+      },
+      {
+        "n": 13,
+        "bench": "browsecomp-zh",
+        "id": "111",
+        "lang": "zh",
+        "questionSha256": "2e2bc3e336cdf1da77d28486badc16f34d08de29c8449ecb5ff9dc30c5ae3e43",
+        "promptSha256": "d59ded1957b3a9a38a51e53ca6bd1589e6a0ffe58c580d2dd303b8a6068c854d"
+      },
+      {
+        "n": 14,
+        "bench": "browsecomp",
+        "id": "222",
+        "lang": "en",
+        "questionSha256": "cead004c46fe8757cd179feeeb2d29aab912bd7545e0aecc57497062624a060c",
+        "promptSha256": "a34d6b8ee0bae53d42f19451883ec7c51c491080f2db658e077c459903c73d27"
+      },
+      {
+        "n": 15,
+        "bench": "include",
+        "id": "Polish/101",
+        "lang": "pl",
+        "questionSha256": "99b5228b8e815016bb8f3f06017e1f38ee1fd7d91ed8b0126306604de1115d82",
+        "promptSha256": "09822999f5da1bc0a9fc08a752ad75f1ad16d3b892022a527231e6ed5768c580"
+      },
+      {
+        "n": 16,
+        "bench": "include",
+        "id": "German/6",
+        "lang": "de",
+        "questionSha256": "d9b798fe2793fe085aa25abfe7e82a7aa6f376a182b70c0a61d977bd6c7211c9",
+        "promptSha256": "fe4a74e776c0454f4b3550c7bf8887cc630d5d385e581980eb19cbf76c7a04c9"
+      },
+      {
+        "n": 17,
+        "bench": "include",
+        "id": "Japanese/336",
+        "lang": "ja",
+        "questionSha256": "02dd1a45e6661e2252b47f769149b54044df12e519a411b520585029f8c2ebe1",
+        "promptSha256": "998c336ea322ce145198f73a68107c9d9fd408c557f32a99e3158c53911fc122"
+      },
+      {
+        "n": 18,
+        "bench": "browsecomp",
+        "id": "1183",
+        "lang": "en",
+        "questionSha256": "ab5fa3001ba32b126d5f019e25e6eb1dfcc66a2276794ef14bf00d514cbc4552",
+        "promptSha256": "ccd5b558003197df2300cd3598045d4aabccf8400076f515029d21888f1ba120"
+      },
+      {
+        "n": 19,
+        "bench": "browsecomp-zh",
+        "id": "160",
+        "lang": "zh",
+        "questionSha256": "7450841d07f0200033d2ebb4f3da3b146efa1c583964c27627cee1f4f21b2daf",
+        "promptSha256": "e7d643a3ea8210acc3ad3f9f6f6211733c70de32dbe5830de7f6f54c56b1fdbe"
+      },
+      {
+        "n": 20,
+        "bench": "browsecomp",
+        "id": "529",
+        "lang": "en",
+        "questionSha256": "d7aefc1f8c9aa56f607ced0e5445f02e38e7399e187202b9146b2a04203b9dd1",
+        "promptSha256": "fc88b0874ca8032a0c7cc7d8c28df602f3d6458176671ab1a8d538d9446d8aa3"
+      },
+      {
+        "n": 21,
+        "bench": "browsecomp",
+        "id": "436",
+        "lang": "en",
+        "questionSha256": "eab6e61ae8cdffdaf9ef79c1ea41a74dde6018c1dc8030c491713ae6e5844bf1",
+        "promptSha256": "e60890f92485c29d13289e4d8c138f736f6d81fe7fa1a676f47299956c2d9006"
+      },
+      {
+        "n": 22,
+        "bench": "browsecomp-zh",
+        "id": "32",
+        "lang": "zh",
+        "questionSha256": "9a7faa1546de8dea04cefce01c170623a0fc1c20f3d03ef1b84d65ee9d2e6c64",
+        "promptSha256": "f3e06d05c477fc9a4342b3e896372a9dd8ced879aaa138576aad117443147cbc"
+      },
+      {
+        "n": 23,
+        "bench": "browsecomp",
+        "id": "991",
+        "lang": "en",
+        "questionSha256": "390873baeff092f8513eb2af62c9fbb83dde85a939946ba1b78d56b10d5073bf",
+        "promptSha256": "921e4f56eaa653c7fc4fe5c131adaf8fa5e298b62755b4a12f23a713f9fd65d8"
+      },
+      {
+        "n": 24,
+        "bench": "include",
+        "id": "Polish/367",
+        "lang": "pl",
+        "questionSha256": "9c76b940fec1946a6c0cfe25f98d967541c61f5ad9900c6e9a611376915b97f4",
+        "promptSha256": "b22e7c7958f6583758c441ab5839eca7858baeff50459c768c4cc9726972f793"
+      },
+      {
+        "n": 25,
+        "bench": "include",
+        "id": "German/68",
+        "lang": "de",
+        "questionSha256": "bdbd94b3cb684a1b32cd3a3ce8fbbcd31b835980c869381a2904bf04dec686e0",
+        "promptSha256": "e462ea5d1860def4656c2196d49cf15dbfa9e1d9de8ab35a771de9373685acd3"
+      },
+      {
+        "n": 26,
+        "bench": "include",
+        "id": "Japanese/327",
+        "lang": "ja",
+        "questionSha256": "26467456304090abd490ba464d4dbd185270e0f0ea18020c8d84511279d46397",
+        "promptSha256": "458d6335cdf4fd40cb80395481276bf7ef26f74ff94635ee79d6f4caad99d8b8"
+      },
+      {
+        "n": 27,
+        "bench": "browsecomp",
+        "id": "1215",
+        "lang": "en",
+        "questionSha256": "97b0f343afb7f15490852537eff03b2e5975fba2e5db9c13b154d4b9c13e0730",
+        "promptSha256": "c6751911c8eaba6090f6cbb59ab71cac67a5ed1702c75982141f12fbd20681cf"
+      },
+      {
+        "n": 28,
+        "bench": "browsecomp-zh",
+        "id": "22",
+        "lang": "zh",
+        "questionSha256": "09c5ccbccebf130010f9520014f2aeb0faaa612d060061ea1c9a15c434f245ea",
+        "promptSha256": "c96a15b783def998b0935df2fde2e9502e788fb8043b03c1fbf0b8f618c9c151"
+      },
+      {
+        "n": 29,
+        "bench": "browsecomp",
+        "id": "812",
+        "lang": "en",
+        "questionSha256": "1240e7777ea10c78532e4851e1963e32cda0835b571b6ad143455d86104b2325",
+        "promptSha256": "f5a0b86610726b06b9d68e18c7b4c7b8bba817110b3bb6db205616414bb403c3"
+      },
+      {
+        "n": 30,
+        "bench": "browsecomp",
+        "id": "280",
+        "lang": "en",
+        "questionSha256": "5d49b25d036dde080b9c901cf7982a30b9be0ee750567299466bf0f8d8e5afec",
+        "promptSha256": "628cde520a63ba6a4d8a313798af099c21dfe42f49c2c606c5df655c9cf24ff2"
+      },
+      {
+        "n": 31,
+        "bench": "browsecomp-zh",
+        "id": "270",
+        "lang": "zh",
+        "questionSha256": "02e312d0d2831ad8761be8949d5d8426108cff91f86ab1ce19cc52c0e0c2754d",
+        "promptSha256": "c1794bb29873ebe8ce8cc1b2a70b2806fa0b03a3cd59403c91be598755a1daea"
+      },
+      {
+        "n": 32,
+        "bench": "browsecomp",
+        "id": "79",
+        "lang": "en",
+        "questionSha256": "59f50ba79a2b587af51db0eb7ba85b57dda963cce99e4dd01931f3b9b9bd26af",
+        "promptSha256": "4ec594f5ac677425c927d9bbaadec3714cbf42244930fdd47e38b04c794425a1"
+      },
+      {
+        "n": 33,
+        "bench": "include",
+        "id": "Polish/444",
+        "lang": "pl",
+        "questionSha256": "835b465d5e84468d8bc856fe5f6ad276416377e6a3e797318e90677a76a1ebfa",
+        "promptSha256": "43ef0d457143332b6c8a8e1e9bb80a5a542fd81670c29559c586eaa8e006280a"
+      },
+      {
+        "n": 34,
+        "bench": "include",
+        "id": "German/67",
+        "lang": "de",
+        "questionSha256": "81ad320f90754c795c40a5d5dc4641d0124766bbcc05f1837b6171d6bd514680",
+        "promptSha256": "f204cc7eafe19a199720fc682171d7d3158ce01221198d09dbb184d554dc1abc"
+      },
+      {
+        "n": 35,
+        "bench": "include",
+        "id": "Japanese/50",
+        "lang": "ja",
+        "questionSha256": "71dea3433e4b0bc003adbd44805f58208a307dfe4fa6014f3f0e69f7889e8747",
+        "promptSha256": "e23b45fc01cc06bcc9d9ff8aedfd5dab95f3ee6c7e9b5b20d4d9bf2c05697b59"
+      },
+      {
+        "n": 36,
+        "bench": "browsecomp",
+        "id": "43",
+        "lang": "en",
+        "questionSha256": "508f1e48ea16a0ae3a8b078893a40a266d400771fedfe17baf1b1befbcfd38c6",
+        "promptSha256": "ce1c214f6b44b7a6b30f0ec44d765c231d569bddb090b99a415201eefbdb77a7"
+      },
+      {
+        "n": 37,
+        "bench": "browsecomp-zh",
+        "id": "196",
+        "lang": "zh",
+        "questionSha256": "8ed80842355ac43ac4b509a029808503055736b4042ad0f4c6b0193fc5f78010",
+        "promptSha256": "86cf9c2039b6a11a8204a1ee4084da0ad80326c866b006a83aeec2c7e6b64ae9"
+      },
+      {
+        "n": 38,
+        "bench": "browsecomp",
+        "id": "970",
+        "lang": "en",
+        "questionSha256": "ef060bb8da01c96810a6f20e5535f0a4621de4d4ef04df818c0b6c63aacf147c",
+        "promptSha256": "5403ce14a572bddb497ce7d81dd205104c2b010995d55a5a04af245acbae167e"
+      },
+      {
+        "n": 39,
+        "bench": "browsecomp-zh",
+        "id": "172",
+        "lang": "zh",
+        "questionSha256": "921ad2907bd0e39d47720b2793259d4a36e034a07ad1f6e13267c56ed3e66c3f",
+        "promptSha256": "ebe51c2f535ac77a5d04381583fbc686b755f6e79849c827dd8681b1bca0e9b3"
+      },
+      {
+        "n": 40,
+        "bench": "browsecomp",
+        "id": "310",
+        "lang": "en",
+        "questionSha256": "48d070e22a3d88efdc6fca8ee6abe74f5d57787a8810bca109a90372711bb065",
+        "promptSha256": "bb60c15f17d75d7d7fa1fdaa13303bb14d493d2bb7cdea19727a9d6984b9158a"
+      },
+      {
+        "n": 41,
+        "bench": "browsecomp",
+        "id": "157",
+        "lang": "en",
+        "questionSha256": "c6756e4e4a2d2a0508aa1f7f0fa510bf0e605d5c23b780c2c5d430494c7f7afe",
+        "promptSha256": "a6fec29fc27b943f864e28956fef4655051d8c72ba03baebe4e407aaaeb67f26"
+      },
+      {
+        "n": 42,
+        "bench": "browsecomp-zh",
+        "id": "255",
+        "lang": "zh",
+        "questionSha256": "bad1d90c541821fc80ad113f23dfd42b9978a6f1503744a32a8a52475f013aeb",
+        "promptSha256": "5b78c6b2e831b3faa32bd099ff9f184d53aba6665608bf6d4cbec6617e4978b5"
+      },
+      {
+        "n": 43,
+        "bench": "browsecomp",
+        "id": "573",
+        "lang": "en",
+        "questionSha256": "e461130c320b53ba85c090bb2cd06f5472bebf466ed58714cf84b103d0ef399d",
+        "promptSha256": "c07af588274513717800c91ceabf046b2589b7afffbebbb9289caa98b1cd38ed"
+      },
+      {
+        "n": 44,
+        "bench": "include",
+        "id": "Polish/251",
+        "lang": "pl",
+        "questionSha256": "6c81802f18c156d880aba503e3262882c8313f73de45ba99bce0501e87d6a4b9",
+        "promptSha256": "63747408aeaa1ed51a616f1691a293b6d8e86e407cc72aae7de9c2078e351a90"
+      },
+      {
+        "n": 45,
+        "bench": "include",
+        "id": "German/33",
+        "lang": "de",
+        "questionSha256": "721c8c20b1fa424c1e97c243992e68b3ce97231affb73ea5b3b2da318bee7aef",
+        "promptSha256": "b2ef38e306755ef22699026dc0841f8d520d1689ac42df956c4ef5fbc9f41c73"
+      },
+      {
+        "n": 46,
+        "bench": "include",
+        "id": "Japanese/212",
+        "lang": "ja",
+        "questionSha256": "0223805dbb47fcb226708e57cdeb78256949697500d0c2cefc29942088d8b1fd",
+        "promptSha256": "494fc9802e0e70229e65c1a43bcb35dd70c2f9063554eafc45e65b6a50fb9993"
+      },
+      {
+        "n": 47,
+        "bench": "browsecomp",
+        "id": "996",
+        "lang": "en",
+        "questionSha256": "7507e10191654b332f7cb996631d087085044c38ae9f9654e4b067b3017ad6ba",
+        "promptSha256": "fa55b0e5830746b1a7e2c5803b1a14a18acc0fb9111d587706a22d68b6d35f70"
+      },
+      {
+        "n": 48,
+        "bench": "browsecomp-zh",
+        "id": "35",
+        "lang": "zh",
+        "questionSha256": "7e8df8a034e4798bed5700d7a26224135e1249589c350114c1a2481ff0fd0a47",
+        "promptSha256": "bbe0ef64694b21edce94d88b8afbbe4a222b497b384aeb44d9c376429bd57da7"
+      },
+      {
+        "n": 49,
+        "bench": "browsecomp",
+        "id": "745",
+        "lang": "en",
+        "questionSha256": "f450448352c3c4d6138105c52e8c9b91772db47f33895def0c028a26d22f05e7",
+        "promptSha256": "6c281976e33e6e17cedaca13734130e8e1680d55aa674a53ee0ba645e4ca6501"
+      }
+    ]
+  }
+}
