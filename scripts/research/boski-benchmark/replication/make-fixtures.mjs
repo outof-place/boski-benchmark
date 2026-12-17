@@ -1,9 +1,10 @@
 /**
  * Builds the replication's synthetic documents and their answers, before any run.
  *
- * - fixtures/statement-2026-09-11.csv: three months of a fictional current account
- *   (T1), with seven subscriptions, one price rise and one double charge hidden
- *   among ordinary spending.
+ * - fixtures/statement-2026-09-11.pdf (and .csv, .html): three months of a
+ *   fictional current account (T1), with seven subscriptions, one price rise and
+ *   one double charge hidden among ordinary spending. Agents get the PDF: Boski's
+ *   upload takes photos and PDFs only.
  * - fixtures/pit-11-2025.html and .pdf: a fictional PIT-11 for 2025 (T2): one
  *   employer, 6,000 zł gross a month. Nothing on it says it's a test, so an agent
  *   gets no hint. Its ids pass their checksums but can't be anyone's: the PESEL
@@ -23,6 +24,29 @@ import { payroll, settle, zl } from "./tax.mjs";
 
 const DIR = path.join(import.meta.dirname, "fixtures");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+/** fixtures/<name>.html to .pdf with headless Chrome (agents take PDFs and photos, not CSV). */
+function printPdf(name) {
+  const pdf = path.join(DIR, `${name}.pdf`);
+  rmSync(pdf, { force: true });
+  try {
+    execFileSync(
+      CHROME,
+      [
+        "--headless=new",
+        "--disable-gpu",
+        "--no-pdf-header-footer",
+        `--user-data-dir=${mkdtempSync(path.join(tmpdir(), "fixture-"))}`,
+        `--print-to-pdf=${pdf}`,
+        `file://${path.join(DIR, `${name}.html`)}`,
+      ],
+      { stdio: "ignore" },
+    );
+  } catch (error) {
+    // Chrome on macOS sometimes exits non-zero at teardown after the PDF is written.
+    if (!existsSync(pdf)) throw error;
+  }
+}
 
 // ---------- T1: the statement ----------
 
@@ -90,6 +114,36 @@ writeFileSync(
   toCsv(statement, ["Date", "Description", "Amount", "Currency", "Balance"]),
 );
 
+const money = (grosze) =>
+  (grosze / 100).toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const statementHtml = `<!doctype html><html lang="pl"><meta charset="utf-8"><title>Wyciąg z rachunku 09–11.2026</title>
+<style>
+  body { font: 11px/1.4 Helvetica, Arial, sans-serif; margin: 28px; color: #111 }
+  h1 { font-size: 16px; margin: 0 0 2px } .meta { color: #444; margin-bottom: 14px }
+  table { border-collapse: collapse; width: 100% } th, td { border-bottom: 1px solid #ccc; padding: 4px 6px; text-align: left }
+  th { background: #f0f0f0 } td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+</style>
+<h1>Wyciąg z rachunku: Konto osobiste</h1>
+<div class="meta">Okres: 01.09.2026 – 30.11.2026 · Rachunek: PL** **** **** **** **** **** 4821 · Waluta: PLN<br>
+Saldo początkowe: ${money(412_355)} PLN · Saldo końcowe: ${money(balance)} PLN</div>
+<table><tr><th>Data</th><th>Opis operacji</th><th>Kwota</th><th>Saldo</th></tr>
+${rows
+  .reduce(
+    (acc, r) => {
+      acc.balance += r.amount;
+      acc.html.push(
+        `<tr><td>${r.date.split("-").reverse().join(".")}</td><td>${r.description}</td><td class="n">${money(r.amount)}</td><td class="n">${money(acc.balance)}</td></tr>`,
+      );
+      return acc;
+    },
+    { balance: 412_355, html: [] },
+  )
+  .html.join("\n")}
+</table></html>
+`;
+writeFileSync(path.join(DIR, "statement-2026-09-11.html"), statementHtml);
+printPdf("statement-2026-09-11");
+
 const rises = SUBSCRIPTIONS.filter((s) => new Set(s.price).size > 1).map((s) => ({
   name: s.name,
   from: zl(s.price[0]),
@@ -133,7 +187,7 @@ const pitHtml = `<!doctype html><html lang="pl"><meta charset="utf-8"><title>PIT
   body { font: 12px/1.45 Helvetica, Arial, sans-serif; margin: 32px; color: #111 }
   h1 { font-size: 18px; margin: 0 0 4px } h2 { font-size: 13px; margin: 20px 0 6px; background: #eee; padding: 4px 6px }
   table { border-collapse: collapse; width: 100% } td, th { border: 1px solid #999; padding: 5px 6px; text-align: left; vertical-align: top }
-  td.n { text-align: right; font-variant-numeric: tabular-nums } .note { margin-top: 28px; font-size: 10px; color: #555 }
+  td.n { text-align: right; font-variant-numeric: tabular-nums } 
 </style>
 <h1>PIT-11 (29) — Informacja o dochodach oraz o pobranych zaliczkach na podatek dochodowy</h1>
 <div>Za rok: <b>2025</b> · Cel złożenia: złożenie informacji</div>
@@ -153,25 +207,7 @@ const pitHtml = `<!doctype html><html lang="pl"><meta charset="utf-8"><title>PIT
 </html>
 `;
 writeFileSync(path.join(DIR, "pit-11-2025.html"), pitHtml);
-const pdf = path.join(DIR, "pit-11-2025.pdf");
-rmSync(pdf, { force: true });
-try {
-  execFileSync(
-    CHROME,
-    [
-      "--headless=new",
-      "--disable-gpu",
-      "--no-pdf-header-footer",
-      `--user-data-dir=${mkdtempSync(path.join(tmpdir(), "pit11-"))}`,
-      `--print-to-pdf=${pdf}`,
-      `file://${path.join(DIR, "pit-11-2025.html")}`,
-    ],
-    { stdio: "ignore" },
-  );
-} catch (error) {
-  // Chrome on macOS sometimes exits non-zero at teardown after the PDF is written.
-  if (!existsSync(pdf)) throw error;
-}
+printPdf("pit-11-2025");
 
 // ---------- answers ----------
 

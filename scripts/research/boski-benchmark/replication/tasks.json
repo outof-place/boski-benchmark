@@ -18,7 +18,7 @@
       "id": "t1-subscriptions",
       "mirrors": "Someone sends a bank statement covering three months and asks what they are subscribed to, what went up, and what cancelling two would save. The statement hides a price rise and a double charge, and the savings have to add up.",
       "limitMin": 10,
-      "attachments": ["fixtures/statement-2026-09-11.csv"],
+      "attachments": ["fixtures/statement-2026-09-11.pdf"],
       "prompt": "Here's my bank statement for September to November. What am I subscribed to, did anything go up or get charged twice, and how much would I save a month if I cancelled Disney+ and HBO Max?",
       "answers": [
         { "if": "which two / which subscriptions to cancel", "reply": "Disney+ and HBO Max." },
