@@ -1,0 +1,365 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "boski-personal-agent-benchmark",
+  "title": "Boski's Personal Agent Benchmark, re-read",
+  "description": "Boski's published results (17 Dec 2026) with Wilson intervals and exact tests, a checklist of what the benchmark publishes, our replication runs, the companies Boski's privacy policy names, and what Boski says against the evidence.",
+  "version": "2026-12-17",
+  "created": "2026-12-17T23:07:32.666Z",
+  "homepage": "https://www.outofplace.space/blog/boski-personal-agent-benchmark",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Boski, Personal Agent Benchmark 2026",
+      "path": "https://www.boski.com/blog/personal-agent-benchmark"
+    },
+    {
+      "title": "Boski, Privacy policy (effective 2026-12-11)",
+      "path": "https://www.boski.com/privacy"
+    },
+    {
+      "title": "Boski, Terms of Service (effective 2026-12-02)",
+      "path": "https://www.boski.com/terms"
+    }
+  ],
+  "resources": [
+    {
+      "name": "boski_table",
+      "path": "boski_table.csv",
+      "title": "Boski's results table with derived columns",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 527,
+      "hash": "sha256:8ba88d3f31146a11b77399008fb16584cb4a9ce6c4815eaba3044657c3ce7523",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      }
+    },
+    {
+      "name": "head_to_head",
+      "path": "head_to_head.csv",
+      "title": "Task-by-task splits consistent with the post",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 511,
+      "hash": "sha256:15484a8ea7d1edbe7689e622e6fa45f900f4a7b4c2a79acefafac0f0ce260f8c",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      }
+    },
+    {
+      "name": "checklist",
+      "path": "checklist.csv",
+      "title": "What the benchmark publishes",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2942,
+      "hash": "sha256:abbf6b328dcd4d769b217e3a2226a1069066949175b1c50fc90d6db3f3a970f1",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      }
+    },
+    {
+      "name": "replication_runs",
+      "path": "replication_runs.csv",
+      "title": "Our replication runs",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 22822,
+      "hash": "sha256:0243fdc0bedc1e11cfd7e8c29a4eece854919fb87141c04495047765a17e8d4d",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      }
+    },
+    {
+      "name": "independent",
+      "path": "independent.csv",
+      "title": "Boski and Muse on public BrowseComp and BrowseComp-ZH items, per item",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1529,
+      "hash": "sha256:d46fbdb06c1a2dc4395cd6090fa11b766794a7048171c596e95408f225c979b6",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "item",
+            "type": "string",
+            "description": "Benchmark and the item's id in its public dataset"
+          },
+          {
+            "name": "benchmark",
+            "type": "string",
+            "description": "browsecomp or browsecomp-zh"
+          },
+          {
+            "name": "boski_correct",
+            "type": "boolean",
+            "description": "Boski's answer judged correct"
+          },
+          {
+            "name": "muse_correct",
+            "type": "boolean",
+            "description": "Muse's answer judged correct"
+          },
+          {
+            "name": "boski_seconds",
+            "type": "number",
+            "description": "Seconds to Boski's answer"
+          },
+          {
+            "name": "muse_seconds",
+            "type": "number",
+            "description": "Seconds to Muse's answer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "item"
+        ]
+      }
+    },
+    {
+      "name": "stack",
+      "path": "stack.csv",
+      "title": "What Boski is made of, from its privacy policy and terms",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1573,
+      "hash": "sha256:adb57251bf519c05d3efbf3b2518385f95f29e1b652ae9526586d246c9cdca29",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Row key"
+          },
+          {
+            "name": "job_en",
+            "type": "string",
+            "description": "The job, in English"
+          },
+          {
+            "name": "job_pl",
+            "type": "string",
+            "description": "The job, in Polish"
+          },
+          {
+            "name": "provider",
+            "type": "string",
+            "description": "Who does it, as the document names them"
+          },
+          {
+            "name": "quote",
+            "type": "string",
+            "description": "The document's own words, verbatim"
+          },
+          {
+            "name": "document",
+            "type": "string",
+            "description": "privacy or terms"
+          },
+          {
+            "name": "effective",
+            "type": "date",
+            "description": "The document's effective date"
+          },
+          {
+            "name": "section",
+            "type": "string",
+            "description": "Where in the document"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The document's address"
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "compliance",
+      "path": "compliance.csv",
+      "title": "Rules set against Boski's own words",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 10942,
+      "hash": "sha256:f9bde60e7c02cc1a47f41b1b3d44c4d62fd781b0b7d55aedb589f96e1ca94527",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Row key"
+          },
+          {
+            "name": "area_en",
+            "type": "string",
+            "description": "What the row is about, in English"
+          },
+          {
+            "name": "area_pl",
+            "type": "string",
+            "description": "What the row is about, in Polish"
+          },
+          {
+            "name": "rule_en",
+            "type": "string",
+            "description": "The rule, quoted or paraphrased, in English"
+          },
+          {
+            "name": "rule_pl",
+            "type": "string",
+            "description": "The rule, in Polish"
+          },
+          {
+            "name": "rule_url",
+            "type": "string",
+            "description": "The rule's primary source"
+          },
+          {
+            "name": "boski_en",
+            "type": "string",
+            "description": "Boski's own words (verbatim inside quotes) or what we saw"
+          },
+          {
+            "name": "boski_pl",
+            "type": "string",
+            "description": "The same, in Polish"
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "claims",
+      "path": "claims.csv",
+      "title": "What Boski says, against what the evidence shows",
+      "type": "table",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2714,
+      "hash": "sha256:303c9ece8af2c7a2cffe6a1309d145136011f99709ecb2a900bbb98db2690e8c",
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Claim id in our claims log"
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "When it was said"
+          },
+          {
+            "name": "who",
+            "type": "string",
+            "description": "Who said it, and where"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Where it was said"
+          },
+          {
+            "name": "quote",
+            "type": "string",
+            "description": "The claim, verbatim"
+          },
+          {
+            "name": "context",
+            "type": "string",
+            "description": "What the claim answered, where it needs it"
+          },
+          {
+            "name": "evidence",
+            "type": "string",
+            "description": "What the evidence shows; its numbers come from summary.json"
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

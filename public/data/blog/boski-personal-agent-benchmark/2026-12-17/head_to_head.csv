@@ -1,0 +1,7 @@
+opponent,boski_wins,boski_losses,ties,p_head_to_head,both_failed,boski_only_finished,opponent_only_finished,p_finished,both_finished,boski_wins_both_finished,boski_losses_both_finished,ties_both_finished,p_both_finished
+grok,23,13,4,0.1325,2,1,2,1,35,22,11,2,0.0801
+muse,21,16,3,0.5114,1,7,3,0.3438,29,14,13,2,1
+muse,21,16,3,0.5114,2,6,2,0.2891,30,15,14,1,1
+muse,21,16,3,0.5114,3,5,1,0.2188,31,16,15,0,1
+instinct,19,19,2,1,1,14,3,0.0127,22,5,16,1,0.0266
+instinct,19,19,2,1,2,13,2,0.0074,23,6,17,0,0.0347

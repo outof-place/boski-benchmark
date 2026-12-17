@@ -1,0 +1,8 @@
+id,job_en,job_pl,provider,quote,document,effective,section,url
+models,Thinks and talks,Myśli i rozmawia,"Anthropic (Claude), OpenAI",Boski thinks with AI models from other companies.,privacy,2026-12-11,"§6, AI models",https://www.boski.com/privacy
+browser-model,Steers the browser,Steruje przeglądarką,"Baseten, Together AI, Fireworks AI, DigitalOcean",Running the open model that steers Boski’s browser,privacy,2026-12-11,"§6, AI models",https://www.boski.com/privacy
+captcha,Solves “are you human” checks,Rozwiązuje testy „czy jesteś człowiekiem”,2Captcha,Solves ‘are you human’ puzzles,privacy,2026-12-11,"§6, Running Boski",https://www.boski.com/privacy
+proxy,Carries the browser’s traffic,Przenosi ruch przeglądarki,"Proton VPN, Oxylabs",Carry the browser’s traffic,privacy,2026-12-11,"§6, Running Boski",https://www.boski.com/privacy
+lookup,Looks you up on the web at sign-up,Sprawdza cię w sieci przy rejestracji,Exa,"Web search, and the public web lookup at sign-up",privacy,2026-12-11,"§6, Running Boski",https://www.boski.com/privacy
+signups,Hears about sign-ups,Dowiaduje się o rejestracjach,Meta,Our servers tell Meta when someone creates an account or subscribes.,privacy,2026-12-11,"§8, Advertising and email",https://www.boski.com/privacy
+card,Holds your card’s security code,Przechowuje kod zabezpieczający twojej karty,"Boski, Inc. / Neon","stores each saved card’s number, security code and billing address encrypted",terms,2026-12-02,"§13, Acceptable use and prohibited data",https://www.boski.com/terms

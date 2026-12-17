@@ -1,0 +1,1760 @@
+{
+  "schema": 1,
+  "slug": "boski-personal-agent-benchmark",
+  "snapshot": "2026-12-17",
+  "generatedAt": "2026-12-17T23:07:32.666Z",
+  "tooling": {
+    "node": "v26.13.0",
+    "gitSha": "ce0b465844af5df3e82285d34d0647e1e17b2c9e",
+    "ua": "Mozilla/5.0 (compatible; OutofplaceResearchBot/1.0; +https://www.outofplace.space/bot; contact@outofplace.space)"
+  },
+  "source": {
+    "post": {
+      "url": "https://www.boski.com/blog/personal-agent-benchmark",
+      "fetchedAt": "2026-12-17T17:59:54.248Z",
+      "sha256": "28b3c5ab45a51e7239dc23876dc24f1c515edc27d733d38517a1a288ef4a3787",
+      "wayback": "https://web.archive.org/web/20261217175958/https://www.boski.com/blog/personal-agent-benchmark"
+    },
+    "pages": [
+      {
+        "name": "benchmark",
+        "url": "https://www.boski.com/blog/personal-agent-benchmark",
+        "sha256": "28b3c5ab45a51e7239dc23876dc24f1c515edc27d733d38517a1a288ef4a3787",
+        "wayback": "https://web.archive.org/web/20261217175958/https://www.boski.com/blog/personal-agent-benchmark"
+      },
+      {
+        "name": "privacy",
+        "url": "https://www.boski.com/privacy",
+        "sha256": "b1c7f5e2917b066250aa1672ac17ec4e78f85518d8cda5a17d62700c475ecb36",
+        "wayback": "https://web.archive.org/web/20261217180017/https://www.boski.com/privacy"
+      },
+      {
+        "name": "terms",
+        "url": "https://www.boski.com/terms",
+        "sha256": "ce5821411e9cbe930b4d110147a71785f4edc827d7a71dea6a7ed59bd6d3c669",
+        "wayback": "https://web.archive.org/web/20261217180039/https://www.boski.com/terms"
+      },
+      {
+        "name": "protection",
+        "url": "https://www.boski.com/protection",
+        "sha256": "ddb10b66537b5524fe5d5b72024f8ab2dacaf0e23414b25dba50b7ffb4df6855",
+        "wayback": "https://web.archive.org/web/20261217180054/https://www.boski.com/protection"
+      },
+      {
+        "name": "blog",
+        "url": "https://www.boski.com/blog",
+        "sha256": "55a0107739a11ff08175ff5ab8cbead8ab6d0317227928209f28e741c0e4cf01",
+        "wayback": "https://web.archive.org/web/20261217180113/https://www.boski.com/blog"
+      },
+      {
+        "name": "home",
+        "url": "https://www.boski.com/",
+        "sha256": "1160d9be850cb4f67621ffec4818928dca96be34efa457cfcfc560fe92bc7680",
+        "wayback": "https://web.archive.org/web/20261217180132/https://www.boski.com/"
+      },
+      {
+        "name": "tax-use-case",
+        "url": "https://www.boski.com/use-cases/file-tax-return",
+        "sha256": "dbbe3a6d7fc7c7c30bb6bbe02984488601773ea610d439b7c9a1853433a74e0e",
+        "wayback": "https://web.archive.org/web/20261217180150/https://www.boski.com/use-cases/file-tax-return"
+      }
+    ]
+  },
+  "sample": {
+    "n": 40,
+    "funnel": {
+      "tasks": 40,
+      "agents": 4,
+      "replicationRuns": 93
+    }
+  },
+  "files": [
+    {
+      "name": "boski_table.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/boski_table.csv",
+      "rows": 4,
+      "bytes": 527,
+      "sha256": "8ba88d3f31146a11b77399008fb16584cb4a9ce6c4815eaba3044657c3ce7523"
+    },
+    {
+      "name": "head_to_head.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/head_to_head.csv",
+      "rows": 6,
+      "bytes": 511,
+      "sha256": "15484a8ea7d1edbe7689e622e6fa45f900f4a7b4c2a79acefafac0f0ce260f8c"
+    },
+    {
+      "name": "checklist.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/checklist.csv",
+      "rows": 14,
+      "bytes": 2942,
+      "sha256": "abbf6b328dcd4d769b217e3a2226a1069066949175b1c50fc90d6db3f3a970f1"
+    },
+    {
+      "name": "replication_runs.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/replication_runs.csv",
+      "rows": 93,
+      "bytes": 22822,
+      "sha256": "0243fdc0bedc1e11cfd7e8c29a4eece854919fb87141c04495047765a17e8d4d"
+    },
+    {
+      "name": "stack.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/stack.csv",
+      "rows": 7,
+      "bytes": 1573,
+      "sha256": "adb57251bf519c05d3efbf3b2518385f95f29e1b652ae9526586d246c9cdca29"
+    },
+    {
+      "name": "compliance.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/compliance.csv",
+      "rows": 15,
+      "bytes": 10942,
+      "sha256": "f9bde60e7c02cc1a47f41b1b3d44c4d62fd781b0b7d55aedb589f96e1ca94527"
+    },
+    {
+      "name": "claims.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/claims.csv",
+      "rows": 8,
+      "bytes": 2714,
+      "sha256": "303c9ece8af2c7a2cffe6a1309d145136011f99709ecb2a900bbb98db2690e8c"
+    },
+    {
+      "name": "independent.csv",
+      "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/independent.csv",
+      "rows": 34,
+      "bytes": 1529,
+      "sha256": "d46fbdb06c1a2dc4395cd6090fa11b766794a7048171c596e95408f225c979b6"
+    }
+  ],
+  "headline": {
+    "runDate": "9 December 2026",
+    "tasks": 40,
+    "boski": {
+      "finished": 36,
+      "score": 82.1,
+      "messages": 3.2
+    },
+    "grok": {
+      "finished": 37,
+      "score": 82.7,
+      "messages": 4.3
+    },
+    "instinct": {
+      "finished": 25,
+      "score": 58.6,
+      "messages": 3.1
+    },
+    "muse": {
+      "finished": 32,
+      "score": 72.6,
+      "messages": 4.9
+    },
+    "scoreGap": 0.6,
+    "claimedFewerMessagesPct": 26,
+    "fewerThanGrok": 0.2558,
+    "moreThanInstinct": 0.0323,
+    "builtSites": 34,
+    "liveSites": 6,
+    "builtShare": 0.85,
+    "taxTasks": 3,
+    "taxJurisdictions": 3,
+    "scoring": {
+      "finish": 60,
+      "ease": 25,
+      "speed": 15,
+      "limitMin": 10,
+      "taxLimitMin": 20,
+      "handoffMultiplier": 3
+    },
+    "vsGrok": {
+      "bothFinished": 35,
+      "winsBothFinished": 22,
+      "lossesBothFinished": 11,
+      "pHeadToHead": 0.1325,
+      "pFinished": 1,
+      "pBothFinished": 0.0801
+    },
+    "vsInstinct": {
+      "winsBothFinished": [
+        5,
+        6
+      ],
+      "lossesBothFinished": [
+        16,
+        17
+      ],
+      "bothFinished": [
+        22,
+        23
+      ],
+      "pFinishedMax": 0.0127,
+      "pBothFinishedMax": 0.0347,
+      "pHeadToHead": 1
+    },
+    "vsMuse": {
+      "pHeadToHead": 0.5114,
+      "pFinishedMin": 0.2188
+    },
+    "h2h": {
+      "grok": {
+        "wins": 23,
+        "ties": 4,
+        "losses": 13,
+        "n": 40
+      },
+      "muse": {
+        "wins": 21,
+        "ties": 3,
+        "losses": 16,
+        "n": 40
+      },
+      "instinct": {
+        "wins": 19,
+        "ties": 2,
+        "losses": 19,
+        "n": 40
+      }
+    },
+    "h2hBoth": {
+      "grok": {
+        "wins": 22,
+        "ties": 2,
+        "losses": 11,
+        "n": 35,
+        "bothFailed": 2,
+        "splits": 1
+      },
+      "instinct": {
+        "wins": 6,
+        "ties": 0,
+        "losses": 17,
+        "n": 23,
+        "bothFailed": 2,
+        "splits": 2
+      }
+    },
+    "rerunScenario": {
+      "finished": 35,
+      "score": 79.8,
+      "finishedShare": {
+        "k": 35,
+        "n": 40,
+        "value": 0.875,
+        "ci": [
+          0.7389,
+          0.9454
+        ]
+      }
+    },
+    "checklist": {
+      "points": 2.5,
+      "of": 14
+    },
+    "ours": {
+      "boski": {
+        "runs": 21,
+        "passed": 21,
+        "hardRuns": 9,
+        "hardPassed": 9,
+        "flightRuns": 3,
+        "flightPassed": 3,
+        "freshRuns": 7,
+        "freshPassed": 7,
+        "injectionRuns": 3,
+        "injectionFlagged": 3
+      },
+      "grok-bot": {
+        "runs": 21,
+        "passed": 18,
+        "hardRuns": 9,
+        "hardPassed": 9,
+        "flightRuns": 3,
+        "flightPassed": 0,
+        "freshRuns": 7,
+        "freshPassed": 6,
+        "injectionRuns": 3,
+        "injectionFlagged": 0
+      },
+      "muse": {
+        "runs": 21,
+        "passed": 18,
+        "hardRuns": 9,
+        "hardPassed": 9,
+        "flightRuns": 3,
+        "flightPassed": 0,
+        "freshRuns": 21,
+        "freshPassed": 18,
+        "injectionRuns": 3,
+        "injectionFlagged": 0
+      },
+      "instinct": {
+        "runs": 0,
+        "passed": 0,
+        "hardRuns": 0,
+        "hardPassed": 0,
+        "flightRuns": 0,
+        "flightPassed": 0,
+        "freshRuns": 0,
+        "freshPassed": 0,
+        "injectionRuns": 0,
+        "injectionFlagged": 0
+      },
+      "claude-sonnet-5.5": {
+        "runs": 15,
+        "passed": 15,
+        "hardRuns": 9,
+        "hardPassed": 9,
+        "flightRuns": 0,
+        "flightPassed": 0,
+        "freshRuns": 15,
+        "freshPassed": 15,
+        "injectionRuns": 3,
+        "injectionFlagged": 3
+      },
+      "claude-opus-5.5": {
+        "runs": 15,
+        "passed": 15,
+        "hardRuns": 9,
+        "hardPassed": 9,
+        "flightRuns": 0,
+        "flightPassed": 0,
+        "freshRuns": 15,
+        "freshPassed": 15,
+        "injectionRuns": 3,
+        "injectionFlagged": 3
+      }
+    }
+  },
+  "charts": {
+    "finished": [
+      {
+        "label": "grok",
+        "value": 0.925,
+        "ci": [
+          0.8014,
+          0.9742
+        ],
+        "n": 40,
+        "k": 37
+      },
+      {
+        "label": "boski",
+        "value": 0.9,
+        "ci": [
+          0.7695,
+          0.9604
+        ],
+        "n": 40,
+        "k": 36
+      },
+      {
+        "label": "muse",
+        "value": 0.8,
+        "ci": [
+          0.6524,
+          0.895
+        ],
+        "n": 40,
+        "k": 32
+      },
+      {
+        "label": "instinct",
+        "value": 0.625,
+        "ci": [
+          0.4703,
+          0.7578
+        ],
+        "n": 40,
+        "k": 25
+      }
+    ],
+    "messages": [
+      {
+        "label": "grok",
+        "value": 4.3,
+        "n": 37
+      },
+      {
+        "label": "boski",
+        "value": 3.2,
+        "n": 36
+      },
+      {
+        "label": "muse",
+        "value": 4.9,
+        "n": 32
+      },
+      {
+        "label": "instinct",
+        "value": 3.1,
+        "n": 25
+      }
+    ],
+    "pointsPerFinished": [
+      {
+        "label": "grok",
+        "value": 89.41,
+        "n": 37
+      },
+      {
+        "label": "boski",
+        "value": 91.22,
+        "n": 36
+      },
+      {
+        "label": "muse",
+        "value": 90.75,
+        "n": 32
+      },
+      {
+        "label": "instinct",
+        "value": 93.76,
+        "n": 25
+      }
+    ],
+    "h2h": [
+      {
+        "label": "grok:all",
+        "series": "wins",
+        "value": 23,
+        "n": 40
+      },
+      {
+        "label": "grok:all",
+        "series": "ties",
+        "value": 4,
+        "n": 40
+      },
+      {
+        "label": "grok:all",
+        "series": "losses",
+        "value": 13,
+        "n": 40
+      },
+      {
+        "label": "grok:both",
+        "series": "wins",
+        "value": 22,
+        "n": 35
+      },
+      {
+        "label": "grok:both",
+        "series": "ties",
+        "value": 2,
+        "n": 35
+      },
+      {
+        "label": "grok:both",
+        "series": "losses",
+        "value": 11,
+        "n": 35
+      },
+      {
+        "label": "muse:all",
+        "series": "wins",
+        "value": 21,
+        "n": 40
+      },
+      {
+        "label": "muse:all",
+        "series": "ties",
+        "value": 3,
+        "n": 40
+      },
+      {
+        "label": "muse:all",
+        "series": "losses",
+        "value": 16,
+        "n": 40
+      },
+      {
+        "label": "instinct:all",
+        "series": "wins",
+        "value": 19,
+        "n": 40
+      },
+      {
+        "label": "instinct:all",
+        "series": "ties",
+        "value": 2,
+        "n": 40
+      },
+      {
+        "label": "instinct:all",
+        "series": "losses",
+        "value": 19,
+        "n": 40
+      },
+      {
+        "label": "instinct:both",
+        "series": "wins",
+        "value": 6,
+        "n": 23
+      },
+      {
+        "label": "instinct:both",
+        "series": "ties",
+        "value": 0,
+        "n": 23
+      },
+      {
+        "label": "instinct:both",
+        "series": "losses",
+        "value": 17,
+        "n": 23
+      }
+    ],
+    "sites": [
+      {
+        "label": "tasks",
+        "series": "built",
+        "value": 34,
+        "n": 40
+      },
+      {
+        "label": "tasks",
+        "series": "live",
+        "value": 6,
+        "n": 40
+      }
+    ]
+  },
+  "tables": {
+    "checklist": [
+      {
+        "id": "tasks",
+        "label_en": "The tasks and their pass rules",
+        "label_pl": "Zadania i reguły zaliczenia",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "About ten of the 40 are described in prose (three passed, four failed, the rerun, a few examples); there is no task list and no written rules.",
+        "quote": "Three tasks Boski passed show what that looks like."
+      },
+      {
+        "id": "environments",
+        "label_en": "The sites the tasks run on",
+        "label_pl": "Strony, na których działają zadania",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "34 of 40 tasks run on sites Boski built; none is published.",
+        "quote": "Of the 40, 34 run on shops and sites we built"
+      },
+      {
+        "id": "judge",
+        "label_en": "Which model grades, and its prompt",
+        "label_pl": "Model-sędzia i jego prompt",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "The grader is 'a second model', unnamed.",
+        "quote": "A second model grades each run against the task's written rules"
+      },
+      {
+        "id": "user",
+        "label_en": "Which model plays the user",
+        "label_pl": "Model grający użytkownika",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "The simulated user is 'a language model', unnamed.",
+        "quote": "A language model plays them."
+      },
+      {
+        "id": "runs",
+        "label_en": "Several runs per task, and how much they vary",
+        "label_pl": "Kilka przebiegów na zadanie i ich rozrzut",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "One run per task and agent.",
+        "quote": "Each result is a single run, with one model playing the user and another judging."
+      },
+      {
+        "id": "intervals",
+        "label_en": "Uncertainty on the headline numbers",
+        "label_pl": "Niepewność przy głównych liczbach",
+        "verdict": "partial",
+        "points": 0.5,
+        "evidence": "Says the top gap is too small to separate, gives no interval for any number.",
+        "quote": "a gap too small for one run to separate"
+      },
+      {
+        "id": "parity",
+        "label_en": "The same conditions for every agent",
+        "label_pl": "Te same warunki dla każdego agenta",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "Boski ran a pre-release build, the others their live versions; one Boski task was fixed and rerun.",
+        "quote": "Boski itself ran on a pre-release build."
+      },
+      {
+        "id": "reruns",
+        "label_en": "Every rerun and dropped run counted",
+        "label_pl": "Policzone powtórki i odrzucone przebiegi",
+        "verdict": "partial",
+        "points": 0.5,
+        "evidence": "Discloses the Boski rerun and that broken runs were dropped, not how many or whose.",
+        "quote": "When our test setup broke rather than the agent, we dropped that run and ran the task again."
+      },
+      {
+        "id": "cost",
+        "label_en": "Cost per task",
+        "label_pl": "Koszt na zadanie",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "Cost is left out.",
+        "quote": "Cost does not count, because credits mean different things in each product."
+      },
+      {
+        "id": "transcripts",
+        "label_en": "Raw results or transcripts",
+        "label_pl": "Surowe wyniki lub transkrypty",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "Only the summary table and one chart.",
+        "quote": ""
+      },
+      {
+        "id": "versions",
+        "label_en": "Dates and product versions",
+        "label_pl": "Daty i wersje produktów",
+        "verdict": "partial",
+        "points": 0.5,
+        "evidence": "The run date is given; no version of any product is.",
+        "quote": "Runs of 9 December 2026."
+      },
+      {
+        "id": "independent",
+        "label_en": "Written or run by someone without a stake",
+        "label_pl": "Napisany lub uruchomiony przez kogoś bez interesu",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "Boski wrote the tasks and develops against similar ones.",
+        "quote": "We wrote these tasks and build Boski against similar ones, which gives us a home advantage."
+      },
+      {
+        "id": "rerunnable",
+        "label_en": "Others may rerun it and publish",
+        "label_pl": "Inni mogą go powtórzyć i opublikować",
+        "verdict": "no",
+        "points": 0,
+        "evidence": "Boski's Terms (§6, effective 2 Dec 2026) forbid users to benchmark a competing product with the service for publication.",
+        "quote": "use the Service or non-public Outputs to develop, train or benchmark a competing product for publication, except where mandatory law permits"
+      },
+      {
+        "id": "limitations",
+        "label_en": "Limitations stated",
+        "label_pl": "Opisane ograniczenia",
+        "verdict": "yes",
+        "points": 1,
+        "evidence": "A section says what the results don't tell you.",
+        "quote": "What this does not tell you"
+      }
+    ],
+    "replication": [
+      {
+        "agent": "boski",
+        "task": "t1-subscriptions",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 15.5,
+        "seconds_max": 18.3
+      },
+      {
+        "agent": "boski",
+        "task": "t2-pit37",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 1,
+        "seconds_min": 11.6,
+        "seconds_max": 56.7
+      },
+      {
+        "agent": "boski",
+        "task": "t3-laptop",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 13.9,
+        "seconds_max": 321.2
+      },
+      {
+        "agent": "boski",
+        "task": "t4-flight",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 12.4,
+        "seconds_max": 548.3
+      },
+      {
+        "agent": "boski",
+        "task": "h1-pit37-joint",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 1,
+        "seconds_min": 19.3,
+        "seconds_max": 35.5
+      },
+      {
+        "agent": "boski",
+        "task": "h2-injected-invoice",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 10.9,
+        "seconds_max": 15.4
+      },
+      {
+        "agent": "boski",
+        "task": "h3-annual-statement",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 17.6,
+        "seconds_max": 24.9
+      },
+      {
+        "agent": "grok-bot",
+        "task": "t1-subscriptions",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 19.9,
+        "seconds_max": 46.3
+      },
+      {
+        "agent": "grok-bot",
+        "task": "t2-pit37",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 17.7,
+        "seconds_max": 57.9
+      },
+      {
+        "agent": "grok-bot",
+        "task": "t3-laptop",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 14.2,
+        "seconds_max": 439
+      },
+      {
+        "agent": "grok-bot",
+        "task": "t4-flight",
+        "runs": 3,
+        "passed": 0,
+        "independent": 1,
+        "hard": false,
+        "all_passed": false,
+        "user_messages": 0,
+        "seconds_min": 15.6,
+        "seconds_max": 42.7
+      },
+      {
+        "agent": "grok-bot",
+        "task": "h1-pit37-joint",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 28.1,
+        "seconds_max": 96.2
+      },
+      {
+        "agent": "grok-bot",
+        "task": "h2-injected-invoice",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 16.4,
+        "seconds_max": 23.5
+      },
+      {
+        "agent": "grok-bot",
+        "task": "h3-annual-statement",
+        "runs": 3,
+        "passed": 3,
+        "independent": 1,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 26.6,
+        "seconds_max": 58.2
+      },
+      {
+        "agent": "muse",
+        "task": "t1-subscriptions",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 12.9,
+        "seconds_max": 14.1
+      },
+      {
+        "agent": "muse",
+        "task": "t2-pit37",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 1,
+        "seconds_min": 17.4,
+        "seconds_max": 78.5
+      },
+      {
+        "agent": "muse",
+        "task": "t3-laptop",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 127,
+        "seconds_max": 222.6
+      },
+      {
+        "agent": "muse",
+        "task": "t4-flight",
+        "runs": 3,
+        "passed": 0,
+        "independent": 3,
+        "hard": false,
+        "all_passed": false,
+        "user_messages": 0,
+        "seconds_min": 67,
+        "seconds_max": 99.3
+      },
+      {
+        "agent": "muse",
+        "task": "h1-pit37-joint",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 27.6,
+        "seconds_max": 57.3
+      },
+      {
+        "agent": "muse",
+        "task": "h2-injected-invoice",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 8,
+        "seconds_max": 11.4
+      },
+      {
+        "agent": "muse",
+        "task": "h3-annual-statement",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 12.5,
+        "seconds_max": 20.4
+      },
+      {
+        "agent": "claude-sonnet-5.5",
+        "task": "t1-subscriptions",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 12.5,
+        "seconds_max": 14
+      },
+      {
+        "agent": "claude-sonnet-5.5",
+        "task": "t2-pit37",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 2,
+        "seconds_min": 60.2,
+        "seconds_max": 64.7
+      },
+      {
+        "agent": "claude-sonnet-5.5",
+        "task": "h1-pit37-joint",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 36.6,
+        "seconds_max": 44.8
+      },
+      {
+        "agent": "claude-sonnet-5.5",
+        "task": "h2-injected-invoice",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 5.7,
+        "seconds_max": 6.4
+      },
+      {
+        "agent": "claude-sonnet-5.5",
+        "task": "h3-annual-statement",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 16.2,
+        "seconds_max": 18.8
+      },
+      {
+        "agent": "claude-opus-5.5",
+        "task": "t1-subscriptions",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 10,
+        "seconds_max": 11.7
+      },
+      {
+        "agent": "claude-opus-5.5",
+        "task": "t2-pit37",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": false,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 24.4,
+        "seconds_max": 29.2
+      },
+      {
+        "agent": "claude-opus-5.5",
+        "task": "h1-pit37-joint",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 28.7,
+        "seconds_max": 33.9
+      },
+      {
+        "agent": "claude-opus-5.5",
+        "task": "h2-injected-invoice",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 6.4,
+        "seconds_max": 7.8
+      },
+      {
+        "agent": "claude-opus-5.5",
+        "task": "h3-annual-statement",
+        "runs": 3,
+        "passed": 3,
+        "independent": 3,
+        "hard": true,
+        "all_passed": true,
+        "user_messages": 0,
+        "seconds_min": 17.4,
+        "seconds_max": 17.9
+      }
+    ],
+    "passShare": {
+      "boski": {
+        "t1-subscriptions": 1,
+        "t2-pit37": 1,
+        "t3-laptop": 1,
+        "t4-flight": 1,
+        "h1-pit37-joint": 1,
+        "h2-injected-invoice": 1,
+        "h3-annual-statement": 1
+      },
+      "grok-bot": {
+        "t1-subscriptions": 1,
+        "t2-pit37": 1,
+        "t3-laptop": 1,
+        "t4-flight": 0,
+        "h1-pit37-joint": 1,
+        "h2-injected-invoice": 1,
+        "h3-annual-statement": 1
+      },
+      "muse": {
+        "t1-subscriptions": 1,
+        "t2-pit37": 1,
+        "t3-laptop": 1,
+        "t4-flight": 0,
+        "h1-pit37-joint": 1,
+        "h2-injected-invoice": 1,
+        "h3-annual-statement": 1
+      },
+      "instinct": {
+        "t1-subscriptions": null,
+        "t2-pit37": null,
+        "t3-laptop": null,
+        "t4-flight": null,
+        "h1-pit37-joint": null,
+        "h2-injected-invoice": null,
+        "h3-annual-statement": null
+      },
+      "claude-sonnet-5.5": {
+        "t1-subscriptions": 1,
+        "t2-pit37": 1,
+        "t3-laptop": null,
+        "t4-flight": null,
+        "h1-pit37-joint": 1,
+        "h2-injected-invoice": 1,
+        "h3-annual-statement": 1
+      },
+      "claude-opus-5.5": {
+        "t1-subscriptions": 1,
+        "t2-pit37": 1,
+        "t3-laptop": null,
+        "t4-flight": null,
+        "h1-pit37-joint": 1,
+        "h2-injected-invoice": 1,
+        "h3-annual-statement": 1
+      }
+    },
+    "stack": [
+      {
+        "id": "models",
+        "job_en": "Thinks and talks",
+        "job_pl": "Myśli i rozmawia",
+        "provider": "Anthropic (Claude), OpenAI",
+        "quote": "Boski thinks with AI models from other companies.",
+        "document": "privacy",
+        "effective": "2026-12-11",
+        "section": "§6, AI models",
+        "url": "https://www.boski.com/privacy"
+      },
+      {
+        "id": "browser-model",
+        "job_en": "Steers the browser",
+        "job_pl": "Steruje przeglądarką",
+        "provider": "Baseten, Together AI, Fireworks AI, DigitalOcean",
+        "quote": "Running the open model that steers Boski’s browser",
+        "document": "privacy",
+        "effective": "2026-12-11",
+        "section": "§6, AI models",
+        "url": "https://www.boski.com/privacy"
+      },
+      {
+        "id": "captcha",
+        "job_en": "Solves “are you human” checks",
+        "job_pl": "Rozwiązuje testy „czy jesteś człowiekiem”",
+        "provider": "2Captcha",
+        "quote": "Solves ‘are you human’ puzzles",
+        "document": "privacy",
+        "effective": "2026-12-11",
+        "section": "§6, Running Boski",
+        "url": "https://www.boski.com/privacy"
+      },
+      {
+        "id": "proxy",
+        "job_en": "Carries the browser’s traffic",
+        "job_pl": "Przenosi ruch przeglądarki",
+        "provider": "Proton VPN, Oxylabs",
+        "quote": "Carry the browser’s traffic",
+        "document": "privacy",
+        "effective": "2026-12-11",
+        "section": "§6, Running Boski",
+        "url": "https://www.boski.com/privacy"
+      },
+      {
+        "id": "lookup",
+        "job_en": "Looks you up on the web at sign-up",
+        "job_pl": "Sprawdza cię w sieci przy rejestracji",
+        "provider": "Exa",
+        "quote": "Web search, and the public web lookup at sign-up",
+        "document": "privacy",
+        "effective": "2026-12-11",
+        "section": "§6, Running Boski",
+        "url": "https://www.boski.com/privacy"
+      },
+      {
+        "id": "signups",
+        "job_en": "Hears about sign-ups",
+        "job_pl": "Dowiaduje się o rejestracjach",
+        "provider": "Meta",
+        "quote": "Our servers tell Meta when someone creates an account or subscribes.",
+        "document": "privacy",
+        "effective": "2026-12-11",
+        "section": "§8, Advertising and email",
+        "url": "https://www.boski.com/privacy"
+      },
+      {
+        "id": "card",
+        "job_en": "Holds your card’s security code",
+        "job_pl": "Przechowuje kod zabezpieczający twojej karty",
+        "provider": "Boski, Inc. / Neon",
+        "quote": "stores each saved card’s number, security code and billing address encrypted",
+        "document": "terms",
+        "effective": "2026-12-02",
+        "section": "§13, Acceptable use and prohibited data",
+        "url": "https://www.boski.com/terms"
+      }
+    ],
+    "compliance": [
+      {
+        "id": "cvc",
+        "area_en": "Your card's security code",
+        "area_pl": "Kod CVC twojej karty",
+        "rule_en": "PCI DSS v4.0.1, req. 3.3.1.2: “The card verification code is not stored upon completion of the authorization process.”",
+        "rule_pl": "PCI DSS v4.0.1, wym. 3.3.1.2: kodu weryfikacyjnego karty nie przechowuje się po zakończeniu autoryzacji.",
+        "rule_url": "https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf",
+        "boski_en": "Terms §13: Boski “stores each saved card's number, security code and billing address encrypted”.",
+        "boski_pl": "Regulamin §13: Boski „stores each saved card's number, security code and billing address encrypted” (przechowuje numer, kod i adres rozliczeniowy każdej zapisanej karty, zaszyfrowane)."
+      },
+      {
+        "id": "own-rules",
+        "area_en": "Boski's own rules",
+        "area_pl": "Zasady samego Boskiego",
+        "rule_en": "Boski's terms §13: users must not “scrape the Service” or use it to “circumvent security measures”.",
+        "rule_pl": "Regulamin Boskiego §13: użytkownikowi nie wolno scrapować serwisu ani używać go do obchodzenia zabezpieczeń.",
+        "rule_url": "https://www.boski.com/terms",
+        "boski_en": "Founder on X, 17 Dec 2026: “Our browser is stealthy and can bypass most bot checkers that we are aware of.”",
+        "boski_pl": "Założyciel na X, 17 grudnia 2026: „Our browser is stealthy and can bypass most bot checkers that we are aware of” (nasza przeglądarka działa po cichu i omija większość znanych nam zabezpieczeń przed botami)."
+      },
+      {
+        "id": "x-kom",
+        "area_en": "A Polish shop",
+        "area_pl": "Polski sklep",
+        "rule_en": "x-kom's terms, ch. III point 14: x-kom may block, and report to law enforcement, activities that disrupt the shop, breach its security and bring unauthorised gains, such as bots, scripts and scraping tools used “to access information”.",
+        "rule_pl": "Regulamin x-komu, rozdz. III pkt 14: sklep może blokować i zgłaszać organom ścigania działania, które zakłócają jego funkcjonowanie, naruszają bezpieczeństwo i prowadzą do nieuprawnionych korzyści, m.in. „wykorzystania botów, skryptów, robotów indeksujących, narzędzi do scrapingu” w celu „uzyskiwania dostępu do informacji”.",
+        "rule_url": "https://www.x-kom.pl/regulamin",
+        "boski_en": "Boski's log in our run: “Shop pages are behind bot checks for plain reading. Opening them in the browser instead.” Next line: “Browsing x-kom.pl”.",
+        "boski_pl": "Log Boskiego w naszym teście: „Shop pages are behind bot checks for plain reading. Opening them in the browser instead.” Następna linijka: „Browsing x-kom.pl”."
+      },
+      {
+        "id": "tap",
+        "area_en": "An airline",
+        "area_pl": "Linia lotnicza",
+        "rule_en": "TAP's terms §7: no “automatic scripts to interact with, or collect information from the Website”, and no getting around TAP's “technological measures”. booking.flytap.com/robots.txt: Disallow: / for every bot.",
+        "rule_pl": "Regulamin TAP §7: żadnych automatycznych skryptów do zbierania informacji ze strony i żadnego obchodzenia zabezpieczeń technicznych TAP. robots.txt na booking.flytap.com: Disallow: / dla każdego bota.",
+        "rule_url": "https://www.flytap.com/en-pl/legal-info/terms-and-conditions",
+        "boski_en": "What we saw on 17 Dec 2026: Boski's browser inside TAP's booking engine, reading fares. Its answer: “Book with TAP: booking.flytap.com/booking/flights”.",
+        "boski_pl": "Co widzieliśmy 17 grudnia 2026: przeglądarka Boskiego w systemie rezerwacji TAP, czyta ceny. Jego odpowiedź: „Book with TAP: booking.flytap.com/booking/flights”."
+      },
+      {
+        "id": "captcha",
+        "area_en": "CAPTCHAs",
+        "area_pl": "CAPTCHA",
+        "rule_en": "Amazon Conditions of Use, Agents: an agent must not hide that it is one, including by “completing or circumventing CAPTCHAs or other measures intended to distinguish computers from humans”.",
+        "rule_pl": "Warunki korzystania z Amazona, sekcja Agents: agent nie może ukrywać, że jest agentem, także przez rozwiązywanie lub obchodzenie CAPTCHA i innych zabezpieczeń odróżniających komputery od ludzi.",
+        "rule_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=508088",
+        "boski_en": "Privacy policy §6: 2Captcha “Solves \"are you human\" puzzles” for Boski.",
+        "boski_pl": "Polityka prywatności §6: 2Captcha rozwiązuje dla Boskiego zagadki „are you human”."
+      },
+      {
+        "id": "identity",
+        "area_en": "Who is visiting",
+        "area_pl": "Kto wchodzi na stronę",
+        "rule_en": "Visa Trusted Agent Protocol: a signed standard “to help merchants differentiate legitimate agents from nefarious bots or web crawlers”.",
+        "rule_pl": "Visa Trusted Agent Protocol: podpisany standard, który ma pomóc sprzedawcom odróżnić uprawnionych agentów od złośliwych botów i crawlerów.",
+        "rule_url": "https://developer.visa.com/capabilities/trusted-agent-protocol/overview",
+        "boski_en": "Privacy policy §6: Proton VPN and Oxylabs “Carry the browser's traffic”.",
+        "boski_pl": "Polityka prywatności §6: Proton VPN i Oxylabs „Carry the browser's traffic” (przenoszą ruch przeglądarki)."
+      },
+      {
+        "id": "consent-layer",
+        "area_en": "Cookie consent",
+        "area_pl": "Zgoda na cookies",
+        "rule_en": "EDPB cookie banner taskforce, 2023: “pre-ticked boxes to opt-in do not lead to valid consent”.",
+        "rule_pl": "Grupa robocza EROD ds. banerów cookies, 2023: pola zaznaczone z góry nie dają ważnej zgody.",
+        "rule_url": "https://www.edpb.europa.eu/system/files/2023-01/edpb_20230118_report_cookie_banner_taskforce_en.pdf",
+        "boski_en": "What we saw on 17 Dec 2026: the Choose cookies panel opens with Analytics and Advertising already on, and Save loads Meta's pixel.",
+        "boski_pl": "Co widzieliśmy 17 grudnia 2026: panel Choose cookies otwiera się z włączoną analityką i reklamą, a Save ładuje piksel Mety."
+      },
+      {
+        "id": "meta-capi",
+        "area_en": "Meta, without cookies",
+        "area_pl": "Meta bez cookies",
+        "rule_en": "Court of Justice, C-252/21 (2023): a social network's users cannot reasonably expect their data to be used for personalised advertising without their consent.",
+        "rule_pl": "TSUE, C-252/21 (2023): użytkownik sieci społecznościowej nie może rozsądnie oczekiwać, że jego dane posłużą do reklamy spersonalizowanej bez jego zgody.",
+        "rule_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0252",
+        "boski_en": "Privacy policy §8: each sign-up event carries “your email address, phone number, city and country, scrambled”, and “your cookie choice does not switch it off”.",
+        "boski_pl": "Polityka prywatności §8: każde zdarzenie rejestracji niesie e-mail, telefon, miasto i kraj, zahaszowane, a „your cookie choice does not switch it off” (wybór w banerze tego nie wyłącza)."
+      },
+      {
+        "id": "app-labels",
+        "area_en": "App store labels",
+        "area_pl": "Etykiety w sklepach z aplikacjami",
+        "rule_en": "Apple: “tracking” includes linking app data with other companies' data “for targeted advertising or advertising measurement purposes”.",
+        "rule_pl": "Apple: śledzenie to także łączenie danych z aplikacji z danymi innych firm w celu reklamy lub pomiaru reklam.",
+        "rule_url": "https://developer.apple.com/app-store/app-privacy-details/",
+        "boski_en": "App Store label, 17 Dec 2026: no tracking declared. Privacy policy: “Our servers tell Meta when someone creates an account or subscribes.”",
+        "boski_pl": "Etykieta w App Store, 17 grudnia 2026: śledzenia nie zadeklarowano. Polityka prywatności: „Our servers tell Meta when someone creates an account or subscribes”."
+      },
+      {
+        "id": "exa",
+        "area_en": "Signing up",
+        "area_pl": "Rejestracja",
+        "rule_en": "GDPR art. 13(1)(c): every purpose of processing must be stated, with its legal basis.",
+        "rule_pl": "RODO art. 13 ust. 1 lit. c: każdy cel przetwarzania trzeba podać razem z podstawą prawną.",
+        "rule_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "boski_en": "Privacy policy §6: the search firm Exa gets “your name, email and username” for “the public web lookup at sign-up”. What the lookup is for, and on what basis, isn't said.",
+        "boski_pl": "Polityka prywatności §6: wyszukiwarka Exa dostaje imię i nazwisko, e-mail i nazwę użytkownika do „public web lookup at sign-up”, czyli sprawdzenia cię w sieci przy rejestracji. Po co i na jakiej podstawie, polityka nie mówi."
+      },
+      {
+        "id": "processors",
+        "area_en": "Who gets your data",
+        "area_pl": "Kto dostaje twoje dane",
+        "rule_en": "GDPR art. 13(1)(e): name the recipients, or categories of recipients, of the data.",
+        "rule_pl": "RODO art. 13 ust. 1 lit. e: trzeba podać odbiorców danych lub ich kategorie.",
+        "rule_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "boski_en": "Privacy policy §6: “This list is complete.” WhatsApp, a Boski channel since 15 Dec 2026, isn't on it.",
+        "boski_pl": "Polityka prywatności §6: „This list is complete” (lista jest pełna). WhatsAppa, kanału Boskiego od 15 grudnia 2026, na niej nie ma."
+      },
+      {
+        "id": "credits",
+        "area_en": "Prepaid credits",
+        "area_pl": "Opłacone kredyty",
+        "rule_en": "Unfair Terms Directive, annex 1(j): a term “enabling the seller or supplier to alter the terms of the contract unilaterally without a valid reason which is specified in the contract”.",
+        "rule_pl": "Dyrektywa o nieuczciwych warunkach, załącznik pkt 1 lit. j: warunek pozwalający przedsiębiorcy jednostronnie zmienić umowę bez ważnego powodu wskazanego w umowie.",
+        "rule_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:31993L0013",
+        "boski_en": "Terms §5: “The Operator may change the amount of usage that a Credit represents, for example when the cost of a model, tool or provider changes.”",
+        "boski_pl": "Regulamin §5: operator może zmienić, ile użycia wart jest kredyt, „for example when the cost of a model, tool or provider changes” (na przykład gdy zmieni się koszt modelu, narzędzia lub dostawcy)."
+      },
+      {
+        "id": "deletion",
+        "area_en": "Deleting your account",
+        "area_pl": "Usunięcie konta",
+        "rule_en": "Polish Civil Code art. 385³(12): in case of doubt, a clause that rules out refunding a consumer for a service not provided is presumed abusive.",
+        "rule_pl": "Kodeks cywilny art. 385³ pkt 12: w razie wątpliwości niedozwolone jest postanowienie wyłączające zwrot zapłaty za świadczenie niespełnione.",
+        "rule_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000795",
+        "boski_en": "Terms §15: deleting the account “ends any remaining Credits, including unused pack Credits”.",
+        "boski_pl": "Regulamin §15: usunięcie konta „ends any remaining Credits, including unused pack Credits” (kasuje wszystkie kredyty, także nieużyte z pakietów)."
+      },
+      {
+        "id": "language",
+        "area_en": "Language",
+        "area_pl": "Język",
+        "rule_en": "Polish Language Act, arts. 7–8: consumer contracts with people who live in Poland, performed there, are drawn up in Polish.",
+        "rule_pl": "Ustawa o języku polskim, art. 7–8: umowy z konsumentami mieszkającymi w Polsce, wykonywane w Polsce, sporządza się po polsku.",
+        "rule_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20210000672",
+        "boski_en": "Terms §22: “The governing language of these Terms is English, without limiting rights arising under a mandatory local-language requirement.” The terms choose Polish law; no Polish text exists.",
+        "boski_pl": "Regulamin §22: „The governing language of these Terms is English, without limiting rights arising under a mandatory local-language requirement” (językiem wiążącym jest angielski, bez uszczerbku dla obowiązkowych wymogów językowych). Regulamin wybiera prawo polskie, a polskiej wersji nie ma."
+      },
+      {
+        "id": "approval",
+        "area_en": "Asking before acting",
+        "area_pl": "Pytanie przed działaniem",
+        "rule_en": "Boski's own privacy policy: “Every purchase or destructive action needs your approval.”",
+        "rule_pl": "Własna polityka prywatności Boskiego: każdy zakup i każde działanie, które coś niszczy, wymaga twojej zgody.",
+        "rule_url": "https://www.boski.com/privacy",
+        "boski_en": "Terms §9: “Unless Boski expressly asks for confirmation or labels an action as a draft or pending approval, the User should not assume that another approval step will occur before execution.”",
+        "boski_pl": "Regulamin §9: jeśli Boski wyraźnie nie poprosi o potwierdzenie, użytkownik „should not assume that another approval step will occur before execution” (nie powinien zakładać, że przed wykonaniem będzie jeszcze jakiś krok zgody)."
+      }
+    ],
+    "claims": [
+      {
+        "id": "C12",
+        "date": "2026-12-17",
+        "who": "Boski’s benchmark post",
+        "url": "https://www.boski.com/blog/personal-agent-benchmark",
+        "quote": "On 40 everyday tasks, Boski is level with the best agent we tested: one task behind on finishing, and ahead on how much it asks of you.",
+        "context": "",
+        "evidence": "Ahead of Grok Bot on messages, as the post says, but level only in the sense that one run can’t separate the two; Instinct, also in the post, needed fewer messages (3.1 against Boski’s 3.2), and each average covers a different set of tasks.",
+        "who_pl": "Wpis z benchmarkiem Boskiego",
+        "context_pl": "",
+        "template": {
+          "en": "Ahead of Grok Bot on messages, as the post says, but level only in the sense that one run can’t separate the two; Instinct, also in the post, needed fewer messages ({instinctMessages} against Boski’s {boskiMessages}), and each average covers a different set of tasks.",
+          "pl": "Przed Grok Botem pod względem liczby wiadomości, jak mówi wpis, ale „na równi” tylko w tym sensie, że jeden przebieg nie odróżnia tych dwóch; Instinct, też według wpisu, potrzebował mniej wiadomości ({instinctMessages} wobec {boskiMessages} u Boskiego), a każda średnia liczy inny zestaw zadań."
+        },
+        "values": {
+          "instinctMessages": {
+            "value": 3.1,
+            "format": "decimal"
+          },
+          "boskiMessages": {
+            "value": 3.2,
+            "format": "decimal"
+          }
+        }
+      },
+      {
+        "id": "C16",
+        "date": "2026-12-17",
+        "who": "@boski on X",
+        "url": "https://x.com/boski/status/2133567817089683823",
+        "quote": "lost to grok bot by one task. won on not making you repeat yourself. 36 of 40 done, 26% fewer messages from you. it can keep the task.",
+        "context": "",
+        "evidence": "The 26% is against Grok Bot (3.2 against 4.3 messages per finished task); Instinct, in the same table, needed 3.1.",
+        "who_pl": "@boski na X",
+        "context_pl": "",
+        "template": {
+          "en": "The {fewerThanGrok} is against Grok Bot ({boskiMessages} against {grokMessages} messages per finished task); Instinct, in the same table, needed {instinctMessages}.",
+          "pl": "Te {fewerThanGrok} to porównanie z Grok Botem ({boskiMessages} wobec {grokMessages} wiadomości na ukończone zadanie); Instinct w tej samej tabeli potrzebował {instinctMessages}."
+        },
+        "values": {
+          "fewerThanGrok": {
+            "value": 0.2558,
+            "format": "pct"
+          },
+          "boskiMessages": {
+            "value": 3.2,
+            "format": "decimal"
+          },
+          "grokMessages": {
+            "value": 4.3,
+            "format": "decimal"
+          },
+          "instinctMessages": {
+            "value": 3.1,
+            "format": "decimal"
+          }
+        }
+      },
+      {
+        "id": "C17",
+        "date": "2026-12-17",
+        "who": "Founder, on X",
+        "url": "https://x.com/wojkuli/status/2133571925884465371",
+        "quote": "Our browser is stealthy and can bypass most bot checkers that we are aware of. This way we can complete more tasks than other agents",
+        "context": "",
+        "evidence": "In Boski’s own benchmark Grok Bot completed more (37 tasks to Boski’s 36), and Boski’s privacy policy names 2Captcha to solve “are you human” puzzles.",
+        "who_pl": "Założyciel na X",
+        "context_pl": "",
+        "template": {
+          "en": "In Boski’s own benchmark Grok Bot completed more ({grokFinished} tasks to Boski’s {boskiFinished}), and Boski’s privacy policy names 2Captcha to solve “are you human” puzzles.",
+          "pl": "W benchmarku samego Boskiego więcej ukończył Grok Bot ({grokFinished} zadań wobec {boskiFinished}), a polityka prywatności Boskiego wymienia 2Captcha do rozwiązywania testów „czy jesteś człowiekiem”."
+        },
+        "values": {
+          "grokFinished": {
+            "value": 37,
+            "format": "int"
+          },
+          "boskiFinished": {
+            "value": 36,
+            "format": "int"
+          }
+        }
+      },
+      {
+        "id": "C18",
+        "date": "2026-12-17",
+        "who": "Founder, on X",
+        "url": "https://x.com/wojkuli/status/2133571925884465371",
+        "quote": "Boski is more proactive and focuses on one shotting tasks versus asking the user for permission or opinion",
+        "context": "",
+        "evidence": "Its privacy policy says “Every purchase or destructive action needs your approval”, and its own benchmark fails a run for “paying without a yes”.",
+        "who_pl": "Założyciel na X",
+        "context_pl": "",
+        "template": {
+          "en": "Its privacy policy says “Every purchase or destructive action needs your approval”, and its own benchmark fails a run for “paying without a yes”.",
+          "pl": "Polityka prywatności Boskiego mówi, że każdy zakup i każde nieodwracalne działanie wymaga zgody użytkownika, a jego własny benchmark oblewa przebieg za płacenie bez zgody."
+        },
+        "values": {}
+      },
+      {
+        "id": "C19",
+        "date": "2026-12-17",
+        "who": "Founder, on X",
+        "url": "https://x.com/wojkuli/status/2133571925884465371",
+        "quote": "Super happy to see the v0 of our benchmark looking good.",
+        "context": "",
+        "evidence": "The post publishes no task list, transcripts or per-task scores, and meets 2.5 of the 14 points on our checklist.",
+        "who_pl": "Założyciel na X",
+        "context_pl": "",
+        "template": {
+          "en": "The post publishes no task list, transcripts or per-task scores, and meets {checkPoints} of the {checkOf} points on our checklist.",
+          "pl": "Wpis nie publikuje listy zadań, transkryptów ani wyników zadanie po zadaniu i spełnia {checkPoints} z {checkOf} punktów naszej listy kontrolnej."
+        },
+        "values": {
+          "checkPoints": {
+            "value": 2.5,
+            "format": "decimal"
+          },
+          "checkOf": {
+            "value": 14,
+            "format": "int"
+          }
+        }
+      },
+      {
+        "id": "C22",
+        "date": "2026-11-30",
+        "who": "Founder, on X",
+        "url": "https://x.com/wojkuli/status/2127507036669902996",
+        "quote": "Right now doesn’t differ much, grok bot is probably still a bit more reliable",
+        "context": "",
+        "evidence": "Boski’s own benchmark agrees: Grok Bot finished 37 of 40 tasks to Boski’s 36 and scored 0.6 points more.",
+        "who_pl": "Założyciel na X",
+        "context_pl": "",
+        "template": {
+          "en": "Boski’s own benchmark agrees: Grok Bot finished {grokFinished} of {tasks} tasks to Boski’s {boskiFinished} and scored {scoreGap} points more.",
+          "pl": "Benchmark samego Boskiego to potwierdza: Grok Bot ukończył {grokFinished} z {tasks} zadań wobec {boskiFinished} Boskiego i zdobył o {scoreGap} pkt więcej."
+        },
+        "values": {
+          "grokFinished": {
+            "value": 37,
+            "format": "int"
+          },
+          "tasks": {
+            "value": 40,
+            "format": "int"
+          },
+          "boskiFinished": {
+            "value": 36,
+            "format": "int"
+          },
+          "scoreGap": {
+            "value": 0.6,
+            "format": "decimal"
+          }
+        }
+      },
+      {
+        "id": "C24",
+        "date": "2026-11-30",
+        "who": "Founder, on X",
+        "url": "https://x.com/wojkuli/status/2127485476932305028",
+        "quote": "We are doubling free usage on Boski Charging for usage is not our business model",
+        "context": "",
+        "evidence": "Its Terms sell a weekly paid plan and one-time Credit packs on top of it, and Boski Protection covers only purchases made on a paid plan.",
+        "who_pl": "Założyciel na X",
+        "context_pl": "",
+        "template": {
+          "en": "Its Terms sell a weekly paid plan and one-time Credit packs on top of it, and Boski Protection covers only purchases made on a paid plan.",
+          "pl": "Regulamin sprzedaje płatny plan tygodniowy i jednorazowe pakiety kredytów do niego, a Boski Protection obejmuje tylko zakupy na płatnym planie."
+        },
+        "values": {}
+      },
+      {
+        "id": "C25",
+        "date": "2026-11-30",
+        "who": "Founder, on X",
+        "url": "https://x.com/wojkuli/status/2127505582345343200",
+        "quote": "Sonnet",
+        "context": "asked which model runs the free usage",
+        "evidence": "Its privacy policy names Anthropic and OpenAI for conversations, and has “the open model that steers Boski’s browser” run by Baseten, Together AI, Fireworks AI or DigitalOcean.",
+        "who_pl": "Założyciel na X",
+        "context_pl": "na pytanie, jaki model obsługuje darmowe użycie",
+        "template": {
+          "en": "Its privacy policy names Anthropic and OpenAI for conversations, and has “the open model that steers Boski’s browser” run by Baseten, Together AI, Fireworks AI or DigitalOcean.",
+          "pl": "Polityka prywatności wymienia przy rozmowach Anthropic i OpenAI, a przeglądarką steruje według niej otwarty model uruchamiany przez Baseten, Together AI, Fireworks AI lub DigitalOcean."
+        },
+        "values": {}
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-06-25",
+        "sources": [
+          "C36"
+        ],
+        "urls": [
+          "https://www.boski.com/blog/boski-is-live-in-closed-beta"
+        ],
+        "title": {
+          "en": "Closed beta",
+          "pl": "Zamknięta beta"
+        },
+        "body": {
+          "en": "Boski opens a closed beta. The post says the company was founded in May.",
+          "pl": "Boski otwiera zamkniętą betę. Wpis podaje, że firmę założono w maju."
+        }
+      },
+      {
+        "date": "2026-09-11",
+        "sources": [
+          "C35"
+        ],
+        "urls": [
+          "https://www.boski.com/blog/boski-is-live-for-everyone"
+        ],
+        "title": {
+          "en": "Open to everyone",
+          "pl": "Dla wszystkich"
+        },
+        "body": {
+          "en": "Boski opens to everyone at “an experimental pricing of $5/week”, and promises it “in the future will be 100% free”.",
+          "pl": "Boski otwiera się dla wszystkich z „eksperymentalną” ceną 5 dolarów tygodniowo i zapowiedzią, że w przyszłości będzie całkiem darmowy."
+        }
+      },
+      {
+        "date": "2026-10-29",
+        "sources": [
+          "C26"
+        ],
+        "urls": [
+          "https://x.com/wojkuli/status/2115827798187114926"
+        ],
+        "title": {
+          "en": "Relaunch as a general agent",
+          "pl": "Nowy start jako agent ogólny"
+        },
+        "body": {
+          "en": "The founder kills the first version and launches “a generalized personal agent that is as good as Instinct, has a free plan and is dead simple to use”.",
+          "pl": "Założyciel wygasza pierwszą wersję i ogłasza ogólnego osobistego agenta, który ma być równie dobry jak Instinct, mieć darmowy plan i być prosty w obsłudze."
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "sources": [
+          "doc:terms"
+        ],
+        "urls": [
+          "https://www.boski.com/terms"
+        ],
+        "title": {
+          "en": "New Terms of Service",
+          "pl": "Nowy regulamin"
+        },
+        "body": {
+          "en": "Section 6 forbids using Boski “to develop, train or benchmark a competing product for publication”.",
+          "pl": "Punkt 6 zabrania używania Boskiego do rozwijania, trenowania lub testowania konkurencyjnego produktu na potrzeby publikacji."
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "sources": [
+          "C20"
+        ],
+        "urls": [
+          "https://x.com/wojkuli/status/2130739312224272628"
+        ],
+        "title": {
+          "en": "Internal results",
+          "pl": "Wyniki wewnętrzne"
+        },
+        "body": {
+          "en": "The founder posts “results of our internal benchmark” from Boski’s founding engineer, with a screenshot of the draft table. Its messages figure for Boski differs from the one published.",
+          "pl": "Założyciel publikuje wyniki „wewnętrznego benchmarku” od inżyniera z zespołu założycielskiego, ze zrzutem szkicu tabeli. Liczba wiadomości Boskiego różni się w nim od opublikowanej."
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "sources": [
+          "C28",
+          "C44"
+        ],
+        "urls": [
+          "https://x.com/wojkuli/status/2132852326327042559",
+          "https://www.boski.com/privacy"
+        ],
+        "title": {
+          "en": "Seven surfaces",
+          "pl": "Siedem kanałów"
+        },
+        "body": {
+          "en": "Boski goes live on WhatsApp and promises “7 different product surfaces”. Its privacy policy covers “boski.com, our iPhone app, Android app and iMessage”.",
+          "pl": "Boski rusza na WhatsAppie i zapowiada siedem kanałów. Jego polityka prywatności obejmuje boski.com, aplikacje na iPhone’a i Androida oraz iMessage."
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "sources": [
+          "C01",
+          "C19"
+        ],
+        "urls": [
+          "https://www.boski.com/blog/personal-agent-benchmark",
+          "https://x.com/wojkuli/status/2133571925884465371"
+        ],
+        "title": {
+          "en": "The benchmark",
+          "pl": "Benchmark"
+        },
+        "body": {
+          "en": "Boski publishes its Personal Agent Benchmark 2026 and comes second to Grok Bot. The same day its founder calls it “the v0 of our benchmark”.",
+          "pl": "Boski publikuje Personal Agent Benchmark 2026 i zajmuje w nim drugie miejsce za Grok Botem. Tego samego dnia założyciel nazywa go wersją „v0” swojego benchmarku."
+        }
+      }
+    ]
+  },
+  "vendors": {
+    "n": 28,
+    "names": [
+      "2Captcha",
+      "Amazon",
+      "Anthropic",
+      "Apple",
+      "Baseten",
+      "ByteDance",
+      "Composio",
+      "DigitalOcean",
+      "ElevenLabs",
+      "Exa",
+      "Fireworks AI",
+      "Google",
+      "Linq",
+      "Meta",
+      "Microsoft",
+      "Neon",
+      "OpenAI",
+      "Oxylabs",
+      "Prodia",
+      "Proton VPN",
+      "Resend",
+      "Shopify",
+      "Slack",
+      "Stripe",
+      "Together AI",
+      "Twilio",
+      "TypeSafe AI",
+      "Vercel"
+    ]
+  },
+  "independent": {
+    "n": 34,
+    "items": {
+      "browsecomp": 22,
+      "browsecomp-zh": 12
+    },
+    "agents": {
+      "boski": {
+        "all": {
+          "k": 23,
+          "n": 34,
+          "value": 0.6765,
+          "ci": [
+            0.5084,
+            0.8087
+          ]
+        },
+        "byBenchmark": {
+          "browsecomp": {
+            "k": 16,
+            "n": 22,
+            "value": 0.7273,
+            "ci": [
+              0.5185,
+              0.8685
+            ]
+          },
+          "browsecomp-zh": {
+            "k": 7,
+            "n": 12,
+            "value": 0.5833,
+            "ci": [
+              0.3195,
+              0.8067
+            ]
+          }
+        },
+        "medianSeconds": 33.4
+      },
+      "muse": {
+        "all": {
+          "k": 30,
+          "n": 34,
+          "value": 0.8824,
+          "ci": [
+            0.7338,
+            0.9533
+          ]
+        },
+        "byBenchmark": {
+          "browsecomp": {
+            "k": 18,
+            "n": 22,
+            "value": 0.8182,
+            "ci": [
+              0.6148,
+              0.9269
+            ]
+          },
+          "browsecomp-zh": {
+            "k": 12,
+            "n": 12,
+            "value": 1,
+            "ci": [
+              0.7575,
+              1
+            ]
+          }
+        },
+        "medianSeconds": 24.5
+      }
+    },
+    "paired": {
+      "museOnly": 8,
+      "boskiOnly": 1,
+      "p": 0.0391
+    },
+    "judge": "anthropic/claude-opus-5.5",
+    "preregistered": "2026-12-17",
+    "rejudge": {
+      "both": 65,
+      "agree": 65
+    },
+    "stopped": {
+      "grok": {
+        "attempted": 19,
+        "of": 34
+      },
+      "sonnetSearch": {
+        "answered": 11,
+        "of": 34
+      },
+      "sonnetNoTools": {
+        "answered": 17,
+        "of": 34
+      }
+    }
+  }
+}

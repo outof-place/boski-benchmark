@@ -1,0 +1,15 @@
+id,label_en,label_pl,verdict,points,evidence,quote
+tasks,The tasks and their pass rules,Zadania i reguły zaliczenia,no,0,"About ten of the 40 are described in prose (three passed, four failed, the rerun, a few examples); there is no task list and no written rules.",Three tasks Boski passed show what that looks like.
+environments,The sites the tasks run on,"Strony, na których działają zadania",no,0,34 of 40 tasks run on sites Boski built; none is published.,"Of the 40, 34 run on shops and sites we built"
+judge,"Which model grades, and its prompt",Model-sędzia i jego prompt,no,0,"The grader is 'a second model', unnamed.",A second model grades each run against the task's written rules
+user,Which model plays the user,Model grający użytkownika,no,0,"The simulated user is 'a language model', unnamed.",A language model plays them.
+runs,"Several runs per task, and how much they vary",Kilka przebiegów na zadanie i ich rozrzut,no,0,One run per task and agent.,"Each result is a single run, with one model playing the user and another judging."
+intervals,Uncertainty on the headline numbers,Niepewność przy głównych liczbach,partial,0.5,"Says the top gap is too small to separate, gives no interval for any number.",a gap too small for one run to separate
+parity,The same conditions for every agent,Te same warunki dla każdego agenta,no,0,"Boski ran a pre-release build, the others their live versions; one Boski task was fixed and rerun.",Boski itself ran on a pre-release build.
+reruns,Every rerun and dropped run counted,Policzone powtórki i odrzucone przebiegi,partial,0.5,"Discloses the Boski rerun and that broken runs were dropped, not how many or whose.","When our test setup broke rather than the agent, we dropped that run and ran the task again."
+cost,Cost per task,Koszt na zadanie,no,0,Cost is left out.,"Cost does not count, because credits mean different things in each product."
+transcripts,Raw results or transcripts,Surowe wyniki lub transkrypty,no,0,Only the summary table and one chart.,
+versions,Dates and product versions,Daty i wersje produktów,partial,0.5,The run date is given; no version of any product is.,Runs of 9 December 2026.
+independent,Written or run by someone without a stake,Napisany lub uruchomiony przez kogoś bez interesu,no,0,Boski wrote the tasks and develops against similar ones.,"We wrote these tasks and build Boski against similar ones, which gives us a home advantage."
+rerunnable,Others may rerun it and publish,Inni mogą go powtórzyć i opublikować,no,0,"Boski's Terms (§6, effective 2 Dec 2026) forbid users to benchmark a competing product with the service for publication.","use the Service or non-public Outputs to develop, train or benchmark a competing product for publication, except where mandatory law permits"
+limitations,Limitations stated,Opisane ograniczenia,yes,1,A section says what the results don't tell you.,What this does not tell you
