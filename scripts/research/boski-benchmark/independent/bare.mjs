@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { RAW, baselineProvider, baselineTag, bench, messages, protocol } from "./grade.mjs";
+import { RAW, apiCost, baselineProvider, baselineTag, bench, messages, protocol } from "./grade.mjs";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -64,8 +64,8 @@ async function run() {
       const { m, x } = jobs[next++];
       const startedAt = new Date().toISOString();
       try {
-        // oxlint-disable-next-line no-await-in-loop -- each worker runs one request at a time
         const provider = baselineProvider();
+        // oxlint-disable-next-line no-await-in-loop -- each worker runs one request at a time
         const result = await messages({
           provider,
           model: provider.model(m),
@@ -115,6 +115,8 @@ function log() {
         gatewayModel: m.gateway,
         inputTokens: t.usage?.input_tokens ?? null,
         outputTokens: t.usage?.output_tokens ?? null,
+        // List price of the usage on the Anthropic API (a7); null for gateway runs, billed by the gateway.
+        costUsd: t.provider === "anthropic" && t.usage ? apiCost(t.servedModel, t.usage) : null,
         retries: t.attempts?.length ?? 0,
       });
     }

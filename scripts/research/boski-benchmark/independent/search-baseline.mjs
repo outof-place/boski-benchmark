@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { RAW, baselineProvider, baselineTag, bench, protocol } from "./grade.mjs";
+import { RAW, apiCost, baselineProvider, baselineTag, bench, protocol } from "./grade.mjs";
 
 const spec = protocol.amendments.find((a) => a.id === "a2-search-baseline");
 const TAG = baselineTag();
@@ -237,8 +237,11 @@ function summarize(t) {
     cacheReadTokens: sum((u) => u.cache_read_input_tokens),
     cacheWriteTokens: sum((u) => u.cache_creation_input_tokens),
     outputTokens: sum((u) => u.output_tokens),
-    costUsd: Math.round(done.reduce((s, r) => s + (r.cost ?? 0), 0) * 1e6) / 1e6,
-    costMissing: done.some((r) => r.cost === null),
+    // The gateway reports a cost per response; on the Anthropic API (a7) it is the list price of the usage.
+    costUsd:
+      Math.round(done.reduce((s, r) => s + (r.cost ?? apiCost(r.msg.model, r.msg.usage) ?? 0), 0) * 1e6) /
+      1e6,
+    costMissing: done.some((r) => r.cost === null && apiCost(r.msg.model, r.msg.usage) === null),
     servedModel: done.at(-1)?.msg.model ?? null,
     retries: t.responses.reduce((s, r) => s + (r.attempts?.length ?? 0), 0),
   };

@@ -60,6 +60,31 @@ export const PROVIDERS = {
     model: (m) => m.api ?? m.gateway.replace(/^anthropic\//, "").replaceAll(".", "-"),
   },
 };
+/**
+ * Claude API list prices in USD per million tokens, for the a7 runs (the gateway reports its own cost).
+ * From https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-18. Web search is $10 per
+ * 1,000 searches on top of tokens; web fetch costs tokens only.
+ */
+const API_PRICES = {
+  "claude-sonnet-5-5": { input: 2, write5m: 2.5, write1h: 4, read: 0.1, output: 10 },
+  "claude-opus-5-5": { input: 4, write5m: 5, write1h: 8, read: 0.2, output: 20 },
+};
+const WEB_SEARCH_USD = 0.01;
+/** One response's list price from its usage; null for a model not in the table. */
+export function apiCost(model, usage = {}) {
+  const p = API_PRICES[model];
+  if (!p) return null;
+  const w1h = usage.cache_creation?.ephemeral_1h_input_tokens ?? 0;
+  const w5m = (usage.cache_creation_input_tokens ?? 0) - w1h;
+  const tokens =
+    (usage.input_tokens ?? 0) * p.input +
+    w5m * p.write5m +
+    w1h * p.write1h +
+    (usage.cache_read_input_tokens ?? 0) * p.read +
+    (usage.output_tokens ?? 0) * p.output;
+  return tokens / 1e6 + (usage.server_tool_use?.web_search_requests ?? 0) * WEB_SEARCH_USD;
+}
+
 /** a7 runs go to their own transcripts and logs, so the earlier gateway runs stay apart and uncounted. */
 export const baselineTag = () => (process.env.BASELINE_PROVIDER === "anthropic" ? "-a7" : "");
 export const baselineProvider = () =>
