@@ -2,10 +2,10 @@
   "schema": 1,
   "slug": "boski-personal-agent-benchmark",
   "snapshot": "2026-12-17",
-  "generatedAt": "2026-12-17T23:07:32.666Z",
+  "generatedAt": "2026-12-18T02:27:59.280Z",
   "tooling": {
     "node": "v26.13.0",
-    "gitSha": "ce0b465844af5df3e82285d34d0647e1e17b2c9e",
+    "gitSha": "9ead452002d3aef41862e0f3a40bcd9cf71aea6a",
     "ua": "Mozilla/5.0 (compatible; OutofplaceResearchBot/1.0; +https://www.outofplace.space/bot; contact@outofplace.space)"
   },
   "source": {
@@ -1732,29 +1732,18 @@
       }
     },
     "paired": {
-      "museOnly": 8,
-      "boskiOnly": 1,
-      "p": 0.0391
+      "muse": {
+        "otherOnly": 8,
+        "boskiOnly": 1,
+        "p": 0.0391
+      }
     },
+    "unseen": null,
     "judge": "anthropic/claude-opus-5.5",
     "preregistered": "2026-12-17",
     "rejudge": {
       "both": 65,
       "agree": 65
-    },
-    "stopped": {
-      "grok": {
-        "attempted": 19,
-        "of": 34
-      },
-      "sonnetSearch": {
-        "answered": 11,
-        "of": 34
-      },
-      "sonnetNoTools": {
-        "answered": 17,
-        "of": 34
-      }
     }
   }
 }

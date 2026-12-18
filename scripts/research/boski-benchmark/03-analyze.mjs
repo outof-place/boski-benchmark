@@ -307,10 +307,11 @@ const compliance = complianceIn.rows.map((x) => {
   };
 });
 
-// ---------- independent benchmark (independent/protocol.json, amendment a6) ----------
-// Public BrowseComp and BrowseComp-ZH items nobody in this study wrote. Only Boski and Muse
-// finished every item; both are scored by the registered judge. The answers and the gold
-// stay in the raw cache: the published file holds item ids and verdicts only.
+// ---------- independent benchmark (independent/protocol.json, amendments a6, a7) ----------
+// Public BrowseComp and BrowseComp-ZH items nobody in this study wrote, scored by the registered
+// judge. An arm is counted only once its grades cover every item of the sample (a7: Grok Bot and
+// the Sonnet/Opus baselines join when they are complete). The answers and the gold stay in the
+// raw cache: the published file holds item ids and verdicts only.
 const indepDir = path.join(RAW_DIR, "boski-benchmark", "independent");
 const indepProtocol = readJson(path.join(here, "independent", "protocol.json"));
 const readJsonl = (file) =>
@@ -320,29 +321,37 @@ const readJsonl = (file) =>
         .filter(Boolean)
         .map((l) => JSON.parse(l))
     : [];
-const INDEP = ["boski", "muse"];
+/** Every arm of the test: its key in the CSV and summary, its runs log, its agent id in that log. */
+const INDEP_ARMS = [
+  { key: "boski", log: "runs-boski", agent: "boski" },
+  { key: "muse", log: "runs-muse", agent: "muse" },
+  { key: "grok", log: "runs-grok-bot", agent: "grok-bot" },
+  { key: "sonnet_search", log: "runs-search-a7", agent: "claude-sonnet-5.5+search" },
+  { key: "opus_search", log: "runs-search-a7", agent: "claude-opus-5.5+search" },
+  { key: "sonnet_bare", log: "runs-bare-bc-a7", agent: "claude-sonnet-5.5" },
+  { key: "opus_bare", log: "runs-bare-bc-a7", agent: "claude-opus-5.5" },
+];
 const browsing = (r) => r.bench === "browsecomp" || r.bench === "browsecomp-zh";
-const indepGrades = Object.fromEntries(
-  INDEP.map((a) => [
-    a,
-    new Map(
-      readJsonl(path.join(indepDir, `runs-${a}.grades.jsonl`))
-        .filter(browsing)
-        .map((g) => [`${g.bench}:${g.id}`, g]),
-    ),
-  ]),
-);
 const indepItems = readJsonl(path.join(indepDir, "items.jsonl")).filter(browsing);
+const gradesOf = (arm) =>
+  new Map(
+    readJsonl(path.join(indepDir, `${arm.log}.grades.jsonl`))
+      .filter((g) => browsing(g) && g.agent === arm.agent)
+      .map((g) => [`${g.bench}:${g.id}`, g]),
+  );
+const indepGrades = Object.fromEntries(INDEP_ARMS.map((a) => [a.key, gradesOf(a)]));
+const INDEP = INDEP_ARMS.map((a) => a.key).filter((k) =>
+  indepItems.every((it) => indepGrades[k].has(`${it.bench}:${it.id}`)),
+);
+if (!INDEP.includes("boski") || !INDEP.includes("muse"))
+  throw new Error("independent test: Boski's and Muse's grades must cover every item");
 const indepRows = indepItems.map((it) => {
   const key = `${it.bench}:${it.id}`;
-  const g = Object.fromEntries(INDEP.map((a) => [a, indepGrades[a].get(key)]));
   return {
     item: key,
     benchmark: it.bench,
-    boski_correct: g.boski?.correct === true,
-    muse_correct: g.muse?.correct === true,
-    boski_seconds: g.boski?.seconds ?? null,
-    muse_seconds: g.muse?.seconds ?? null,
+    ...Object.fromEntries(INDEP.map((a) => [`${a}_correct`, indepGrades[a].get(key).correct === true])),
+    ...Object.fromEntries(INDEP.map((a) => [`${a}_seconds`, indepGrades[a].get(key).seconds ?? null])),
   };
 });
 // The CLI judge (a5) re-graded part of the same answers before the hold; it only reports agreement.
@@ -353,7 +362,7 @@ const cliVerdict = (text) => {
   return m ? ["yes", "正确"].includes(m[1].toLowerCase()) : null;
 };
 const answers = Object.fromEntries(
-  INDEP.map((a) => [
+  ["boski", "muse"].map((a) => [
     a,
     new Map(
       readJsonl(path.join(indepDir, `runs-${a}.jsonl`))
@@ -367,7 +376,7 @@ const rejudge = { both: 0, agree: 0 };
 if (existsSync(cliDir))
   for (const f of readdirSync(cliDir)) {
     const c = readJson(path.join(cliDir, f));
-    const hits = INDEP.flatMap((a) =>
+    const hits = ["boski", "muse"].flatMap((a) =>
       [...answers[a]]
         .filter(([, ans]) => ans && c.request.user.includes(ans.slice(0, 200)))
         .map(([k]) => [a, k]),
@@ -380,19 +389,6 @@ if (existsSync(cliDir))
     rejudge.both += 1;
     if (v === (g.correct === true)) rejudge.agree += 1;
   }
-// Arms stopped by a6: counted, never scored.
-const cliOut = existsSync(path.join(indepDir, "cli")) ? readdirSync(path.join(indepDir, "cli")) : [];
-const answeredBy = (arm) =>
-  cliOut
-    .filter((f) => f.startsWith(`${arm}--`) && f.endsWith(".jsonl"))
-    .filter((f) => {
-      const lines = readFileSync(path.join(indepDir, "cli", f), "utf8")
-        .split("\n")
-        .filter(Boolean);
-      const last = lines.length ? JSON.parse(lines.at(-1)) : {};
-      return !last.is_error && (last.result ?? "").trim() && !/can't use Claude Code/i.test(last.result);
-    }).length;
-const grokRuns = readJsonl(path.join(indepDir, "runs-grok-bot.jsonl")).filter(browsing);
 
 // ---------- write ----------
 const COLS = {
@@ -423,33 +419,54 @@ writeFileSync(path.join(outDir, "checklist.csv"), toCsv(checks, COLS.checks));
 writeFileSync(path.join(outDir, "replication_runs.csv"), toCsv(runRows, COLS.runs));
 writeFileSync(path.join(outDir, "stack.csv"), toCsv(stack, COLS.stack));
 writeFileSync(path.join(outDir, "compliance.csv"), toCsv(compliance, COLS.compliance));
-const INDEP_COLS = ["item", "benchmark", "boski_correct", "muse_correct", "boski_seconds", "muse_seconds"];
+const INDEP_COLS = [
+  "item",
+  "benchmark",
+  ...INDEP.map((a) => `${a}_correct`),
+  ...INDEP.map((a) => `${a}_seconds`),
+];
 writeFileSync(path.join(outDir, "independent.csv"), toCsv(indepRows, INDEP_COLS));
 
 /** The independent test from its per-item rows, so the CSV can be re-read into the same numbers. */
 function summariseIndependent(rows) {
   const benches = ["browsecomp", "browsecomp-zh"];
   const agent = (a) => {
-    const ok = (r) => r[`${a}_correct`] === true;
-    const secs = rows.map((r) => r[`${a}_seconds`]).filter((x) => x !== null && x !== "");
+    const ok = (row) => row[`${a}_correct`] === true;
+    const secs = rows.map((row) => row[`${a}_seconds`]).filter((x) => x !== null && x !== "");
     return {
       all: share(rows.filter(ok).length, rows.length),
       byBenchmark: Object.fromEntries(
         benches.map((b) => {
-          const sub = rows.filter((r) => r.benchmark === b);
+          const sub = rows.filter((row) => row.benchmark === b);
           return [b, share(sub.filter(ok).length, sub.length)];
         }),
       ),
       medianSeconds: secs.length ? Number(median(secs.map(Number)).toFixed(1)) : null,
     };
   };
-  const museOnly = rows.filter((r) => r.muse_correct === true && r.boski_correct !== true).length;
-  const boskiOnly = rows.filter((r) => r.boski_correct === true && r.muse_correct !== true).length;
+  const arms = Object.keys(rows[0] ?? {})
+    .filter((k) => k.endsWith("_correct"))
+    .map((k) => k.slice(0, -"_correct".length));
+  /** Boski against another arm: items only that arm got right, items only Boski got right, exact McNemar p. */
+  const pair = (other) => {
+    const otherOnly = rows.filter((row) => row[`${other}_correct`] === true && row.boski_correct !== true).length;
+    const boskiOnly = rows.filter((row) => row.boski_correct === true && row[`${other}_correct`] !== true).length;
+    return { otherOnly, boskiOnly, p: Number(signTest(otherOnly, boskiOnly).toFixed(4)) };
+  };
+  // The contamination subset (a7): items neither no-tools model got right, so memory alone can't explain them.
+  const bare = ["sonnet_bare", "opus_bare"].filter((a) => arms.includes(a));
+  const unseen = bare.length === 2 ? rows.filter((row) => bare.every((a) => row[`${a}_correct`] !== true)) : null;
   return {
     n: rows.length,
-    items: Object.fromEntries(benches.map((b) => [b, rows.filter((r) => r.benchmark === b).length])),
-    agents: { boski: agent("boski"), muse: agent("muse") },
-    paired: { museOnly, boskiOnly, p: Number(signTest(museOnly, boskiOnly).toFixed(4)) },
+    items: Object.fromEntries(benches.map((b) => [b, rows.filter((row) => row.benchmark === b).length])),
+    agents: Object.fromEntries(arms.map((a) => [a, agent(a)])),
+    paired: Object.fromEntries(arms.filter((a) => a !== "boski").map((a) => [a, pair(a)])),
+    unseen: unseen && {
+      n: unseen.length,
+      agents: Object.fromEntries(
+        arms.map((a) => [a, share(unseen.filter((row) => row[`${a}_correct`] === true).length, unseen.length)]),
+      ),
+    },
   };
 }
 
@@ -677,17 +694,12 @@ const summary = {
   ...summaryCore,
   /** Companies Boski's privacy policy names to run it (§6), plus Meta (§8). */
   vendors,
-  /** The independent test on public items (independent/protocol.json, a6). */
+  /** The independent test on public items (independent/protocol.json, a6 and a7). */
   independent: {
     ...summariseIndependent(indepRows),
     judge: indepProtocol.grading.judge.model,
     preregistered: indepProtocol.preregistered ?? null,
     rejudge,
-    stopped: {
-      grok: { attempted: grokRuns.length, of: indepRows.length },
-      sonnetSearch: { answered: answeredBy("claude-sonnet+search"), of: indepRows.length },
-      sonnetNoTools: { answered: answeredBy("claude-sonnet-notools"), of: indepRows.length },
-    },
   },
 };
 for (const f of summary.files)
@@ -717,17 +729,22 @@ for (const part of ["headline", "charts"])
   if (JSON.stringify(again[part]) !== JSON.stringify(summaryCore[part]))
     throw new Error(`summary ${part} recomputed from the CSVs differs`);
 {
-  const rows = rereadText("independent.csv").map((r) => ({
-    ...r,
-    boski_correct: ["1", "true"].includes(r.boski_correct),
-    muse_correct: ["1", "true"].includes(r.muse_correct),
-    boski_seconds: r.boski_seconds === "" ? null : Number(r.boski_seconds),
-    muse_seconds: r.muse_seconds === "" ? null : Number(r.muse_seconds),
-  }));
-  const core = Object.fromEntries(
-    Object.entries(summary.independent).filter(
-      ([k]) => !["judge", "preregistered", "rejudge", "stopped"].includes(k),
+  const rows = rereadText("independent.csv").map((csvRow) =>
+    Object.fromEntries(
+      Object.entries(csvRow).map(([k, v]) => [
+        k,
+        k.endsWith("_correct")
+          ? ["1", "true"].includes(v)
+          : k.endsWith("_seconds")
+            ? v === ""
+              ? null
+              : Number(v)
+            : v,
+      ]),
     ),
+  );
+  const core = Object.fromEntries(
+    Object.entries(summary.independent).filter(([k]) => !["judge", "preregistered", "rejudge"].includes(k)),
   );
   if (JSON.stringify(summariseIndependent(rows)) !== JSON.stringify(core))
     throw new Error("summary independent recomputed from independent.csv differs");

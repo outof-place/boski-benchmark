@@ -7,6 +7,7 @@
  *
  *   node search-baseline.mjs run [--items N]   runs not yet on disk; --items N: only the first N items (the cost check)
  *   node search-baseline.mjs log               RAW/runs-search.jsonl from the transcripts, with the cost so far
+ *                                             (BASELINE_PROVIDER=anthropic, a7: RAW/search-a7/ and runs-search-a7.jsonl)
  *   then: node grade.mjs runs-search.jsonl --scope browsecomp,browsecomp-zh
  *
  * A turn paused by the server (stop_reason pause_turn) is sent back unchanged,
@@ -19,10 +20,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { RAW, baselineProvider, bench, protocol } from "./grade.mjs";
+import { RAW, baselineProvider, baselineTag, bench, protocol } from "./grade.mjs";
 
 const spec = protocol.amendments.find((a) => a.id === "a2-search-baseline");
-const OUT = join(RAW, "search");
+const TAG = baselineTag();
+const OUT = join(RAW, `search${TAG}`);
+const LOG = `runs-search${TAG}.jsonl`;
 const MAX_TOKENS = 32000;
 const MAX_RESUMES = 10;
 
@@ -262,11 +265,11 @@ function log() {
         ...rest,
       });
     }
-  writeFileSync(join(RAW, "runs-search.jsonl"), lines.map((l) => JSON.stringify(l)).join("\n") + "\n");
+  writeFileSync(join(RAW, LOG), lines.map((l) => JSON.stringify(l)).join("\n") + "\n");
   const cost = lines.reduce((s, l) => s + l.costUsd, 0);
   const perRun = lines.length ? cost / lines.length : 0;
   const total = items.length * spec.agents.length;
-  console.log(`${lines.length} runs written to runs-search.jsonl; cost $${cost.toFixed(2)}`);
+  console.log(`${lines.length} runs written to ${LOG}; cost $${cost.toFixed(2)}`);
   console.log(`mean $${perRun.toFixed(3)} per run; all ${total} runs: about $${(perRun * total).toFixed(2)}`);
 }
 

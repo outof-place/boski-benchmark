@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { RAW, baselineProvider, bench, messages, protocol } from "./grade.mjs";
+import { RAW, baselineProvider, baselineTag, bench, messages, protocol } from "./grade.mjs";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -31,8 +31,9 @@ const ARMS = {
     benchmarks: protocol.bare.benchmarks,
   },
   browsing: {
-    dir: "bare-bc",
-    log: "runs-bare-bc.jsonl",
+    // a7 (BASELINE_PROVIDER=anthropic): RAW/bare-bc-a7/ and runs-bare-bc-a7.jsonl
+    dir: `bare-bc${baselineTag()}`,
+    log: `runs-bare-bc${baselineTag()}.jsonl`,
     models: browsing.agents,
     benchmarks: browsing.benchmarks,
   },

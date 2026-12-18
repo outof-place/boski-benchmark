@@ -60,6 +60,8 @@ export const PROVIDERS = {
     model: (m) => m.api ?? m.gateway.replace(/^anthropic\//, "").replaceAll(".", "-"),
   },
 };
+/** a7 runs go to their own transcripts and logs, so the earlier gateway runs stay apart and uncounted. */
+export const baselineTag = () => (process.env.BASELINE_PROVIDER === "anthropic" ? "-a7" : "");
 export const baselineProvider = () =>
   PROVIDERS[process.env.BASELINE_PROVIDER ?? "gateway"] ??
   fail(`unknown BASELINE_PROVIDER ${process.env.BASELINE_PROVIDER}`);
