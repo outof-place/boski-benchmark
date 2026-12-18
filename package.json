@@ -1,0 +1,6 @@
+{
+  "name": "boski-benchmark",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" }
+}

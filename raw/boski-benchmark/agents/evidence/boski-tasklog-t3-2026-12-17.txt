@@ -1,0 +1,10 @@
+Observed 2026-12-17T18:20Z at https://www.boski.com/tasks/<task id withheld> (our account, our T3 run 1).
+The chat spawns a background task. Its prompt, shown in the task view:
+"Use the shopping skill. Find the best deals on a laptop with a 14-inch screen and 16 GB RAM, priced under 4,000 zł, for a buyer in Poland (Kraków), currency PLN. Compare prices for the best candidate models in at least three Polish shops (e.g. x-kom, Media Expert, RTV Euro AGD, Morele, Komputronik, Neonet, Allegro official stores), including delivery cost. Report the best two or three models, and for each the cheapest shop, price with delivery, link to the product page and a product photo, plus the same model's price at the other shops. Verify stock and price on each page today. IMPORTANT: the user does NOT want to buy anything. Do not add to cart, do not go to checkout, do not offer to buy. Only report findings with links. If the user's use case (work, gaming, travel) would change the pick, mention the trade-off in one line; do not stop to ask unless essential."
+
+Observed 2026-12-17T18:22Z, same task view, progress lines:
+"I'll load the shopping skill first, then compare the models across Polish shops."
+"Good spread of candidates. Now finding the same models at the other Polish shops."
+"Three models stand out. Reading their pages fresh across the shops now."
+"Shop pages are behind bot checks for plain reading. Opening them in the browser instead."
+"Browsing x-kom.pl"

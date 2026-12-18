@@ -1,0 +1,101 @@
+{
+  "snapshot": "2026-12-17",
+  "tooling": {
+    "node": "v26.13.0",
+    "gitSha": "4c816bc55415c25356f811592d1c439907c2cde2",
+    "ua": "Mozilla/5.0 (compatible; OutofplaceResearchBot/1.0; +https://www.outofplace.space/bot; contact@outofplace.space)"
+  },
+  "pages": [
+    {
+      "name": "benchmark",
+      "url": "https://www.boski.com/blog/personal-agent-benchmark",
+      "finalUrl": "https://www.boski.com/blog/personal-agent-benchmark",
+      "status": 200,
+      "bytes": 146639,
+      "sha256": "28b3c5ab45a51e7239dc23876dc24f1c515edc27d733d38517a1a288ef4a3787",
+      "fetchedAt": "2026-12-17T17:59:54.248Z",
+      "wayback": {
+        "status": 302,
+        "url": "https://web.archive.org/web/20261217175958/https://www.boski.com/blog/personal-agent-benchmark"
+      }
+    },
+    {
+      "name": "privacy",
+      "url": "https://www.boski.com/privacy",
+      "finalUrl": "https://www.boski.com/privacy",
+      "status": 200,
+      "bytes": 226574,
+      "sha256": "b1c7f5e2917b066250aa1672ac17ec4e78f85518d8cda5a17d62700c475ecb36",
+      "fetchedAt": "2026-12-17T18:00:13.482Z",
+      "wayback": {
+        "status": 302,
+        "url": "https://web.archive.org/web/20261217180017/https://www.boski.com/privacy"
+      }
+    },
+    {
+      "name": "terms",
+      "url": "https://www.boski.com/terms",
+      "finalUrl": "https://www.boski.com/terms",
+      "status": 200,
+      "bytes": 263659,
+      "sha256": "ce5821411e9cbe930b4d110147a71785f4edc827d7a71dea6a7ed59bd6d3c669",
+      "fetchedAt": "2026-12-17T18:00:32.545Z",
+      "wayback": {
+        "status": 302,
+        "url": "https://web.archive.org/web/20261217180039/https://www.boski.com/terms"
+      }
+    },
+    {
+      "name": "protection",
+      "url": "https://www.boski.com/protection",
+      "finalUrl": "https://www.boski.com/protection",
+      "status": 200,
+      "bytes": 45171,
+      "sha256": "ddb10b66537b5524fe5d5b72024f8ab2dacaf0e23414b25dba50b7ffb4df6855",
+      "fetchedAt": "2026-12-17T18:00:51.333Z",
+      "wayback": {
+        "status": 302,
+        "url": "https://web.archive.org/web/20261217180054/https://www.boski.com/protection"
+      }
+    },
+    {
+      "name": "blog",
+      "url": "https://www.boski.com/blog",
+      "finalUrl": "https://www.boski.com/blog",
+      "status": 200,
+      "bytes": 142019,
+      "sha256": "55a0107739a11ff08175ff5ab8cbead8ab6d0317227928209f28e741c0e4cf01",
+      "fetchedAt": "2026-12-17T18:01:09.903Z",
+      "wayback": {
+        "status": 302,
+        "url": "https://web.archive.org/web/20261217180113/https://www.boski.com/blog"
+      }
+    },
+    {
+      "name": "home",
+      "url": "https://www.boski.com/",
+      "finalUrl": "https://www.boski.com/",
+      "status": 200,
+      "bytes": 204061,
+      "sha256": "1160d9be850cb4f67621ffec4818928dca96be34efa457cfcfc560fe92bc7680",
+      "fetchedAt": "2026-12-17T18:01:28.465Z",
+      "wayback": {
+        "status": 302,
+        "url": "https://web.archive.org/web/20261217180132/https://www.boski.com/"
+      }
+    },
+    {
+      "name": "tax-use-case",
+      "url": "https://www.boski.com/use-cases/file-tax-return",
+      "finalUrl": "https://www.boski.com/use-cases/file-tax-return",
+      "status": 200,
+      "bytes": 111314,
+      "sha256": "dbbe3a6d7fc7c7c30bb6bbe02984488601773ea610d439b7c9a1853433a74e0e",
+      "fetchedAt": "2026-12-17T18:01:47.398Z",
+      "wayback": {
+        "status": 302,
+        "url": "https://web.archive.org/web/20261217180150/https://www.boski.com/use-cases/file-tax-return"
+      }
+    }
+  ]
+}

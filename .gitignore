@@ -1,0 +1,9 @@
+node_modules/
+.env*
+.DS_Store
+
+# Boski's pages, downloaded by reproduce/fetch-archive.mjs
+raw/boski-benchmark/2026-12-17/pages/
+
+# Decrypted benchmark questions and answers, written by independent/sample.mjs: never commit
+raw/boski-benchmark/independent/

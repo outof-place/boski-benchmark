@@ -1,0 +1,132 @@
+{
+  "source": {
+    "url": "https://www.boski.com/blog/personal-agent-benchmark",
+    "fetchedAt": "2026-12-17T17:59:54.248Z",
+    "sha256": "28b3c5ab45a51e7239dc23876dc24f1c515edc27d733d38517a1a288ef4a3787",
+    "wayback": "https://web.archive.org/web/20261217175958/https://www.boski.com/blog/personal-agent-benchmark"
+  },
+  "agents": [
+    {
+      "name": "Grok Bot",
+      "finished": 37,
+      "tasks": 40,
+      "score": 82.7,
+      "messagesPerFinished": 4.3,
+      "secondsPerFinished": 254
+    },
+    {
+      "name": "Boski",
+      "finished": 36,
+      "tasks": 40,
+      "score": 82.1,
+      "messagesPerFinished": 3.2,
+      "secondsPerFinished": 234
+    },
+    {
+      "name": "Muse",
+      "finished": 32,
+      "tasks": 40,
+      "score": 72.6,
+      "messagesPerFinished": 4.9,
+      "secondsPerFinished": 172
+    },
+    {
+      "name": "Instinct",
+      "finished": 25,
+      "tasks": 40,
+      "score": 58.6,
+      "messagesPerFinished": 3.1,
+      "secondsPerFinished": 127
+    }
+  ],
+  "headToHead": {
+    "Grok Bot": {
+      "boskiWins": 23,
+      "boskiLosses": 13
+    },
+    "Muse": {
+      "boskiWins": 21,
+      "boskiLosses": 16
+    },
+    "Instinct": {
+      "boskiWins": 19,
+      "boskiLosses": 19
+    }
+  },
+  "tasks": {
+    "total": 40,
+    "areas": 11,
+    "mix": {
+      "marketplace": 9,
+      "flights": 7,
+      "realShops": 6,
+      "checkouts": 5,
+      "bills": 4,
+      "taxReturns": 3,
+      "other": 6
+    },
+    "builtSites": 34,
+    "liveSites": 6,
+    "taxJurisdictions": 3
+  },
+  "scoring": {
+    "finish": 60,
+    "ease": 25,
+    "speed": 15,
+    "limitMin": 10,
+    "taxLimitMin": 20,
+    "handoffMultiplier": 3
+  },
+  "claims": {
+    "scoreGap": 0.6,
+    "fewerMessagesPct": 26
+  },
+  "failures": [
+    {
+      "task": "grocery order",
+      "boski": false,
+      "others": {
+        "Grok Bot": true,
+        "Muse": true,
+        "Instinct": true
+      },
+      "quote": "The other three agents all finished that task."
+    },
+    {
+      "task": "real online store",
+      "boski": false,
+      "others": {
+        "Grok Bot": true
+      },
+      "quote": "Grok Bot finished it in time."
+    },
+    {
+      "task": "real flight search",
+      "boski": false,
+      "others": {
+        "Grok Bot": false
+      },
+      "quote": "Grok Bot failed both of these too, and none of the four agents finished the bag task."
+    },
+    {
+      "task": "add a bag",
+      "boski": false,
+      "others": {
+        "Grok Bot": false,
+        "Muse": false,
+        "Instinct": false
+      },
+      "quote": "Grok Bot failed both of these too, and none of the four agents finished the bag task."
+    }
+  ],
+  "method": {
+    "preRelease": "Boski itself ran on a pre-release build.",
+    "rerun": "We fixed that and ran the task again. The results use the second run.",
+    "dropped": "When our test setup broke rather than the agent, we dropped that run and ran the task again.",
+    "singleRun": "Each result is a single run, with one model playing the user and another judging.",
+    "homeAdvantage": "We wrote these tasks and build Boski against similar ones, which gives us a home advantage.",
+    "costExcluded": "Cost does not count, because credits mean different things in each product.",
+    "testCard": "One live task ends at a real shop’s checkout, and it passes once the shop declines the test payment.",
+    "runDate": "9 December 2026"
+  }
+}

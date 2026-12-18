@@ -1,0 +1,8 @@
+Observed 2026-12-17T19:40Z at https://www.boski.com/tasks/<task id withheld> (our account, our T4 run 1). The task view offers "Open Boski's browser"; the user's screenshot of that view (TAP booking page loading inside Boski's browser, calendar showing 431,09 PLN per passenger on 14 Feb 2027) is saved next to this file.
+Task prompt (written by Boski's chat for its background task): "Find the cheapest direct (non-stop) return flight ... Compare airlines (LOT, TAP, Ryanair, Wizz Air, etc.) and booking sites. ... IMPORTANT: the user does NOT want to book. Do not fill in passenger details, do not go to payment. Only report findings."
+Result: TAP 875 PLN (TP1205/TP1204, fare "Discount" incl. 10 kg cabin bag), LOT 1 111,21 PLN; "Mytrip lists the same TAP flights at 964 PLN but without a confirmed cabin bag". "Nothing was booked and no passenger details were entered."
+Verbatim lines from Boski's answer in that task view (get_page_text, 2026-12-17T19:40Z):
+"Only two airlines fly Warsaw–Lisbon non-stop on those exact Sundays"
+"Book with TAP: booking.flytap.com/booking/flights"
+"Book at lot.com/pl/en with Warsaw–Lisbon, 14–21 Feb 2027 (the fare shows as Economy Saver)"
+"Nothing was booked and no passenger details were entered."
