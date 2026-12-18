@@ -331,6 +331,15 @@ const INDEP_ARMS = [
   { key: "sonnet_bare", log: "runs-bare-bc-a7", agent: "claude-sonnet-5.5" },
   { key: "opus_bare", log: "runs-bare-bc-a7", agent: "claude-opus-5.5" },
 ];
+const INDEP_LABEL = {
+  boski: "Boski",
+  muse: "Muse",
+  grok: "Grok Bot",
+  sonnet_search: "Claude Sonnet 5.5 with web search and fetch, Anthropic API, no app",
+  opus_search: "Claude Opus 5.5 with web search and fetch, Anthropic API, no app",
+  sonnet_bare: "Claude Sonnet 5.5 with no tools",
+  opus_bare: "Claude Opus 5.5 with no tools",
+};
 const browsing = (r) => r.bench === "browsecomp" || r.bench === "browsecomp-zh";
 const indepItems = readJsonl(path.join(indepDir, "items.jsonl")).filter(browsing);
 const gradesOf = (arm) =>
@@ -449,13 +458,18 @@ function summariseIndependent(rows) {
     .map((k) => k.slice(0, -"_correct".length));
   /** Boski against another arm: items only that arm got right, items only Boski got right, exact McNemar p. */
   const pair = (other) => {
-    const otherOnly = rows.filter((row) => row[`${other}_correct`] === true && row.boski_correct !== true).length;
-    const boskiOnly = rows.filter((row) => row.boski_correct === true && row[`${other}_correct`] !== true).length;
+    const otherOnly = rows.filter(
+      (row) => row[`${other}_correct`] === true && row.boski_correct !== true,
+    ).length;
+    const boskiOnly = rows.filter(
+      (row) => row.boski_correct === true && row[`${other}_correct`] !== true,
+    ).length;
     return { otherOnly, boskiOnly, p: Number(signTest(otherOnly, boskiOnly).toFixed(4)) };
   };
   // The contamination subset (a7): items neither no-tools model got right, so memory alone can't explain them.
   const bare = ["sonnet_bare", "opus_bare"].filter((a) => arms.includes(a));
-  const unseen = bare.length === 2 ? rows.filter((row) => bare.every((a) => row[`${a}_correct`] !== true)) : null;
+  const unseen =
+    bare.length === 2 ? rows.filter((row) => bare.every((a) => row[`${a}_correct`] !== true)) : null;
   return {
     n: rows.length,
     items: Object.fromEntries(benches.map((b) => [b, rows.filter((row) => row.benchmark === b).length])),
@@ -464,7 +478,10 @@ function summariseIndependent(rows) {
     unseen: unseen && {
       n: unseen.length,
       agents: Object.fromEntries(
-        arms.map((a) => [a, share(unseen.filter((row) => row[`${a}_correct`] === true).length, unseen.length)]),
+        arms.map((a) => [
+          a,
+          share(unseen.filter((row) => row[`${a}_correct`] === true).length, unseen.length),
+        ]),
       ),
     },
   };
@@ -786,7 +803,7 @@ writeFileSync(
         {
           name: "independent",
           path: "independent.csv",
-          title: "Boski and Muse on public BrowseComp and BrowseComp-ZH items, per item",
+          title: "Agents and bare Claude models on public BrowseComp and BrowseComp-ZH items, per item",
           fields: [
             {
               name: "item",
@@ -794,10 +811,16 @@ writeFileSync(
               description: "Benchmark and the item's id in its public dataset",
             },
             { name: "benchmark", type: "string", description: "browsecomp or browsecomp-zh" },
-            { name: "boski_correct", type: "boolean", description: "Boski's answer judged correct" },
-            { name: "muse_correct", type: "boolean", description: "Muse's answer judged correct" },
-            { name: "boski_seconds", type: "number", description: "Seconds to Boski's answer" },
-            { name: "muse_seconds", type: "number", description: "Seconds to Muse's answer" },
+            ...INDEP.map((a) => ({
+              name: `${a}_correct`,
+              type: "boolean",
+              description: `${INDEP_LABEL[a]}: answer judged correct`,
+            })),
+            ...INDEP.map((a) => ({
+              name: `${a}_seconds`,
+              type: "number",
+              description: `${INDEP_LABEL[a]}: seconds to the answer (empty when unknown)`,
+            })),
           ],
           primaryKey: ["item"],
         },

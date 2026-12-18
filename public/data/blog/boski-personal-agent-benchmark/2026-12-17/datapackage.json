@@ -4,7 +4,7 @@
   "title": "Boski's Personal Agent Benchmark, re-read",
   "description": "Boski's published results (17 Dec 2026) with Wilson intervals and exact tests, a checklist of what the benchmark publishes, our replication runs, the companies Boski's privacy policy names, and what Boski says against the evidence.",
   "version": "2026-12-17",
-  "created": "2026-12-18T02:27:59.280Z",
+  "created": "2026-12-18T07:02:31.982Z",
   "homepage": "https://www.outofplace.space/blog/boski-personal-agent-benchmark",
   "licenses": [
     {
@@ -102,13 +102,13 @@
     {
       "name": "independent",
       "path": "independent.csv",
-      "title": "Boski and Muse on public BrowseComp and BrowseComp-ZH items, per item",
+      "title": "Agents and bare Claude models on public BrowseComp and BrowseComp-ZH items, per item",
       "type": "table",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1529,
-      "hash": "sha256:d46fbdb06c1a2dc4395cd6090fa11b766794a7048171c596e95408f225c979b6",
+      "bytes": 2862,
+      "hash": "sha256:23eff8dca8bfb15b9c406912a9544127a11c051fa28fbaac440f83877f30d893",
       "dialect": {
         "header": true,
         "delimiter": ",",
@@ -131,22 +131,72 @@
           {
             "name": "boski_correct",
             "type": "boolean",
-            "description": "Boski's answer judged correct"
+            "description": "Boski: answer judged correct"
           },
           {
             "name": "muse_correct",
             "type": "boolean",
-            "description": "Muse's answer judged correct"
+            "description": "Muse: answer judged correct"
+          },
+          {
+            "name": "grok_correct",
+            "type": "boolean",
+            "description": "Grok Bot: answer judged correct"
+          },
+          {
+            "name": "sonnet_search_correct",
+            "type": "boolean",
+            "description": "Claude Sonnet 5.5 with web search and fetch, Anthropic API, no app: answer judged correct"
+          },
+          {
+            "name": "opus_search_correct",
+            "type": "boolean",
+            "description": "Claude Opus 5.5 with web search and fetch, Anthropic API, no app: answer judged correct"
+          },
+          {
+            "name": "sonnet_bare_correct",
+            "type": "boolean",
+            "description": "Claude Sonnet 5.5 with no tools: answer judged correct"
+          },
+          {
+            "name": "opus_bare_correct",
+            "type": "boolean",
+            "description": "Claude Opus 5.5 with no tools: answer judged correct"
           },
           {
             "name": "boski_seconds",
             "type": "number",
-            "description": "Seconds to Boski's answer"
+            "description": "Boski: seconds to the answer (empty when unknown)"
           },
           {
             "name": "muse_seconds",
             "type": "number",
-            "description": "Seconds to Muse's answer"
+            "description": "Muse: seconds to the answer (empty when unknown)"
+          },
+          {
+            "name": "grok_seconds",
+            "type": "number",
+            "description": "Grok Bot: seconds to the answer (empty when unknown)"
+          },
+          {
+            "name": "sonnet_search_seconds",
+            "type": "number",
+            "description": "Claude Sonnet 5.5 with web search and fetch, Anthropic API, no app: seconds to the answer (empty when unknown)"
+          },
+          {
+            "name": "opus_search_seconds",
+            "type": "number",
+            "description": "Claude Opus 5.5 with web search and fetch, Anthropic API, no app: seconds to the answer (empty when unknown)"
+          },
+          {
+            "name": "sonnet_bare_seconds",
+            "type": "number",
+            "description": "Claude Sonnet 5.5 with no tools: seconds to the answer (empty when unknown)"
+          },
+          {
+            "name": "opus_bare_seconds",
+            "type": "number",
+            "description": "Claude Opus 5.5 with no tools: seconds to the answer (empty when unknown)"
           }
         ],
         "missingValues": [

@@ -2,10 +2,10 @@
   "schema": 1,
   "slug": "boski-personal-agent-benchmark",
   "snapshot": "2026-12-17",
-  "generatedAt": "2026-12-18T02:27:59.280Z",
+  "generatedAt": "2026-12-18T07:02:31.982Z",
   "tooling": {
     "node": "v26.13.0",
-    "gitSha": "9ead452002d3aef41862e0f3a40bcd9cf71aea6a",
+    "gitSha": "9383cc32942d9611456b323e555a9d68433d58d0",
     "ua": "Mozilla/5.0 (compatible; OutofplaceResearchBot/1.0; +https://www.outofplace.space/bot; contact@outofplace.space)"
   },
   "source": {
@@ -122,8 +122,8 @@
       "name": "independent.csv",
       "href": "/data/blog/boski-personal-agent-benchmark/2026-12-17/independent.csv",
       "rows": 34,
-      "bytes": 1529,
-      "sha256": "d46fbdb06c1a2dc4395cd6090fa11b766794a7048171c596e95408f225c979b6"
+      "bytes": 2862,
+      "sha256": "23eff8dca8bfb15b9c406912a9544127a11c051fa28fbaac440f83877f30d893"
     }
   ],
   "headline": {
@@ -1729,6 +1729,166 @@
           }
         },
         "medianSeconds": 24.5
+      },
+      "grok": {
+        "all": {
+          "k": 27,
+          "n": 34,
+          "value": 0.7941,
+          "ci": [
+            0.632,
+            0.8965
+          ]
+        },
+        "byBenchmark": {
+          "browsecomp": {
+            "k": 17,
+            "n": 22,
+            "value": 0.7727,
+            "ci": [
+              0.5656,
+              0.8988
+            ]
+          },
+          "browsecomp-zh": {
+            "k": 10,
+            "n": 12,
+            "value": 0.8333,
+            "ci": [
+              0.552,
+              0.953
+            ]
+          }
+        },
+        "medianSeconds": 176.6
+      },
+      "sonnet_search": {
+        "all": {
+          "k": 23,
+          "n": 34,
+          "value": 0.6765,
+          "ci": [
+            0.5084,
+            0.8087
+          ]
+        },
+        "byBenchmark": {
+          "browsecomp": {
+            "k": 15,
+            "n": 22,
+            "value": 0.6818,
+            "ci": [
+              0.4732,
+              0.8364
+            ]
+          },
+          "browsecomp-zh": {
+            "k": 8,
+            "n": 12,
+            "value": 0.6667,
+            "ci": [
+              0.3906,
+              0.8619
+            ]
+          }
+        },
+        "medianSeconds": 50.3
+      },
+      "opus_search": {
+        "all": {
+          "k": 27,
+          "n": 34,
+          "value": 0.7941,
+          "ci": [
+            0.632,
+            0.8965
+          ]
+        },
+        "byBenchmark": {
+          "browsecomp": {
+            "k": 16,
+            "n": 22,
+            "value": 0.7273,
+            "ci": [
+              0.5185,
+              0.8685
+            ]
+          },
+          "browsecomp-zh": {
+            "k": 11,
+            "n": 12,
+            "value": 0.9167,
+            "ci": [
+              0.6461,
+              0.9851
+            ]
+          }
+        },
+        "medianSeconds": 27.4
+      },
+      "sonnet_bare": {
+        "all": {
+          "k": 5,
+          "n": 34,
+          "value": 0.1471,
+          "ci": [
+            0.0645,
+            0.3013
+          ]
+        },
+        "byBenchmark": {
+          "browsecomp": {
+            "k": 2,
+            "n": 22,
+            "value": 0.0909,
+            "ci": [
+              0.0253,
+              0.2781
+            ]
+          },
+          "browsecomp-zh": {
+            "k": 3,
+            "n": 12,
+            "value": 0.25,
+            "ci": [
+              0.0889,
+              0.5323
+            ]
+          }
+        },
+        "medianSeconds": 24.6
+      },
+      "opus_bare": {
+        "all": {
+          "k": 10,
+          "n": 34,
+          "value": 0.2941,
+          "ci": [
+            0.1683,
+            0.4617
+          ]
+        },
+        "byBenchmark": {
+          "browsecomp": {
+            "k": 7,
+            "n": 22,
+            "value": 0.3182,
+            "ci": [
+              0.1636,
+              0.5268
+            ]
+          },
+          "browsecomp-zh": {
+            "k": 3,
+            "n": 12,
+            "value": 0.25,
+            "ci": [
+              0.0889,
+              0.5323
+            ]
+          }
+        },
+        "medianSeconds": 21.6
       }
     },
     "paired": {
@@ -1736,9 +1896,101 @@
         "otherOnly": 8,
         "boskiOnly": 1,
         "p": 0.0391
+      },
+      "grok": {
+        "otherOnly": 7,
+        "boskiOnly": 3,
+        "p": 0.3438
+      },
+      "sonnet_search": {
+        "otherOnly": 6,
+        "boskiOnly": 6,
+        "p": 1
+      },
+      "opus_search": {
+        "otherOnly": 7,
+        "boskiOnly": 3,
+        "p": 0.3438
+      },
+      "sonnet_bare": {
+        "otherOnly": 0,
+        "boskiOnly": 18,
+        "p": 0
+      },
+      "opus_bare": {
+        "otherOnly": 1,
+        "boskiOnly": 14,
+        "p": 0.001
       }
     },
-    "unseen": null,
+    "unseen": {
+      "n": 23,
+      "agents": {
+        "boski": {
+          "k": 13,
+          "n": 23,
+          "value": 0.5652,
+          "ci": [
+            0.3681,
+            0.7437
+          ]
+        },
+        "muse": {
+          "k": 19,
+          "n": 23,
+          "value": 0.8261,
+          "ci": [
+            0.6286,
+            0.9302
+          ]
+        },
+        "grok": {
+          "k": 18,
+          "n": 23,
+          "value": 0.7826,
+          "ci": [
+            0.581,
+            0.9034
+          ]
+        },
+        "sonnet_search": {
+          "k": 15,
+          "n": 23,
+          "value": 0.6522,
+          "ci": [
+            0.4489,
+            0.8119
+          ]
+        },
+        "opus_search": {
+          "k": 17,
+          "n": 23,
+          "value": 0.7391,
+          "ci": [
+            0.5353,
+            0.8745
+          ]
+        },
+        "sonnet_bare": {
+          "k": 0,
+          "n": 23,
+          "value": 0,
+          "ci": [
+            0,
+            0.1431
+          ]
+        },
+        "opus_bare": {
+          "k": 0,
+          "n": 23,
+          "value": 0,
+          "ci": [
+            0,
+            0.1431
+          ]
+        }
+      }
+    },
     "judge": "anthropic/claude-opus-5.5",
     "preregistered": "2026-12-17",
     "rejudge": {
